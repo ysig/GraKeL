@@ -319,7 +319,7 @@ class RandomWalk(Kernel):
             else:
                 # Exponential
                 S = np.diagflat(np.exp(self._lamda*Dij))
-            return ff.dot(S).dot(ff.T)
+            return ff.dot(S).dot(ff.T).item()
         else:
             # Random Walk
             # Conjugate Gradient Method as presented in
