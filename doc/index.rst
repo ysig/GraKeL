@@ -18,6 +18,12 @@ What's New
 
 - Version **0.1.12**
 
+  .. note::
+
+     Python support is now **3.10 to 3.14**: wheels are built for 3.13 and
+     3.14 as well, and Python 3.9 is dropped. On 3.9, pip keeps installing
+     0.1.11. Building from source needs Cython 3.2 or newer.
+
   + A fixed-corpus numerical regression suite under :code:`tests/regression/`
     freezes the kernel matrices of six kernels, captured from GraKeL 0.1.10.
     :code:`RandomWalk` and :code:`RandomWalkLabeled` are deliberately absent:
@@ -40,6 +46,23 @@ What's New
   + Fixed a label-conversion bug in :code:`Graph` that silently dropped edge
     labels when converting an adjacency-format graph with edge-only labels to
     the dictionary format.
+  + Refitting an estimator no longer reuses state from its previous fit
+    (`#138 <https://github.com/ysig/GraKeL/pull/138>`_). With
+    :code:`normalize=True`, :code:`transform` after a second :code:`fit`
+    normalized against the diagonal of the first training set: a shape error
+    when the two training sets differ in size, and silently wrong values when
+    they have the same size. :code:`ShortestPath`, :code:`GraphletSampling`
+    and :code:`NeighborhoodSubgraphPairwiseDistance` carried their own
+    feature caches across a refit in the same way, and :code:`OddSth` crashed
+    in a normalized :code:`transform` that followed :code:`fit` rather than
+    :code:`fit_transform`.
+  + :code:`RandomWalk` with the default :code:`method_type="fast"` no longer
+    fails for the exponential kernel or for a finite :code:`p` (`#140
+    <https://github.com/ysig/GraKeL/pull/140>`_). It returned a 1x1 array
+    instead of a number, which recent numpy refuses to store in the kernel
+    matrix (:code:`ValueError: setting an array element with a sequence`).
+  + The test suite moved from :code:`grakel/tests` to :code:`tests/` at the
+    root of the repository, so it no longer ships inside the package.
 
 - Version **0.1.11**
 
@@ -47,7 +70,7 @@ What's New
 
      From this release onwards **GraKeL is Python 3 only**. The last release
      that carried any Python 2 support was 0.1.10; if you are still on Python
-     2, pin ``grakel<=0.1.10``. Supported versions are 3.10 to 3.14.
+     2, pin ``grakel<=0.1.10``. Supported versions are 3.9 to 3.12.
 
   + The Python 2 compatibility layer is gone: :code:`six` and :code:`future`
     are no longer dependencies, the :code:`__future__` imports and the
@@ -61,7 +84,7 @@ What's New
     and shortest-path kernels on an empty queue.
   + :code:`setup.py` no longer imports :code:`distutils`, which was dropped
     from the standard library in 3.12.
-  + Python support is now **3.10 to 3.14**; wheels are built for all of them on
+  + Python support is now **3.9 to 3.12**; wheels are built for all of them on
     Linux, macOS and Windows. Python 2 is gone from CI, the docs and the conda
     recipe.
   + Dependency minimums raised to the first versions supporting 3.9: numpy
