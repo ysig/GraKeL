@@ -268,6 +268,24 @@ def test_random_walk():
         positive_eig(rw_kernel_lab, dataset)
 
 
+def test_random_walk_fast_matches_baseline():
+    """The spectral ("fast") method agrees with the baseline for the
+    exponential kernel and for a finite number of steps."""
+    graphs = [
+        [{0: [1, 2], 1: [0, 2], 2: [0, 1, 3], 3: [2]}],
+        [{0: [1], 1: [0, 2], 2: [1, 3], 3: [2, 4], 4: [3]}],
+        [{0: [1, 2, 3], 1: [0], 2: [0], 3: [0]}],
+    ]
+    for params in [{"kernel_type": "exponential"},
+                   {"kernel_type": "geometric", "p": 3},
+                   {"kernel_type": "exponential", "p": 3}]:
+        fast = RandomWalk(lamda=0.1, method_type="fast",
+                          **params).fit_transform(graphs)
+        baseline = RandomWalk(lamda=0.1, method_type="baseline",
+                              **params).fit_transform(graphs)
+        npt.assert_allclose(fast, baseline, rtol=1e-10)
+
+
 def test_shortest_path():
     """Eigenvalue test for the Shortest Path kernel."""
     sp_kernel = ShortestPath(verbose=verbose, normalize=normalize)
