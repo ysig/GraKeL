@@ -5,11 +5,14 @@ import os
 import sys
 import numpy as np
 
+from itertools import combinations
 from time import time
 from warnings import warn
 
 import numpy.testing as npt
 from numpy.testing import assert_array_less
+
+from scipy.sparse.csgraph import connected_components
 
 from sklearn.model_selection import train_test_split
 
@@ -39,6 +42,7 @@ from grakel.kernels import VertexHistogram
 from grakel.kernels import EdgeHistogram
 from grakel.kernels import GraphHopper
 from grakel.kernels import CoreFramework
+from grakel.kernels._c_functions import ConSubg
 
 import pytest
 
@@ -321,6 +325,23 @@ def test_graphlet_sampling_counts():
     npt.assert_array_equal(K, [[4, 6, 4], [6, 9, 6], [4, 6, 4]])
     npt.assert_array_equal(gs_kernel.transform([star, path]),
                            [[6, 9, 6], [4, 6, 4]])
+
+
+def test_consubg_finds_all_connected():
+    """ConSubg returns every connected subgraph on k nodes."""
+    rs = np.random.RandomState(0)
+    for n, k in [(4, 3), (6, 3), (7, 4), (8, 5)]:
+        for p in [.3, .5, .8]:
+            A = np.triu(rs.rand(n, n) < p, 1)
+            A = (A | A.T).astype(int)
+            G = {i: set(np.where(A[i])[0]) for i in range(n)}
+            connected = {frozenset(c) for c in combinations(range(n), k)
+                         if connected_components(A[np.ix_(c, c)])[0] == 1}
+            assert ConSubg(G, k, True) == connected
+
+    # on directed graphs, all nodes have to be reachable from one of them
+    assert ConSubg({0: set(), 1: {0, 2}, 2: set()}, 3, False) == {
+        frozenset([0, 1, 2])}
 
 
 def test_weisfeiler_lehman():

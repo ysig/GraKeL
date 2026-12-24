@@ -25,7 +25,8 @@ What's New
      0.1.11. Building from source needs Cython 3.2 or newer.
 
   + A fixed-corpus numerical regression suite under :code:`tests/regression/`
-    freezes the kernel matrices of six kernels, captured from GraKeL 0.1.10.
+    freezes the kernel matrices of seven kernels, captured from GraKeL 0.1.10
+    (for :code:`GraphletSampling`, after the fixes below).
     :code:`RandomWalk` and :code:`RandomWalkLabeled` are deliberately absent:
     their behaviour differs between versions, so no single reference matrix
     represents them. In 0.1.10 the initialisation of :code:`self.mu_` in the
@@ -61,6 +62,12 @@ What's New
     <https://github.com/ysig/GraKeL/pull/140>`_). It returned a 1x1 array
     instead of a number, which recent numpy refuses to store in the kernel
     matrix (:code:`ValueError: setting an array element with a sequence`).
+  + :code:`GraphletSampling` now counts graphlets correctly, so its kernel
+    values change. Every graphlet type already seen in an earlier graph was
+    counted once too often (`#143
+    <https://github.com/ysig/GraKeL/pull/143>`_), and with the default
+    :code:`sampling=None` some connected subgraphs were skipped, depending on
+    how the vertices were numbered.
   + The test suite moved from :code:`grakel/tests` to :code:`tests/` at the
     root of the repository, so it no longer ships inside the package.
 
