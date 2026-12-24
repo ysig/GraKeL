@@ -5,11 +5,14 @@ import os
 import sys
 import numpy as np
 
+from itertools import combinations
 from time import time
 from warnings import warn
 
 import numpy.testing as npt
 from numpy.testing import assert_array_less
+
+from scipy.sparse.csgraph import connected_components
 
 from sklearn.model_selection import train_test_split
 
@@ -39,6 +42,7 @@ from grakel.kernels import VertexHistogram
 from grakel.kernels import EdgeHistogram
 from grakel.kernels import GraphHopper
 from grakel.kernels import CoreFramework
+from grakel.kernels._c_functions import ConSubg
 
 import pytest
 
@@ -308,6 +312,36 @@ def test_graphlet_sampling():
         print_kernel("Graphlet Sampling", gs_kernel, dataset_tr, dataset_te)
     else:
         positive_eig(gs_kernel, dataset)
+
+
+def test_graphlet_sampling_counts():
+    """Graphlet counts do not depend on the position of a graph in the input."""
+    # 2 and 3 connected subgraphs on 3 nodes, all of them paths
+    path = [{0: [1], 1: [0, 2], 2: [1, 3], 3: [2]}]
+    star = [{0: [1, 2, 3], 1: [0], 2: [0], 3: [0]}]
+
+    gs_kernel = GraphletSampling(k=3)
+    K = gs_kernel.fit_transform([path, star, path])
+    npt.assert_array_equal(K, [[4, 6, 4], [6, 9, 6], [4, 6, 4]])
+    npt.assert_array_equal(gs_kernel.transform([star, path]),
+                           [[6, 9, 6], [4, 6, 4]])
+
+
+def test_consubg_finds_all_connected():
+    """ConSubg returns every connected subgraph on k nodes."""
+    rs = np.random.RandomState(0)
+    for n, k in [(4, 3), (6, 3), (7, 4), (8, 5)]:
+        for p in [.3, .5, .8]:
+            A = np.triu(rs.rand(n, n) < p, 1)
+            A = (A | A.T).astype(int)
+            G = {i: set(np.where(A[i])[0]) for i in range(n)}
+            connected = {frozenset(c) for c in combinations(range(n), k)
+                         if connected_components(A[np.ix_(c, c)])[0] == 1}
+            assert ConSubg(G, k, True) == connected
+
+    # on directed graphs, all nodes have to be reachable from one of them
+    assert ConSubg({0: set(), 1: {0, 2}, 2: set()}, 3, False) == {
+        frozenset([0, 1, 2])}
 
 
 def test_weisfeiler_lehman():

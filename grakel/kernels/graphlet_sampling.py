@@ -429,9 +429,7 @@ class GraphletSampling(Kernel):
                             for k in range(len(self._graph_bins)):
                                 if self._graph_bins[k].isomorphic(sg):
                                     newbin = False
-                                    if (i, k) not in local_values:
-                                        local_values[(i, k)] = 1
-                                    local_values[(i, k)] += 1
+                                    local_values[(i, k)] = local_values.get((i, k), 0) + 1
                                     break
                             if newbin:
                                 local_values[(i, len(self._graph_bins))] = 1
@@ -443,9 +441,7 @@ class GraphletSampling(Kernel):
                         for k in range(len(self._graph_bins)):
                             if self._graph_bins[k].isomorphic(sg):
                                 newbin = False
-                                if (i, k) not in local_values:
-                                    local_values[(i, k)] = 1
-                                local_values[(i, k)] += 1
+                                local_values[(i, k)] = local_values.get((i, k), 0) + 1
                                 break
                         if newbin:
                             if len(self._Y_graph_bins) == 0:
@@ -459,9 +455,7 @@ class GraphletSampling(Kernel):
                                     if self._Y_graph_bins[l].isomorphic(sg):
                                         newbin_Y = False
                                         bin_key = (i, l + start)
-                                        if bin_key not in local_values:
-                                            local_values[bin_key] = 1
-                                        local_values[bin_key] += 1
+                                        local_values[bin_key] = local_values.get(bin_key, 0) + 1
                                         break
                                 if newbin_Y:
                                     idx = start + start_Y

@@ -207,7 +207,7 @@ def CombinationsWithV(u, k, G_init):
             # globals l, MarkN, MarkV, tree
             l[depth] = set(l[depth-1])
             for v in G[treeL[nt]]:
-                if v != nt and v not in l[depth]:
+                if v not in l[depth]:
                     ntp = len(treeL)
                     treeL[ntp] = v
                     tree[nt].add(ntp)
