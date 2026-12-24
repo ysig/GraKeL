@@ -65,7 +65,7 @@ class GraphletSampling(Kernel):
             - a : int
                 Number of isomorphism classes of graphlets.
                 If -1 the number is the maximum possible, from a database
-                1 until 9 or else predicted through interpolation.
+                3 until 9 or else predicted through interpolation.
                 For calculation of the number of samples achieving the certain
                 bound. n_samples argument must not be provided and for
                 initializing the default value either "delta" or "epsilon" must
@@ -196,8 +196,9 @@ class GraphletSampling(Kernel):
                                         'no meaning')
 
                     if(a == -1):
-                        fallback_map = {1: 1, 2: 2, 3: 4, 4: 8, 5: 19, 6: 53,
-                                        7: 209, 8: 1253, 9: 13599}
+                        # number of graphs on 3..k nodes, the sizes sampled
+                        fallback_map = {3: 4, 4: 15, 5: 49, 6: 205, 7: 1249,
+                                        8: 13595, 9: 288263}
                         if(k > 9):
                             warnings.warn(
                                 'warning for such size number of isomorphisms '
@@ -214,8 +215,9 @@ class GraphletSampling(Kernel):
                             a = fallback_map[k]
 
                     # and calculate number of samples
-                    n_samples = math.ceil(2*(a*np.log10(2) +
-                                          np.log10(1/delta))/(epsilon**2))
+                    # (Shervashidze et al., 2009, eq. 10)
+                    n_samples = math.ceil(2*(a*np.log(2) +
+                                          np.log(1/delta))/(epsilon**2))
 
                     sample_graphlets = sample_graphlets_probabilistic
                 else:

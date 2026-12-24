@@ -68,6 +68,12 @@ What's New
     <https://github.com/ysig/GraKeL/pull/143>`_), and with the default
     :code:`sampling=None` some connected subgraphs were skipped, depending on
     how the vertices were numbered.
+  + :code:`GraphletSampling` with :code:`epsilon` and :code:`delta` now draws
+    as many samples as the bound of Shervashidze et al. requires. It drew 2 to
+    5 times too few for :code:`k` up to 5, and fewer still for larger
+    :code:`k`, so the error was often larger than :code:`epsilon`. It is
+    slower by the same factor; set :code:`n_samples` to choose the number
+    yourself.
   + The test suite moved from :code:`grakel/tests` to :code:`tests/` at the
     root of the repository, so it no longer ships inside the package.
 

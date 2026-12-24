@@ -327,6 +327,26 @@ def test_graphlet_sampling_counts():
                            [[6, 9, 6], [4, 6, 4]])
 
 
+def test_graphlet_sampling_bound():
+    """The number of samples follows the bound of Shervashidze et al. (2009)."""
+    def n_samples(k, **sampling):
+        gs_kernel = GraphletSampling(k=k, sampling=sampling)
+        gs_kernel.initialize()
+        return gs_kernel.n_samples_
+
+    # the sample sizes given in the paper, for (k, a)
+    for (k, a), sizes in {(3, 4): (1016, 1154, 4061, 4615),
+                          (4, 11): (1986, 2125, 7942, 8497),
+                          (5, 34): (5174, 5313, 20696, 21251)}.items():
+        assert sizes == tuple(n_samples(k, a=a, epsilon=e, delta=d)
+                              for e in (.1, .05) for d in (.1, .05))
+
+    # by default, a counts the graphs on 3 to k nodes: 4, 4 + 11, 4 + 11 + 34
+    for k, a in [(3, 4), (4, 15), (5, 49)]:
+        assert n_samples(k, epsilon=.1, delta=.1) == n_samples(
+            k, a=a, epsilon=.1, delta=.1)
+
+
 def test_consubg_finds_all_connected():
     """ConSubg returns every connected subgraph on k nodes."""
     rs = np.random.RandomState(0)
