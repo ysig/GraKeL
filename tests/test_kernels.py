@@ -310,6 +310,19 @@ def test_graphlet_sampling():
         positive_eig(gs_kernel, dataset)
 
 
+def test_graphlet_sampling_counts():
+    """Graphlet counts do not depend on the position of a graph in the input."""
+    # 2 and 3 connected subgraphs on 3 nodes, all of them paths
+    path = [{0: [1], 1: [0, 2], 2: [1, 3], 3: [2]}]
+    star = [{0: [1, 2, 3], 1: [0], 2: [0], 3: [0]}]
+
+    gs_kernel = GraphletSampling(k=3)
+    K = gs_kernel.fit_transform([path, star, path])
+    npt.assert_array_equal(K, [[4, 6, 4], [6, 9, 6], [4, 6, 4]])
+    npt.assert_array_equal(gs_kernel.transform([star, path]),
+                           [[6, 9, 6], [4, 6, 4]])
+
+
 def test_weisfeiler_lehman():
     """Eigenvalue test for the Weisfeiler Lehman kernel."""
     wl_st_kernel = WeisfeilerLehman(verbose=verbose, normalize=normalize,
