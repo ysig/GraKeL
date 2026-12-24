@@ -62,18 +62,31 @@ What's New
     <https://github.com/ysig/GraKeL/pull/140>`_). It returned a 1x1 array
     instead of a number, which recent numpy refuses to store in the kernel
     matrix (:code:`ValueError: setting an array element with a sequence`).
-  + :code:`GraphletSampling` now counts graphlets correctly, so its kernel
-    values change. Every graphlet type already seen in an earlier graph was
-    counted once too often (`#143
-    <https://github.com/ysig/GraKeL/pull/143>`_), and with the default
-    :code:`sampling=None` some connected subgraphs were skipped, depending on
-    how the vertices were numbered.
-  + :code:`GraphletSampling` with :code:`epsilon` and :code:`delta` now draws
-    as many samples as the bound of Shervashidze et al. requires. It drew 2 to
-    5 times too few for :code:`k` up to 5, and fewer still for larger
-    :code:`k`, so the error was often larger than :code:`epsilon`. It is
-    slower by the same factor; set :code:`n_samples` to choose the number
-    yourself.
+  + :code:`GraphletSampling` was checked against the original paper,
+    `Shervashidze et al. (2009)
+    <https://proceedings.mlr.press/v5/shervashidze09a.html>`_, and corrected,
+    so **its kernel values change**:
+
+    * Graphlets were counted wrongly. Every graphlet type already seen in an
+      earlier graph was counted once too often, and with the default
+      :code:`sampling=None` some connected subgraphs were skipped, depending
+      on how the vertices were numbered. Both errors were spotted by
+      `@Egbertjing <https://github.com/Egbertjing>`__, who also fixed the
+      first one (`#143 <https://github.com/ysig/GraKeL/pull/143>`_). Accuracies
+      can change as well: on MUTAG, with normalized kernels and :code:`k=4`,
+      the errors had raised the accuracy from 67% to 76%, where the paper
+      reports 69%.
+    * With :code:`epsilon` and :code:`delta`, it drew 2 to 5 times fewer
+      samples than the bound in the paper requires for :code:`k` up to 5, and
+      fewer still for larger :code:`k`. It now draws as many as required, which
+      is slower by the same factor. Set :code:`n_samples` to choose the number
+      yourself.
+    * The new option :code:`connected_only=False` counts all graphlets of size
+      :code:`k`, as in the paper, and not only the connected ones. The default
+      still counts only the connected ones.
+    * With :code:`sampling=None`, a fitted kernel can now be pickled. Changing
+      :code:`k` with :code:`set_params` after a fit is no longer ignored.
+
   + The test suite moved from :code:`grakel/tests` to :code:`tests/` at the
     root of the repository, so it no longer ships inside the package.
 
@@ -224,6 +237,8 @@ A collection of all classes and functions important for the use and understandin
 ================
 Acknowledgements
 ================
+
+We would like to thank `@Egbertjing <https://github.com/Egbertjing>`__ for spotting the errors in the graphlet counts of :code:`GraphletSampling`, and for contributing a fix.
 
 We would like to thank `@SneachChea <https://github.com/SneachChea>`_ for a round of tooling, CI, and docs modernization.
 

@@ -51,10 +51,7 @@ except ImportError:
 
 
 def is_picklable(obj):
-    try:
-        pickle.dumps(obj)
-    except Exception as ex:
-        return False, ex
+    pickle.dumps(obj)
     return True
 
 
@@ -127,12 +124,14 @@ def test_graphlet_sampling():
                                 random_state=rs,
                                 features=('nl', 3))
 
-    gs_kernel = GraphletSampling(verbose=verbose, normalize=normalize, sampling=dict(n_samples=50))
     gk = GraphKernel(kernel={"name": "graphlet_sampling",
                              "sampling": {"n_samples": 50}},
                      verbose=verbose, normalize=normalize)
-    gs_kernel.fit(train)
-    assert is_picklable(gs_kernel)
+    for params in [dict(sampling=dict(n_samples=50)), dict(k=3),
+                   dict(k=3, connected_only=False)]:
+        gs_kernel = GraphletSampling(verbose=verbose, normalize=normalize, **params)
+        gs_kernel.fit(train)
+        assert is_picklable(gs_kernel)
     gk.fit(train)
     assert is_picklable(gk)
 
