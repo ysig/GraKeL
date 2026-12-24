@@ -6,6 +6,7 @@ import sys
 import numpy as np
 
 from itertools import combinations
+from math import comb
 from time import time
 from warnings import warn
 
@@ -345,6 +346,41 @@ def test_graphlet_sampling_bound():
     for k, a in [(3, 4), (4, 15), (5, 49)]:
         assert n_samples(k, epsilon=.1, delta=.1) == n_samples(
             k, a=a, epsilon=.1, delta=.1)
+
+
+def test_graphlet_sampling_disconnected():
+    """connected_only=False counts the disconnected graphlets as well."""
+    # on 3 nodes, the path has 2 paths and 2 times an edge and a single node,
+    # the star has 3 paths and once 3 single nodes
+    path = [{0: [1], 1: [0, 2], 2: [1, 3], 3: [2]}]
+    star = [{0: [1, 2, 3], 1: [0], 2: [0], 3: [0]}]
+
+    gs_kernel = GraphletSampling(k=3, connected_only=False)
+    npt.assert_array_equal(gs_kernel.fit_transform([path, star]),
+                           [[8, 6], [6, 10]])
+    npt.assert_array_equal(gs_kernel.transform([star, path]),
+                           [[6, 10], [8, 6]])
+
+    # every subset of k nodes is counted once, in one of the 4, 11 or 34 types
+    rs = np.random.RandomState(0)
+    A = [np.triu(rs.rand(9, 9) < p, 1).astype(int) for p in np.linspace(0, 1, 40)]
+    for k, n_types in [(3, 4), (4, 11), (5, 34)]:
+        gs_kernel = GraphletSampling(k=k, connected_only=False)
+        gs_kernel.fit_transform([[a + a.T] for a in A])
+        assert gs_kernel._phi_X.shape[1] == n_types
+        npt.assert_array_equal(gs_kernel._phi_X.sum(axis=1), comb(9, k))
+
+
+def test_graphlet_sampling_set_params():
+    """New parameters apply to a kernel that has already been fitted."""
+    # on a complete graph, every subset of k nodes is a connected graphlet
+    A = np.ones((6, 6), dtype=int) - np.eye(6, dtype=int)
+    gs_kernel = GraphletSampling(k=3)
+    for params, n in [({}, 20), ({"k": 4}, 15), ({"connected_only": False}, 15),
+                      ({"k": 5}, 6), ({"sampling": {"n_samples": 7}}, 7)]:
+        gs_kernel.set_params(**params)
+        gs_kernel.fit_transform([[A]])
+        assert gs_kernel._phi_X.sum() == n
 
 
 def test_consubg_finds_all_connected():

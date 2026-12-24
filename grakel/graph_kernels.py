@@ -129,6 +129,8 @@ class GraphKernel(BaseEstimator, TransformerMixin):
 
                     + (**o**) "sampling" : [dict] or **None**
 
+                    + (**o**) "connected_only" : [bool]
+
                 - "multiscale_laplacian" or "ML"
                     + (**o**) "L" : [int] > 0
 

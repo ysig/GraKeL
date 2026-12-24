@@ -4,6 +4,9 @@
 import math
 import warnings
 
+from collections import Counter
+from itertools import chain, combinations, islice
+
 import numpy as np
 
 from scipy.interpolate import interp1d
@@ -26,9 +29,9 @@ class GraphletSampling(Kernel):
 
     If either "delta", "epsilon", "a" or "n_samples" is given calculates
     the kernel value for the given (or derived) random picked n_samples, by
-    randomly sampling from k from 3 to 5.
-    Otherwise calculates the kernel value drawing all possible connected
-    samples of size k.
+    randomly sampling graphlets of size 3 to k.
+    Otherwise calculates the kernel value from all the connected graphlets of
+    size k, or from all the graphlets of size k if connected_only is False.
 
     Parameters
     ----------
@@ -71,6 +74,13 @@ class GraphletSampling(Kernel):
                 initializing the default value either "delta" or "epsilon" must
                 be set.
 
+    connected_only : bool, default=True
+        Whether to count only the connected graphlets of size k. If False, the
+        disconnected ones are counted as well, by going through every subset of
+        k nodes. Only used if sampling is None: random sampling always draws
+        both.
+
+        .. versionadded:: 0.1.12
 
 
     Attributes
@@ -113,7 +123,8 @@ class GraphletSampling(Kernel):
                  normalize=False, verbose=False,
                  random_state=None,
                  k=5,
-                 sampling=None):
+                 sampling=None,
+                 connected_only=True):
         """Initialise a subtree_wl kernel."""
         super(GraphletSampling, self).__init__(n_jobs=n_jobs,
                                                normalize=normalize,
@@ -122,7 +133,9 @@ class GraphletSampling(Kernel):
         self.random_state = random_state
         self.k = k
         self.sampling = sampling
-        self._initialized.update({"random_state": False, "k": False, "sampling": False})
+        self.connected_only = connected_only
+        self._initialized.update({"random_state": False, "k": False, "sampling": False,
+                                  "connected_only": False})
 
     def initialize(self):
         """Initialize all transformer arguments, needing initialization."""
@@ -147,15 +160,24 @@ class GraphletSampling(Kernel):
                 raise TypeError('k must be bigger than 3')
 
             self._initialized["k"] = True
+            # what is sampled depends on k
+            self._initialized["sampling"] = False
+
+        if not self._initialized["connected_only"]:
+            if not isinstance(self.connected_only, (bool, np.bool_)):
+                raise TypeError('connected_only must be a boolean')
+            self._initialized["connected_only"] = True
+            self._initialized["sampling"] = False
 
         if not self._initialized["sampling"]:
             sampling = self.sampling
             k = self.k
             if sampling is None:
                 n_samples = None
-
-                def sample_graphlets(A, k, *args):
-                    return sample_graphlets_all_connected(A, k)
+                if self.connected_only:
+                    sample_graphlets = sample_graphlets_all_connected
+                else:
+                    sample_graphlets = sample_graphlets_all
             elif type(sampling) is dict:
                 if "n_samples" in sampling:
                     # Get the number of samples
@@ -421,34 +443,34 @@ class GraphletSampling(Kernel):
                 samples = self.sample_graphlets_(A, self.k_, self.n_samples_, self.random_state_)
 
                 if self._method_calling == 1:
-                    for (j, sg) in enumerate(samples):
+                    for (sg, count) in samples:
                         # add the graph to an isomorphism class
                         if len(self._graph_bins) == 0:
                             self._graph_bins[0] = sg
-                            local_values[(i, 0)] = 1
+                            local_values[(i, 0)] = count
                         else:
                             newbin = True
                             for k in range(len(self._graph_bins)):
                                 if self._graph_bins[k].isomorphic(sg):
                                     newbin = False
-                                    local_values[(i, k)] = local_values.get((i, k), 0) + 1
+                                    local_values[(i, k)] = local_values.get((i, k), 0) + count
                                     break
                             if newbin:
-                                local_values[(i, len(self._graph_bins))] = 1
+                                local_values[(i, len(self._graph_bins))] = count
                                 self._graph_bins[len(self._graph_bins)] = sg
                 elif self._method_calling == 3:
-                    for (j, sg) in enumerate(samples):
+                    for (sg, count) in samples:
                         # add the graph to an isomorphism class
                         newbin = True
                         for k in range(len(self._graph_bins)):
                             if self._graph_bins[k].isomorphic(sg):
                                 newbin = False
-                                local_values[(i, k)] = local_values.get((i, k), 0) + 1
+                                local_values[(i, k)] = local_values.get((i, k), 0) + count
                                 break
                         if newbin:
                             if len(self._Y_graph_bins) == 0:
                                 self._Y_graph_bins[0] = sg
-                                local_values[(i, len(self._graph_bins))] = 1
+                                local_values[(i, len(self._graph_bins))] = count
                             else:
                                 newbin_Y = True
                                 start = len(self._graph_bins)
@@ -457,11 +479,11 @@ class GraphletSampling(Kernel):
                                     if self._Y_graph_bins[l].isomorphic(sg):
                                         newbin_Y = False
                                         bin_key = (i, l + start)
-                                        local_values[bin_key] = local_values.get(bin_key, 0) + 1
+                                        local_values[bin_key] = local_values.get(bin_key, 0) + count
                                         break
                                 if newbin_Y:
                                     idx = start + start_Y
-                                    local_values[(i, idx)] = 1
+                                    local_values[(i, idx)] = count
                                     self._Y_graph_bins[start_Y] = sg
 
             if i == -1:
@@ -496,7 +518,7 @@ def sample_graphlets_probabilistic(A, k, n_samples, rs):
     -------
     graphlets : generator
         Returns a generator of sampled graphlets (as pynauty graphs),
-        from sizes between 3..k.
+        from sizes between 3..k, each with its number of occurrences: 1.
 
     """
     s = list(range(A.shape[0]))
@@ -511,10 +533,10 @@ def sample_graphlets_probabilistic(A, k, n_samples, rs):
     for i in range(n_samples):
         index_rand = rs.choice(s, rsamp(), replace=False)
         Q = A[index_rand, :][:, index_rand]
-        yield bGraph(Q.shape[0], zip(*np.where(Q == 1)))
+        yield bGraph(Q.shape[0], zip(*np.where(Q == 1))), 1
 
 
-def sample_graphlets_all_connected(A, k):
+def sample_graphlets_all_connected(A, k, *args):
     """All the connected graphlets of size k of a given graph.
 
     The implemented algorithm can be found in :cite:`Karakashian2013AnAF` as `ConSubg`.
@@ -531,10 +553,46 @@ def sample_graphlets_all_connected(A, k):
     -------
     graphlets : generator
         Returns a generator of sampled graphlets (as pynauty graphs),
-        of size k.
+        of size k, each with its number of occurrences: 1.
 
     """
     G = {i: set(np.where(A[i, :] != 0)[0]) for i in range(A.shape[0])}
     for s in ConSubg(G, k, np.all(A == A.T)):
         enum = {j: i for i, j in enumerate(s)}
-        yield bGraph(len(s), iter((enum[i], enum[j]) for i in s for j in s & G[i]))
+        yield bGraph(len(s), iter((enum[i], enum[j]) for i in s for j in s & G[i])), 1
+
+
+def sample_graphlets_all(A, k, *args):
+    """All the graphlets of size k of a given graph, also the disconnected ones.
+
+    Parameters
+    ----------
+    A : np.array
+        A binary array defining a certain graph.
+
+    k : int
+        The dimension of the graphlets.
+
+    Returns
+    -------
+    graphlets : generator
+        Returns a generator of the graphlets (as pynauty graphs) of size k,
+        each with its number of occurrences.
+
+    """
+    A, counts = A == 1, Counter()
+    nodes = chain.from_iterable(combinations(range(A.shape[0]), k))
+    while True:
+        # Go through the subsets of k nodes in blocks, to bound the memory
+        s = np.fromiter(islice(nodes, 100000 * k), dtype=int).reshape(-1, k)
+        if len(s) == 0:
+            break
+        # Many of them have the same adjacency matrix: count each only once
+        Q = A[s[:, :, None], s[:, None, :]].reshape(-1, k * k)
+        Q, n = np.unique(np.packbits(Q, axis=1), axis=0, return_counts=True)
+        for q, c in zip(Q, n):
+            counts[q.tobytes()] += int(c)
+
+    for q, c in counts.items():
+        Q = np.unpackbits(np.frombuffer(q, dtype=np.uint8), count=k * k)
+        yield bGraph(k, zip(*np.where(Q.reshape(k, k) == 1))), c
