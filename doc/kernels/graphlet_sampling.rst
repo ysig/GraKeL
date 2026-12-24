@@ -35,9 +35,20 @@ Following Weissman et al. :cite:`weissman2003inequalities`, they showed that by 
 of graphlets the empirical distribution of graphlets will be sufficiently close to their actual distribution
 in the graph.
 
-Below follows the implemented graphlet sampling kernel. By using the parameter *sampling* the user
-can explore various possibilities from sampling all graphlets, to sampling probabilistically based
-either on the number of samples or the satisfaction of a certain probabilistic on error.
+The implementation below can compute the feature vectors in three ways:
+
+- By default, it counts all the *connected* graphlets of size :math:`k`.
+- With :code:`connected_only=False`, it counts all the graphlets of size :math:`k`, as in the definition
+  above. It then goes through all the :math:`\binom{n}{k}` subgraphs, which is slow for large graphs, but the
+  disconnected graphlets can matter: on MUTAG, Shervashidze et al. report an accuracy of 82.2% with all the
+  graphlets of size 4, and of 69.0% with only the connected ones.
+- With :code:`sampling`, it draws random graphlets of size 3 to :math:`k`, connected or not. Their number is
+  either given as :code:`n_samples`, or computed such that the estimated distribution is within
+  :code:`epsilon` of the actual one with probability at least 1 - :code:`delta`.
+
+.. versionchanged:: 0.1.12
+   The counts were corrected, so kernel values differ from those of earlier versions (see
+   :doc:`What's New </index>`). The errors were spotted by `@Egbertjing <https://github.com/Egbertjing>`__.
 
 .. currentmodule:: grakel
 
