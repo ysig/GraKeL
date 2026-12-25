@@ -46,6 +46,9 @@ The implementation below can compute the feature vectors in three ways:
   either given as :code:`n_samples`, or computed such that the estimated distribution is within
   :code:`epsilon` of the actual one with probability at least 1 - :code:`delta`.
 
+.. versionchanged:: 0.1.13
+   Directed graphs are handled correctly, so kernel values differ from those of earlier versions for them.
+
 .. versionchanged:: 0.1.12
    The counts were corrected, so kernel values differ from those of earlier versions (see
    :doc:`What's New </index>`). The errors were spotted by `@Egbertjing <https://github.com/Egbertjing>`__.
