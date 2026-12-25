@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -7,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>grakel.datasets.base &#8212; GraKeL 0.1.11 documentation</title>
+    <title>grakel.datasets.base &#8212; GraKeL 0.1.12 documentation</title>
   
   
   
@@ -26,23 +25,23 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/supplementary.css?v=43a1fbfa" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=1e825a29"></script>
+    <script src="../../../_static/documentation_options.js?v=297ad043"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -51,8 +50,9 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.11" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -100,7 +100,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -124,8 +124,8 @@
       
     
     
-    <img src="../../../_static/logo.svg" class="logo__image only-light" alt="GraKeL 0.1.11 documentation - Home"/>
-    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="GraKeL 0.1.11 documentation - Home"/>
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt="GraKeL 0.1.12 documentation - Home"/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="GraKeL 0.1.12 documentation - Home"/>
   
   
 </a></div>
@@ -192,7 +192,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -203,15 +203,15 @@
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -248,7 +248,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -269,7 +269,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -339,15 +339,15 @@
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -413,7 +413,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -437,7 +437,7 @@
                 <article class="bd-article">
                   
   <h1>Source code for grakel.datasets.base</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;The base file for loading default datasets.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""The base file for loading default datasets."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
@@ -460,112 +460,112 @@
 <span class="k">global</span> <span class="n">datasets_metadata</span><span class="p">,</span> <span class="n">symmetric_dataset</span>
 
 <span class="n">dataset_metadata</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;AIDS&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-             <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/AIDS.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;BZR&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-            <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/BZR.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;BZR_MD&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-               <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/BZR_MD.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;COIL-DEL&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                 <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/COIL-DEL.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;COIL-RAG&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-                 <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/COIL-RAG.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;COLLAB&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-               <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/COLLAB.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;COX2&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-             <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/COX2.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;COX2_MD&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-                <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/COX2_MD.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;DHFR&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-             <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/DHFR.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;DHFR_MD&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-                <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/DHFR_MD.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;ER_MD&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-              <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/ER_MD.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;DD&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-           <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/DD.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;ENZYMES&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/ENZYMES.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Cuneiform&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-                  <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Cuneiform.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;FINGERPRINT&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-                    <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Fingerprint.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;FIRSTMM_DB&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-                   <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/graphkerneldatasets/FIRSTMM_DB.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;FRANKENSTEIN&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                     <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/FRANKENSTEIN.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;IMDB-BINARY&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                    <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/IMDB-BINARY.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;IMDB-MULTI&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                   <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/graphkerneldatasets/IMDB-MULTI.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Letter-high&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                    <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Letter-high.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Letter-low&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                   <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Letter-low.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Letter-med&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                   <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Letter-med.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Mutagenicity&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                     <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Mutagenicity.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;MSRC_9&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-               <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/MSRC_9.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;MSRC_21&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/MSRC_21.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;MSRC_21C&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                 <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/MSRC_21C.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;MUTAG&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-              <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/MUTAG.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;NCI1&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-             <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/NCI1.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;NCI109&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-               <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/NCI109.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;PTC_FM&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-               <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/PTC_FM.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;PTC_FR&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-               <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/PTC_FR.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;PTC_MM&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-               <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/PTC_MM.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;PTC_MR&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-               <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/PTC_MR.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;PROTEINS&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                 <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/PROTEINS.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;PROTEINS_full&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                      <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/PROTEINS_full.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;REDDIT-BINARY&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                      <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/REDDIT-BINARY.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;REDDIT-MULTI-5K&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                        <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/REDDIT-MULTI-5K.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;REDDIT-MULTI-12K&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                         <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/REDDIT-MULTI-12K.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;SYNTHETIC&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                  <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/SYNTHETIC.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;SYNTHETICnew&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                     <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/SYNTHETICnew.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Synthie&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Synthie.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_AHR&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                  <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Tox21_AHR.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_AR&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                 <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Tox21_AR.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_AR-LBD&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                     <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Tox21_AR-LBD.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_ARE&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                  <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ARE.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_aromatase&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                        <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Tox21_aromatase.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_ATAD5&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                    <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ATAD5.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_ER&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                 <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ER.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_ER_LBD&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                     <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ER_LBD.zipp&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_HSE&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                  <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Tox21_HSE.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_MMP&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                  <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Tox21_MMP.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_p53&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                  <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/Tox21_p53.zip&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;Tox21_PPAR-gamma&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nl&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;el&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;na&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;ea&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                         <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;https://www.chrsmrrs.com/graphkerneldatasets/ox21_PPAR-gamma.zip&quot;</span><span class="p">}</span>
+    <span class="s2">"AIDS"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+             <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/AIDS.zip"</span><span class="p">},</span>
+    <span class="s2">"BZR"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/BZR.zip"</span><span class="p">},</span>
+    <span class="s2">"BZR_MD"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+               <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/BZR_MD.zip"</span><span class="p">},</span>
+    <span class="s2">"COIL-DEL"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                 <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/COIL-DEL.zip"</span><span class="p">},</span>
+    <span class="s2">"COIL-RAG"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                 <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/COIL-RAG.zip"</span><span class="p">},</span>
+    <span class="s2">"COLLAB"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+               <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/COLLAB.zip"</span><span class="p">},</span>
+    <span class="s2">"COX2"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+             <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/COX2.zip"</span><span class="p">},</span>
+    <span class="s2">"COX2_MD"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/COX2_MD.zip"</span><span class="p">},</span>
+    <span class="s2">"DHFR"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+             <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/DHFR.zip"</span><span class="p">},</span>
+    <span class="s2">"DHFR_MD"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/DHFR_MD.zip"</span><span class="p">},</span>
+    <span class="s2">"ER_MD"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+              <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/ER_MD.zip"</span><span class="p">},</span>
+    <span class="s2">"DD"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+           <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/DD.zip"</span><span class="p">},</span>
+    <span class="s2">"ENZYMES"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/ENZYMES.zip"</span><span class="p">},</span>
+    <span class="s2">"Cuneiform"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                  <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Cuneiform.zip"</span><span class="p">},</span>
+    <span class="s2">"FINGERPRINT"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                    <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Fingerprint.zip"</span><span class="p">},</span>
+    <span class="s2">"FIRSTMM_DB"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                   <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/graphkerneldatasets/FIRSTMM_DB.zip"</span><span class="p">},</span>
+    <span class="s2">"FRANKENSTEIN"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                     <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/FRANKENSTEIN.zip"</span><span class="p">},</span>
+    <span class="s2">"IMDB-BINARY"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                    <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/IMDB-BINARY.zip"</span><span class="p">},</span>
+    <span class="s2">"IMDB-MULTI"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                   <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/graphkerneldatasets/IMDB-MULTI.zip"</span><span class="p">},</span>
+    <span class="s2">"Letter-high"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                    <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Letter-high.zip"</span><span class="p">},</span>
+    <span class="s2">"Letter-low"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                   <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Letter-low.zip"</span><span class="p">},</span>
+    <span class="s2">"Letter-med"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                   <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Letter-med.zip"</span><span class="p">},</span>
+    <span class="s2">"Mutagenicity"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                     <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Mutagenicity.zip"</span><span class="p">},</span>
+    <span class="s2">"MSRC_9"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+               <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/MSRC_9.zip"</span><span class="p">},</span>
+    <span class="s2">"MSRC_21"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/MSRC_21.zip"</span><span class="p">},</span>
+    <span class="s2">"MSRC_21C"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                 <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/MSRC_21C.zip"</span><span class="p">},</span>
+    <span class="s2">"MUTAG"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+              <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/MUTAG.zip"</span><span class="p">},</span>
+    <span class="s2">"NCI1"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+             <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/NCI1.zip"</span><span class="p">},</span>
+    <span class="s2">"NCI109"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+               <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/NCI109.zip"</span><span class="p">},</span>
+    <span class="s2">"PTC_FM"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+               <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/PTC_FM.zip"</span><span class="p">},</span>
+    <span class="s2">"PTC_FR"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+               <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/PTC_FR.zip"</span><span class="p">},</span>
+    <span class="s2">"PTC_MM"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+               <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/PTC_MM.zip"</span><span class="p">},</span>
+    <span class="s2">"PTC_MR"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+               <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/PTC_MR.zip"</span><span class="p">},</span>
+    <span class="s2">"PROTEINS"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                 <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/PROTEINS.zip"</span><span class="p">},</span>
+    <span class="s2">"PROTEINS_full"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/PROTEINS_full.zip"</span><span class="p">},</span>
+    <span class="s2">"REDDIT-BINARY"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/REDDIT-BINARY.zip"</span><span class="p">},</span>
+    <span class="s2">"REDDIT-MULTI-5K"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                        <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/REDDIT-MULTI-5K.zip"</span><span class="p">},</span>
+    <span class="s2">"REDDIT-MULTI-12K"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                         <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/REDDIT-MULTI-12K.zip"</span><span class="p">},</span>
+    <span class="s2">"SYNTHETIC"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                  <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/SYNTHETIC.zip"</span><span class="p">},</span>
+    <span class="s2">"SYNTHETICnew"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                     <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/SYNTHETICnew.zip"</span><span class="p">},</span>
+    <span class="s2">"Synthie"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Synthie.zip"</span><span class="p">},</span>
+    <span class="s2">"Tox21_AHR"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                  <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Tox21_AHR.zip"</span><span class="p">},</span>
+    <span class="s2">"Tox21_AR"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                 <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Tox21_AR.zip"</span><span class="p">},</span>
+    <span class="s2">"Tox21_AR-LBD"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                     <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Tox21_AR-LBD.zip"</span><span class="p">},</span>
+    <span class="s2">"Tox21_ARE"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                  <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ARE.zip"</span><span class="p">},</span>
+    <span class="s2">"Tox21_aromatase"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                        <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Tox21_aromatase.zip"</span><span class="p">},</span>
+    <span class="s2">"Tox21_ATAD5"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                    <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ATAD5.zip"</span><span class="p">},</span>
+    <span class="s2">"Tox21_ER"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                 <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ER.zip"</span><span class="p">},</span>
+    <span class="s2">"Tox21_ER_LBD"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                     <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ER_LBD.zipp"</span><span class="p">},</span>
+    <span class="s2">"Tox21_HSE"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                  <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Tox21_HSE.zip"</span><span class="p">},</span>
+    <span class="s2">"Tox21_MMP"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                  <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Tox21_MMP.zip"</span><span class="p">},</span>
+    <span class="s2">"Tox21_p53"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                  <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/Tox21_p53.zip"</span><span class="p">},</span>
+    <span class="s2">"Tox21_PPAR-gamma"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"el"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"na"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"ea"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                         <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"https://www.chrsmrrs.com/graphkerneldatasets/ox21_PPAR-gamma.zip"</span><span class="p">}</span>
 <span class="p">}</span>
 
 <span class="n">symmetric_dataset</span> <span class="o">=</span> <span class="kc">False</span>
@@ -579,7 +579,7 @@
         <span class="n">produce_labels_nodes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">as_graphs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">is_symmetric</span><span class="o">=</span><span class="n">symmetric_dataset</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a dataset iterable for GraphKernel.</span>
+<span class="w">    </span><span class="sd">"""Create a dataset iterable for GraphKernel.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -618,16 +618,16 @@
 <span class="sd">        An one dimensional array of graph classes aligned with the lines</span>
 <span class="sd">        of the `Gs` iterable. Useful for classification.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">indicator_path</span> <span class="o">=</span> <span class="s2">&quot;./&quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">+</span><span class="s2">&quot;/&quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">+</span><span class="s2">&quot;_graph_indicator.txt&quot;</span>
-    <span class="n">edges_path</span> <span class="o">=</span> <span class="s2">&quot;./&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;_A.txt&quot;</span>
-    <span class="n">node_labels_path</span> <span class="o">=</span> <span class="s2">&quot;./&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;_node_labels.txt&quot;</span>
-    <span class="n">node_attributes_path</span> <span class="o">=</span> <span class="s2">&quot;./&quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">+</span><span class="s2">&quot;/&quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">+</span><span class="s2">&quot;_node_attributes.txt&quot;</span>
-    <span class="n">edge_labels_path</span> <span class="o">=</span> <span class="s2">&quot;./&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;_edge_labels.txt&quot;</span>
+<span class="sd">    """</span>
+    <span class="n">indicator_path</span> <span class="o">=</span> <span class="s2">"./"</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">+</span><span class="s2">"/"</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">+</span><span class="s2">"_graph_indicator.txt"</span>
+    <span class="n">edges_path</span> <span class="o">=</span> <span class="s2">"./"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"/"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"_A.txt"</span>
+    <span class="n">node_labels_path</span> <span class="o">=</span> <span class="s2">"./"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"/"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"_node_labels.txt"</span>
+    <span class="n">node_attributes_path</span> <span class="o">=</span> <span class="s2">"./"</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">+</span><span class="s2">"/"</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">+</span><span class="s2">"_node_attributes.txt"</span>
+    <span class="n">edge_labels_path</span> <span class="o">=</span> <span class="s2">"./"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"/"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"_edge_labels.txt"</span>
     <span class="n">edge_attributes_path</span> <span class="o">=</span> \
-        <span class="s2">&quot;./&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;_edge_attributes.txt&quot;</span>
+        <span class="s2">"./"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"/"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"_edge_attributes.txt"</span>
     <span class="n">graph_classes_path</span> <span class="o">=</span> \
-        <span class="s2">&quot;./&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;_graph_labels.txt&quot;</span>
+        <span class="s2">"./"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"/"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"_graph_labels.txt"</span>
 
     <span class="c1"># node graph correspondence</span>
     <span class="n">ngc</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
@@ -641,7 +641,7 @@
     <span class="n">edge_labels</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
 
     <span class="c1"># Associate graphs nodes with indexes</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">indicator_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">indicator_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
             <span class="n">ngc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
             <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">Graphs</span><span class="p">:</span>
@@ -652,9 +652,9 @@
                 <span class="n">edge_labels</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
 
     <span class="c1"># Extract graph edges</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">edges_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">edges_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
-            <span class="n">edge</span> <span class="o">=</span> <span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)</span>
+            <span class="n">edge</span> <span class="o">=</span> <span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
             <span class="n">elc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
             <span class="n">Graphs</span><span class="p">[</span><span class="n">ngc</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">])]]</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">])))</span>
             <span class="k">if</span> <span class="n">is_symmetric</span><span class="p">:</span>
@@ -663,20 +663,20 @@
     <span class="c1"># Extract node attributes</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">prefer_attr_nodes</span> <span class="ow">and</span>
         <span class="n">dataset_metadata</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-                <span class="s2">&quot;na&quot;</span><span class="p">,</span>
+                <span class="s2">"na"</span><span class="p">,</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">node_attributes_path</span><span class="p">)</span>
                 <span class="p">)):</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">node_attributes_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">node_attributes_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
                 <span class="n">node_labels</span><span class="p">[</span><span class="n">ngc</span><span class="p">[</span><span class="n">i</span><span class="p">]][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> \
                     <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">num</span><span class="p">)</span> <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span>
-                     <span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)]</span>
+                     <span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)]</span>
     <span class="c1"># Extract node labels</span>
     <span class="k">elif</span> <span class="n">dataset_metadata</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-            <span class="s2">&quot;nl&quot;</span><span class="p">,</span>
+            <span class="s2">"nl"</span><span class="p">,</span>
             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">node_labels_path</span><span class="p">)</span>
             <span class="p">):</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">node_labels_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">node_labels_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
                 <span class="n">node_labels</span><span class="p">[</span><span class="n">ngc</span><span class="p">[</span><span class="n">i</span><span class="p">]][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
     <span class="k">elif</span> <span class="n">produce_labels_nodes</span><span class="p">:</span>
@@ -686,23 +686,23 @@
     <span class="c1"># Extract edge attributes</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">prefer_attr_edges</span> <span class="ow">and</span>
         <span class="n">dataset_metadata</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-            <span class="s2">&quot;ea&quot;</span><span class="p">,</span>
+            <span class="s2">"ea"</span><span class="p">,</span>
             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">edge_attributes_path</span><span class="p">)</span>
             <span class="p">)):</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">edge_attributes_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">edge_attributes_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
                 <span class="n">attrs</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">num</span><span class="p">)</span>
-                         <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)]</span>
+                         <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)]</span>
                 <span class="n">edge_labels</span><span class="p">[</span><span class="n">ngc</span><span class="p">[</span><span class="n">elc</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]]][</span><span class="n">elc</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="o">=</span> <span class="n">attrs</span>
                 <span class="k">if</span> <span class="n">is_symmetric</span><span class="p">:</span>
                     <span class="n">edge_labels</span><span class="p">[</span><span class="n">ngc</span><span class="p">[</span><span class="n">elc</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">]]][(</span><span class="n">elc</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">elc</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">])]</span> <span class="o">=</span> <span class="n">attrs</span>
 
     <span class="c1"># Extract edge labels</span>
     <span class="k">elif</span> <span class="n">dataset_metadata</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-            <span class="s2">&quot;el&quot;</span><span class="p">,</span>
+            <span class="s2">"el"</span><span class="p">,</span>
             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">edge_labels_path</span><span class="p">)</span>
             <span class="p">):</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">edge_labels_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">edge_labels_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
                 <span class="n">edge_labels</span><span class="p">[</span><span class="n">ngc</span><span class="p">[</span><span class="n">elc</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]]][</span><span class="n">elc</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
                 <span class="k">if</span> <span class="n">is_symmetric</span><span class="p">:</span>
@@ -719,7 +719,7 @@
 
     <span class="k">if</span> <span class="n">with_classes</span><span class="p">:</span>
         <span class="n">classes</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">graph_classes_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">graph_classes_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
                 <span class="n">classes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
 
@@ -730,7 +730,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_download_zip</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">output_name</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Download a file from a requested url and store locally.</span>
+<span class="w">    </span><span class="sd">"""Download a file from a requested url and store locally.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -744,19 +744,19 @@
 <span class="sd">    -------</span>
 <span class="sd">    None.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">ctx</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">create_default_context</span><span class="p">(</span><span class="n">ssl</span><span class="o">.</span><span class="n">Purpose</span><span class="o">.</span><span class="n">SERVER_AUTH</span><span class="p">)</span>
-    <span class="n">filename</span> <span class="o">=</span> <span class="n">output_name</span> <span class="o">+</span> <span class="s2">&quot;.zip&quot;</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="n">output_name</span> <span class="o">+</span> <span class="s2">".zip"</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">data_url</span> <span class="o">=</span> <span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="n">ctx</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">HTTPError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">code</span> <span class="o">==</span> <span class="mi">404</span><span class="p">:</span>
-            <span class="n">e</span><span class="o">.</span><span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;Dataset &#39;</span><span class="si">%s</span><span class="s2">&#39; not found on mldata.org.&quot;</span> <span class="o">%</span> <span class="n">output_name</span>
+            <span class="n">e</span><span class="o">.</span><span class="n">msg</span> <span class="o">=</span> <span class="s2">"Dataset '</span><span class="si">%s</span><span class="s2">' not found on mldata.org."</span> <span class="o">%</span> <span class="n">output_name</span>
         <span class="k">raise</span>
 
     <span class="c1"># Store Zip File</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;w+b&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_file</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">'w+b'</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_file</span><span class="p">:</span>
             <span class="n">copyfileobj</span><span class="p">(</span><span class="n">data_url</span><span class="p">,</span> <span class="n">zip_file</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
         <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
@@ -776,7 +776,7 @@
         <span class="n">prefer_attr_nodes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">prefer_attr_edges</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">as_graphs</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Access a large collection of benchmark datasets from TU Dortmund :cite:`KKMMN2016`.</span>
+<span class="w">    </span><span class="sd">"""Access a large collection of benchmark datasets from TU Dortmund :cite:`KKMMN2016`.</span>
 
 <span class="sd">    For more info visit: :xref:`gd`</span>
 
@@ -790,7 +790,7 @@
 
 <span class="sd">    data_home : string, default=None</span>
 <span class="sd">        Specify another download and cache folder for the datasets.</span>
-<span class="sd">        By default all grakel data is stored in &#39;~/grakel_data&#39; subfolders.</span>
+<span class="sd">        By default all grakel data is stored in '~/grakel_data' subfolders.</span>
 
 <span class="sd">    download_if_missing : boolean, default=True</span>
 <span class="sd">        If False, raise a IOError if the data is not locally available instead</span>
@@ -825,40 +825,40 @@
 <span class="sd">        Returns a list of all the classes corresponding to each graph by</span>
 <span class="sd">        order of input.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">dataset_metadata</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">data_home</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">data_home</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">&quot;~&quot;</span><span class="p">),</span> <span class="s1">&#39;grakel_data&#39;</span><span class="p">)</span>
+            <span class="n">data_home</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">"~"</span><span class="p">),</span> <span class="s1">'grakel_data'</span><span class="p">)</span>
 
         <span class="n">exists</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">data_home</span><span class="p">)</span>
-        <span class="n">missing</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data_home</span><span class="p">,</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">&quot;.zip&quot;</span><span class="p">))</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data_home</span><span class="p">,</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">".zip"</span><span class="p">))</span>
         <span class="n">cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">download_if_missing</span><span class="p">:</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">exists</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Initializing folder at&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">data_home</span><span class="p">))</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s2">"Initializing folder at"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">data_home</span><span class="p">))</span>
                     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">data_home</span><span class="p">)</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">data_home</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Downloading dataset for&quot;</span><span class="p">,</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">&quot;..&quot;</span><span class="p">)</span>
-                <span class="n">_download_zip</span><span class="p">(</span><span class="n">dataset_metadata</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">&quot;link&quot;</span><span class="p">],</span> <span class="n">name</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"Downloading dataset for"</span><span class="p">,</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">".."</span><span class="p">)</span>
+                <span class="n">_download_zip</span><span class="p">(</span><span class="n">dataset_metadata</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"link"</span><span class="p">],</span> <span class="n">name</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">IOError</span><span class="p">(</span><span class="s1">&#39;Dataset &#39;</span> <span class="o">+</span> <span class="n">name</span> <span class="o">+</span>
-                              <span class="s1">&#39; was not found on &#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">data_home</span><span class="p">))</span>
+                <span class="k">raise</span> <span class="ne">IOError</span><span class="p">(</span><span class="s1">'Dataset '</span> <span class="o">+</span> <span class="n">name</span> <span class="o">+</span>
+                              <span class="s1">' was not found on '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">data_home</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># move to the general data directory</span>
             <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">data_home</span><span class="p">)</span>
 
-        <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;.zip&#39;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_ref</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'.zip'</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_ref</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Extracting dataset &quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;..&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Extracting dataset "</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">".."</span><span class="p">)</span>
             <span class="n">zip_ref</span><span class="o">.</span><span class="n">extractall</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Parsing dataset &quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;..&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Parsing dataset "</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">".."</span><span class="p">)</span>
 
         <span class="n">data</span> <span class="o">=</span> <span class="n">read_data</span><span class="p">(</span><span class="n">name</span><span class="p">,</span>
                          <span class="n">with_classes</span><span class="o">=</span><span class="n">with_classes</span><span class="p">,</span>
@@ -868,32 +868,32 @@
                          <span class="n">is_symmetric</span><span class="o">=</span><span class="n">symmetric_dataset</span><span class="p">,</span>
                          <span class="n">as_graphs</span><span class="o">=</span><span class="n">as_graphs</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Parse was succesful..&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Parse was succesful.."</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Deleting unzipped dataset files..&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Deleting unzipped dataset files.."</span><span class="p">)</span>
         <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
 
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Going back to the original directory..&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Going back to the original directory.."</span><span class="p">)</span>
         <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">cwd</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">data</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Dataset: &quot;&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;&quot; is currently unsupported.&#39;</span> <span class="o">+</span>
-                         <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">Supported datasets come from &#39;</span>
-                         <span class="s1">&#39;https://chrsmrrs.github.io/datasets/docs/&#39;</span> <span class="o">+</span>
-                         <span class="s1">&#39;datasets/. If your dataset name appears&#39;</span> <span class="o">+</span>
-                         <span class="s1">&#39; them send us a pm, to explain you either why we &#39;</span> <span class="o">+</span>
-                         <span class="s1">&#39;don</span><span class="se">\&#39;</span><span class="s1">t support it, or to update our dataset &#39;</span> <span class="o">+</span>
-                         <span class="s1">&#39;database.&#39;</span><span class="p">)</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Dataset: "'</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">+</span><span class="s1">'" is currently unsupported.'</span> <span class="o">+</span>
+                         <span class="s1">'</span><span class="se">\n</span><span class="s1">Supported datasets come from '</span>
+                         <span class="s1">'https://chrsmrrs.github.io/datasets/docs/'</span> <span class="o">+</span>
+                         <span class="s1">'datasets/. If your dataset name appears'</span> <span class="o">+</span>
+                         <span class="s1">' them send us a pm, to explain you either why we '</span> <span class="o">+</span>
+                         <span class="s1">'don</span><span class="se">\'</span><span class="s1">t support it, or to update our dataset '</span> <span class="o">+</span>
+                         <span class="s1">'database.'</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="get_dataset_info">
 <a class="viewcode-back" href="../../../generated/grakel.datasets.get_dataset_info.html#grakel.datasets.get_dataset_info">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_dataset_info</span><span class="p">(</span><span class="n">dataset_name</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the info concerning the existence of a certain dataset.</span>
+<span class="w">    </span><span class="sd">"""Return the info concerning the existence of a certain dataset.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -924,7 +924,7 @@
 <span class="sd">            - **link** : A str corresponding to the</span>
 <span class="sd">              download link of the dataset.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">dataset_metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">dataset_name</span><span class="p">,</span> <span class="n">default</span><span class="p">)</span></div>
 
 </pre></div>
@@ -950,8 +950,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -972,7 +972,6 @@
 
   <p class="sphinx-version">
     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
-    <br/>
   </p>
 </div>
       
@@ -985,7 +984,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

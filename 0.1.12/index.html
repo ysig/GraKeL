@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Overview &#8212; GraKeL 0.1.12 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/css/supplementary.css?v=43a1fbfa" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=297ad043"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Documentation" href="documentation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.12" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.svg" class="logo__image only-light" alt="GraKeL 0.1.12 documentation - Home"/>
+    <img src="_static/logo.svg" class="logo__image only-dark pst-js-only" alt="GraKeL 0.1.12 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="documentation.html">
+    Documentation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    GraKeL
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="classes.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ysig/GraKeL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/GraKeL/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="documentation.html">
+    Documentation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    GraKeL
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="classes.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ysig/GraKeL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/GraKeL/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Overview</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#what-s-new">What’s New</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmarks">Benchmarks</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#package-reference">Package Reference</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#acknowledgements">Acknowledgements</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#indices-and-tables">Indices and tables</a></li>
+</ul>
+
+  </nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="overview">
+<h1>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h1>
+<p><em>GraKeL</em> is a Python package which provides implementations of several graph kernels, a family of powerful methods which allow kernel-based learning approaches such as SVMs to work directly on graphs.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="documentation.html">Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="documentation/installation.html">Installing GraKeL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/introduction.html">A Short Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/core_concepts.html">Core Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/creating_kernels.html">Creating your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/contributing.html">Contributing</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="what-s-new">
+<h1>What’s New<a class="headerlink" href="#what-s-new" title="Link to this heading">#</a></h1>
+<ul>
+<li><p>Version <strong>0.1.12</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Python support is now <strong>3.10 to 3.14</strong>: wheels are built for 3.13 and
+3.14 as well, and Python 3.9 is dropped. On 3.9, pip keeps installing
+0.1.11. Building from source needs Cython 3.2 or newer.</p>
+</div>
+<ul class="simple">
+<li><p>A fixed-corpus numerical regression suite under <code class="code docutils literal notranslate"><span class="pre">tests/regression/</span></code>
+freezes the kernel matrices of seven kernels, captured from GraKeL 0.1.10
+(for <code class="code docutils literal notranslate"><span class="pre">GraphletSampling</span></code>, after the fixes below).
+<code class="code docutils literal notranslate"><span class="pre">RandomWalk</span></code> and <code class="code docutils literal notranslate"><span class="pre">RandomWalkLabeled</span></code> are deliberately absent:
+their behaviour differs between versions, so no single reference matrix
+represents them. In 0.1.10 the initialisation of <code class="code docutils literal notranslate"><span class="pre">self.mu_</span></code> in the
+random walk kernel was fixed (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/71">#71</a>), where
+<code class="code docutils literal notranslate"><span class="pre">RandomWalkLabeled</span></code> had returned an all ones matrix (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/96">#96</a>), so 0.1.10 no longer behaves
+like 0.1.8; in 0.1.11 the geometric <code class="code docutils literal notranslate"><span class="pre">RandomWalk</span></code> kernel keeps its
+series convergent: the decay factor is checked against the spectral
+radius of the graphs it is given and lowered, with a warning, when it
+would diverge. Previously this produced negative self similarities and
+NaNs once normalized.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">networkx_from_graph</span></code> converts a <code class="code docutils literal notranslate"><span class="pre">grakel.Graph</span></code> back into a
+NetworkX graph, completing the round trip with
+<code class="code docutils literal notranslate"><span class="pre">graph_from_networkx</span></code>. NetworkX is now an optional dependency,
+installable with <code class="code docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">grakel[networkx]</span></code>, and support is
+pinned to NetworkX &gt;= 3.0.</p></li>
+<li><p>Fixed a label-conversion bug in <code class="code docutils literal notranslate"><span class="pre">Graph</span></code> that silently dropped edge
+labels when converting an adjacency-format graph with edge-only labels to
+the dictionary format.</p></li>
+<li><p>Refitting an estimator no longer reuses state from its previous fit
+(<a class="reference external" href="https://github.com/ysig/GraKeL/pull/138">#138</a>). With
+<code class="code docutils literal notranslate"><span class="pre">normalize=True</span></code>, <code class="code docutils literal notranslate"><span class="pre">transform</span></code> after a second <code class="code docutils literal notranslate"><span class="pre">fit</span></code>
+normalized against the diagonal of the first training set: a shape error
+when the two training sets differ in size, and silently wrong values when
+they have the same size. <code class="code docutils literal notranslate"><span class="pre">ShortestPath</span></code>, <code class="code docutils literal notranslate"><span class="pre">GraphletSampling</span></code>
+and <code class="code docutils literal notranslate"><span class="pre">NeighborhoodSubgraphPairwiseDistance</span></code> carried their own
+feature caches across a refit in the same way, and <code class="code docutils literal notranslate"><span class="pre">OddSth</span></code> crashed
+in a normalized <code class="code docutils literal notranslate"><span class="pre">transform</span></code> that followed <code class="code docutils literal notranslate"><span class="pre">fit</span></code> rather than
+<code class="code docutils literal notranslate"><span class="pre">fit_transform</span></code>.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">RandomWalk</span></code> with the default <code class="code docutils literal notranslate"><span class="pre">method_type=&quot;fast&quot;</span></code> no longer
+fails for the exponential kernel or for a finite <code class="code docutils literal notranslate"><span class="pre">p</span></code> (<a class="reference external" href="https://github.com/ysig/GraKeL/pull/140">#140</a>). It returned a 1x1 array
+instead of a number, which recent numpy refuses to store in the kernel
+matrix (<code class="code docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">setting</span> <span class="pre">an</span> <span class="pre">array</span> <span class="pre">element</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">sequence</span></code>).</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">GraphletSampling</span></code> was checked against the original paper,
+<a class="reference external" href="https://proceedings.mlr.press/v5/shervashidze09a.html">Shervashidze et al. (2009)</a>, and corrected,
+so <strong>its kernel values change</strong>:</p>
+<ul>
+<li><p>Graphlets were counted wrongly. Every graphlet type already seen in an
+earlier graph was counted once too often, and with the default
+<code class="code docutils literal notranslate"><span class="pre">sampling=None</span></code> some connected subgraphs were skipped, depending
+on how the vertices were numbered. Both errors were spotted by
+<a class="reference external" href="https://github.com/Egbertjing">&#64;Egbertjing</a>, who also fixed the
+first one (<a class="reference external" href="https://github.com/ysig/GraKeL/pull/143">#143</a>). Accuracies
+can change as well: on MUTAG, with normalized kernels and <code class="code docutils literal notranslate"><span class="pre">k=4</span></code>,
+the errors had raised the accuracy from 67% to 76%, where the paper
+reports 69%.</p></li>
+<li><p>With <code class="code docutils literal notranslate"><span class="pre">epsilon</span></code> and <code class="code docutils literal notranslate"><span class="pre">delta</span></code>, it drew 2 to 5 times fewer
+samples than the bound in the paper requires for <code class="code docutils literal notranslate"><span class="pre">k</span></code> up to 5, and
+fewer still for larger <code class="code docutils literal notranslate"><span class="pre">k</span></code>. It now draws as many as required, which
+is slower by the same factor. Set <code class="code docutils literal notranslate"><span class="pre">n_samples</span></code> to choose the number
+yourself.</p></li>
+<li><p>The new option <code class="code docutils literal notranslate"><span class="pre">connected_only=False</span></code> counts all graphlets of size
+<code class="code docutils literal notranslate"><span class="pre">k</span></code>, as in the paper, and not only the connected ones. The default
+still counts only the connected ones.</p></li>
+<li><p>With <code class="code docutils literal notranslate"><span class="pre">sampling=None</span></code>, a fitted kernel can now be pickled. Changing
+<code class="code docutils literal notranslate"><span class="pre">k</span></code> with <code class="code docutils literal notranslate"><span class="pre">set_params</span></code> after a fit is no longer ignored.</p></li>
+</ul>
+</li>
+<li><p>The test suite moved from <code class="code docutils literal notranslate"><span class="pre">grakel/tests</span></code> to <code class="code docutils literal notranslate"><span class="pre">tests/</span></code> at the
+root of the repository, so it no longer ships inside the package.</p></li>
+</ul>
+</li>
+<li><p>Version <strong>0.1.11</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>From this release onwards <strong>GraKeL is Python 3 only</strong>. The last release
+that carried any Python 2 support was 0.1.10; if you are still on Python
+2, pin <code class="docutils literal notranslate"><span class="pre">grakel&lt;=0.1.10</span></code>. Supported versions are 3.9 to 3.12.</p>
+</div>
+<ul class="simple">
+<li><p>The Python 2 compatibility layer is gone: <code class="code docutils literal notranslate"><span class="pre">six</span></code> and <code class="code docutils literal notranslate"><span class="pre">future</span></code>
+are no longer dependencies, the <code class="code docutils literal notranslate"><span class="pre">__future__</span></code> imports and the
+<code class="code docutils literal notranslate"><span class="pre">six.moves</span></code> shims have been replaced by their standard library
+equivalents, and the Python 2 C-API wrapper for BLISS has been removed
+along with it. No behaviour changes beyond the fix below.</p></li>
+<li><p>Fixed a latent error in <code class="code docutils literal notranslate"><span class="pre">priority_dict.smallest</span></code>, which used the
+Python 2 <code class="code docutils literal notranslate"><span class="pre">raise(IndexError,</span> <span class="pre">...)</span></code> form. On Python 3 that raises
+<code class="code docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">exceptions</span> <span class="pre">must</span> <span class="pre">derive</span> <span class="pre">from</span> <span class="pre">BaseException</span></code> instead of
+the intended <code class="code docutils literal notranslate"><span class="pre">IndexError</span></code>. The path is reached through the Dijkstra
+and shortest-path kernels on an empty queue.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">setup.py</span></code> no longer imports <code class="code docutils literal notranslate"><span class="pre">distutils</span></code>, which was dropped
+from the standard library in 3.12.</p></li>
+<li><p>Python support is now <strong>3.9 to 3.12</strong>; wheels are built for all of them on
+Linux, macOS and Windows. Python 2 is gone from CI, the docs and the conda
+recipe.</p></li>
+<li><p>Dependency minimums raised to the first versions supporting 3.9: numpy
+1.19, scikit-learn 0.24, Cython 0.29.21 and scipy 1.12. <strong>scipy</strong> is now a
+declared dependency rather than one picked up transitively.</p></li>
+<li><p>Fixes for modern numpy and scipy, which the kernels had stopped working
+against: big-endian sparse dtypes in <code class="code docutils literal notranslate"><span class="pre">VertexHistogram</span></code>, the removed
+<code class="code docutils literal notranslate"><span class="pre">eigvals</span></code> keyword in <code class="code docutils literal notranslate"><span class="pre">SvmTheta</span></code> and <code class="code docutils literal notranslate"><span class="pre">LovaszTheta</span></code>, and
+scalar extraction under numpy 2 in <code class="code docutils literal notranslate"><span class="pre">SubgraphMatching</span></code>.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">WeisfeilerLehman</span></code> no longer fails on a node with no outgoing edges
+(<a class="reference external" href="https://github.com/ysig/GraKeL/issues/119">#119</a>). Note that it
+relabels from outgoing edges, so on directed graphs incoming edges do not
+take part.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">NeighborhoodSubgraphPairwiseDistance</span></code> can be used as a base kernel
+of a framework again (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/120">#120</a>): its <code class="code docutils literal notranslate"><span class="pre">diagonal()</span></code>
+returned a scalar where one value per graph was expected.</p></li>
+<li><p>Printing a <code class="code docutils literal notranslate"><span class="pre">Graph</span></code> works again (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/102">#102</a>).</p></li>
+<li><p>The geometric <code class="code docutils literal notranslate"><span class="pre">RandomWalk</span></code> kernel keeps its series convergent: the
+decay factor is checked against the spectral radius of the graphs it is
+given and lowered, with a warning, when it would diverge. Previously this
+produced negative self similarities and NaNs once normalized.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">GraphHopper</span></code> says when it has been handed discrete labels instead of
+continuous node attributes (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/106">#106</a>), rather than failing with a
+shape mismatch.</p></li>
+<li><p>Tooling: the project builds with <strong>uv</strong>, CI runs on github actions with the
+docs built and published from there, and the release is a single manual
+workflow. CircleCI is gone.</p></li>
+</ul>
+</li>
+<li><p>Version <strong>0.1.10</strong></p>
+<ul class="simple">
+<li><p>Fixes for a batch of reported bugs: <code class="code docutils literal notranslate"><span class="pre">EdgeHistogram</span></code> errors (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/97">#97</a>), one against many comparison
+with <code class="code docutils literal notranslate"><span class="pre">WeisfeilerLehman.transform</span></code> (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/95">#95</a>),
+<code class="code docutils literal notranslate"><span class="pre">RandomWalkLabeled</span></code> returning an all ones matrix (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/96">#96</a>),
+<code class="code docutils literal notranslate"><span class="pre">NeighborhoodSubgraphPairwiseDistance</span></code> diagonals below one (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/94">#94</a>), missing arguments on
+<code class="code docutils literal notranslate"><span class="pre">fit_transform</span></code> (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/75">#75</a>) and the initialisation of
+<code class="code docutils literal notranslate"><span class="pre">self.mu_</span></code> in the random walk kernel (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/71">#71</a>).</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">Graph.copy()</span></code> and a <code class="code docutils literal notranslate"><span class="pre">__repr__</span></code> for graphs (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/90">#90</a>).</p></li>
+<li><p>Newer python and <strong>cvxopt</strong> versions; cp312 wheels were not yet buildable
+at the time of this release.</p></li>
+</ul>
+</li>
+<li><p>Version <strong>0.1.9</strong></p>
+<ul class="simple">
+<li><p>Wheels are built and published from CI for every supported python, with
+win32 dropped following scipy, and musllinux skipped.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">LovaszTheta</span></code> warns on windows, where the underlying solver is
+unreliable.</p></li>
+</ul>
+</li>
+<li><p>Version <strong>0.1a8</strong></p>
+<ul class="simple">
+<li><p>Added a new kernel:
+<a class="reference external" href="https://ysig.github.io/GraKeL/0.1a8/kernels/weisfeiler_lehman_optimal_assignment.html">Weisfeiler-Lehman-Optimal-Assignment</a>.</p></li>
+<li><p>Removed <code class="code docutils literal notranslate"><span class="pre">MultiScaleLaplacian</span></code> as being really slow, and renamed
+<code class="code docutils literal notranslate"><span class="pre">MultiScaleLaplacianFast</span></code> to <code class="code docutils literal notranslate"><span class="pre">MultiScaleLaplacian</span></code>.</p></li>
+<li><p>Fixed minor issues carried over from 0.1a7 (joblib deprecation, skbunch and
+the like).</p></li>
+</ul>
+</li>
+<li><p>Version <strong>0.1a7</strong></p>
+<ul class="simple">
+<li><p>Detailed installation instructions for the c++ extensions on windows.</p></li>
+<li><p>Renamed the <code class="code docutils literal notranslate"><span class="pre">base_kernel</span></code> argument of the frameworks to
+<code class="code docutils literal notranslate"><span class="pre">base_graph_kernel</span></code>, to disambiguate it from the vectorial kernels.</p></li>
+<li><p>Faster floyd-warshall calculation in <code class="code docutils literal notranslate"><span class="pre">graph.py</span></code>.</p></li>
+<li><p>Large update throughout the documentation.</p></li>
+</ul>
+</li>
+<li><p>Version <strong>0.1a6</strong></p>
+<ul class="simple">
+<li><p>More scikit-learn compatibility: kernels can be initialised by name and
+alias on <code class="code docutils literal notranslate"><span class="pre">GraphKernel</span></code>, fitting and instantiation work from the
+default parameters, the random number generator is standardised on
+<code class="code docutils literal notranslate"><span class="pre">check_random_state</span></code> so <code class="code docutils literal notranslate"><span class="pre">random_seed</span></code> arguments are now
+<code class="code docutils literal notranslate"><span class="pre">random_state</span></code>, and the docstrings carry doctests.</p></li>
+<li><p>More detailed output when a kernel is unsupported.</p></li>
+<li><p>More detailed licensing information covering <strong>cvxopt</strong> and <strong>BLISS</strong>.</p></li>
+<li><p>Bugfix in the (count sensitive) neighborhood hash kernel.</p></li>
+<li><p>Sparse input support for <code class="code docutils literal notranslate"><span class="pre">VertexHistogram</span></code> and <code class="code docutils literal notranslate"><span class="pre">EdgeHistogram</span></code>.</p></li>
+</ul>
+</li>
+<li><p>Version <strong>0.1a5</strong></p>
+<ul class="simple">
+<li><p>Various bugfixes in the kernel implementations.</p></li>
+<li><p>Added <code class="code docutils literal notranslate"><span class="pre">utils</span></code> functions for external operations: converting existing
+<em>graph formats</em> (csv, pandas, networkx) to the grakel native one, <em>k-fold
+cross validation</em> with an SVM, and a <em>kernel matrix transformer</em> for
+manipulating precomputed kernel matrices in a <code class="code docutils literal notranslate"><span class="pre">Transformer</span></code> fashion.</p></li>
+<li><p><strong>Conda</strong> compatibility: visit <a class="reference external" href="https://anaconda.org/ysig/grakel-dev">anaconda.org/ysig/grakel-dev</a>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="benchmarks">
+<h1>Benchmarks<a class="headerlink" href="#benchmarks" title="Link to this heading">#</a></h1>
+<p>To demonstrate the efficiency of the algorithms implemented in <em>GraKeL</em>, we present a comparison of the running times of the implementations of some graph kernels from <em>GraKeL</em> and from other packages. We also compare the running times of the different kernels to each other.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks.html">Benchmarks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/comparison.html">Comparison with Other Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/evaluation.html">Evaluation Study</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="package-reference">
+<h1>Package Reference<a class="headerlink" href="#package-reference" title="Link to this heading">#</a></h1>
+<p>A collection of all classes and functions important for the use and understanding of the <em>GraKeL</em> package.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">GraKeL</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="kernels.html">Kernels (between graphs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graph_kernel.html">GraphKernel (class)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graph.html">Graph (class)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html">Dataset loading utilities</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="classes.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#grakel-graph-graph-class-with-its-utility-functions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">grakel.graph</span></code>: Graph class with its utility functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#grakel-graph-kernels-a-kernel-decorator"><code class="xref py py-mod docutils literal notranslate"><span class="pre">grakel.graph_kernels</span></code>: A kernel decorator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#grakel-kernels-a-collection-of-graph-kernels"><code class="xref py py-mod docutils literal notranslate"><span class="pre">grakel.kernels</span></code>: A collection of graph kernels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#grakel-datasets-datasets"><code class="xref py py-mod docutils literal notranslate"><span class="pre">grakel.datasets</span></code>: Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#grakel-utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">grakel</span></code>: Utils</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="auto_examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials.html#id2">Digit Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials.html#id3">Text Categorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials.html#id4">Weisfeiler-Lehman Optimal Assignment with SVM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials.html#id5">Graph Conversions</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="acknowledgements">
+<h1>Acknowledgements<a class="headerlink" href="#acknowledgements" title="Link to this heading">#</a></h1>
+<p>We would like to thank <a class="reference external" href="https://github.com/Egbertjing">&#64;Egbertjing</a> for spotting the errors in the graphlet counts of <code class="code docutils literal notranslate"><span class="pre">GraphletSampling</span></code>, and for contributing a fix.</p>
+<p>We would like to thank <a class="reference external" href="https://github.com/SneachChea">&#64;SneachChea</a> for a round of tooling, CI, and docs modernization.</p>
+<p>We would like to thank <a class="reference external" href="https://github.com/eddiebergman">&#64;eddiebergman</a> for modernizing our CI and extending our python support.</p>
+</section>
+<section id="indices-and-tables">
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2019, DaSciM (BSD License).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -7,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>grakel.utils &#8212; GraKeL 0.1.11 documentation</title>
+    <title>grakel.utils &#8212; GraKeL 0.1.12 documentation</title>
   
   
   
@@ -26,23 +25,23 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/supplementary.css?v=43a1fbfa" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=1e825a29"></script>
+    <script src="../../_static/documentation_options.js?v=297ad043"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -51,8 +50,9 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.11" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -100,7 +100,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -124,8 +124,8 @@
       
     
     
-    <img src="../../_static/logo.svg" class="logo__image only-light" alt="GraKeL 0.1.11 documentation - Home"/>
-    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="GraKeL 0.1.11 documentation - Home"/>
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt="GraKeL 0.1.12 documentation - Home"/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="GraKeL 0.1.12 documentation - Home"/>
   
   
 </a></div>
@@ -192,7 +192,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -203,15 +203,15 @@
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -248,7 +248,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -269,7 +269,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -339,15 +339,15 @@
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -413,7 +413,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -437,7 +437,7 @@
                 <article class="bd-article">
                   
   <h1>Source code for grakel.utils</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;A file containing useful external functions&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""A file containing useful external functions"""</span>
 <span class="c1"># Author: Ioannis Siglidis &lt;y.siglidis@gmail.com&gt;</span>
 <span class="c1"># License: BSD 3 clause</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -464,7 +464,7 @@
 <div class="viewcode-block" id="KMTransformer">
 <a class="viewcode-back" href="../../generated/grakel.KMTransformer.html#grakel.KMTransformer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KMTransformer</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">,</span> <span class="n">TransformerMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A Kernel Matrix Transformer.</span>
+<span class="w">    </span><span class="sd">"""A Kernel Matrix Transformer.</span>
 
 <span class="sd">    Usefull for using precalculated Kernel Matrices inside scikit-learn pipeline.</span>
 
@@ -485,19 +485,19 @@
 <span class="sd">    ----------</span>
 <span class="sd">    K_ : numpy.array, shape=[n, n]</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 <div class="viewcode-block" id="KMTransformer.__init__">
 <a class="viewcode-back" href="../../generated/grakel.KMTransformer.html#grakel.KMTransformer.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">K</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialise the Kernel Matrix Transformer&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Initialise the Kernel Matrix Transformer"""</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">K</span> <span class="o">=</span> <span class="n">K</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;K&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"K"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize all transformer arguments, needing initialisation.&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="s2">&quot;K&quot;</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Initialize all transformer arguments, needing initialisation."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="s2">"K"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">K</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">]])</span>
             <span class="k">else</span><span class="p">:</span>
@@ -506,16 +506,16 @@
                     <span class="k">try</span><span class="p">:</span>
                         <span class="n">K</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">mat</span>
                     <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;If in an sklearn Bunch K must be under mat&#39;</span><span class="p">)</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'If in an sklearn Bunch K must be under mat'</span><span class="p">)</span>
                 <span class="n">flag</span><span class="p">,</span> <span class="n">M</span> <span class="o">=</span> <span class="n">valid_matrix</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">flag</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;The provided K cannot be converted to a &#39;</span>
-                                     <span class="s1">&#39;two dimensional np.array.&#39;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'The provided K cannot be converted to a '</span>
+                                     <span class="s1">'two dimensional np.array.'</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">K_</span> <span class="o">=</span> <span class="n">M</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="s2">&quot;K&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="s2">"K"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fit a list of indeces.</span>
+<span class="w">        </span><span class="sd">"""Fit a list of indeces.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -527,17 +527,17 @@
 <span class="sd">        self : object</span>
 <span class="sd">            Returns self.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">K_</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">X</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">self</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">fit_transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fit and transform, on the same dataset.</span>
+<span class="w">        </span><span class="sd">"""Fit and transform, on the same dataset.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -553,18 +553,18 @@
 <span class="sd">        K : numpy array, shape = [len(X), len(X)]</span>
 <span class="sd">            Corresping to the values of the X indexes with themselfs.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Initialize the Graph Kernel</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">K_</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">X</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">K_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="p">:][:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the kernel matrix, between given and fitted dataset.</span>
+<span class="w">        </span><span class="sd">"""Calculate the kernel matrix, between given and fitted dataset.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -576,10 +576,10 @@
 <span class="sd">        K : numpy array, shape = [len(Y), len(X)]</span>
 <span class="sd">            Corresping to the values of the Y indexes with X.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">check_is_fitted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">check_is_fitted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'X'</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">K_</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">X</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">K_</span><span class="p">[</span><span class="n">X</span><span class="p">,</span> <span class="p">:][:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">]</span></div>
 
@@ -589,8 +589,8 @@
 <a class="viewcode-back" href="../../generated/grakel.cross_validate_Kfold_SVM.html#grakel.cross_validate_Kfold_SVM">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">cross_validate_Kfold_SVM</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span>
                              <span class="n">n_iter</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">n_splits</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">C_grid</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                             <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">&quot;accuracy&quot;</span><span class="p">,</span> <span class="n">fold_reduce</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cross Validate a list of precomputed kernels with an SVM.</span>
+                             <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"accuracy"</span><span class="p">,</span> <span class="n">fold_reduce</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Cross Validate a list of precomputed kernels with an SVM.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -626,14 +626,14 @@
 <span class="sd">    out : list</span>
 <span class="sd">       A list that contains a list of the reduced folds for each iteration, for each primary</span>
 <span class="sd">       element of K.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Initialise C_grid</span>
     <span class="k">if</span> <span class="n">C_grid</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">C_grid</span> <span class="o">=</span> <span class="p">((</span><span class="mf">10.</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">))</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
     <span class="k">elif</span> <span class="nb">type</span><span class="p">(</span><span class="n">C_grid</span><span class="p">)</span> <span class="ow">is</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">:</span>
         <span class="n">C_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="n">C_grid</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">C_grid</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;C_grid should either be None or a squeezable to 1 dimension np.array&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'C_grid should either be None or a squeezable to 1 dimension np.array'</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">C_grid</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">C_grid</span><span class="p">)</span>
 
@@ -641,14 +641,14 @@
     <span class="k">if</span> <span class="n">fold_reduce</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">fold_reduce</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span>
     <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">callable</span><span class="p">,</span> <span class="n">fold_reduce</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;fold_reduce should be a callable&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'fold_reduce should be a callable'</span><span class="p">)</span>
 
     <span class="c1"># Initialise and check random state</span>
     <span class="n">random_state</span> <span class="o">=</span> <span class="n">check_random_state</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
 
     <span class="c1"># Initialise sklearn pipeline objects</span>
     <span class="n">kfolder</span> <span class="o">=</span> <span class="n">KFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="n">n_splits</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">random_state</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">estimator</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">KMTransformer</span><span class="p">(),</span> <span class="n">SVC</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;precomputed&#39;</span><span class="p">))</span>
+    <span class="n">estimator</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">KMTransformer</span><span class="p">(),</span> <span class="n">SVC</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">'precomputed'</span><span class="p">))</span>
 
     <span class="c1"># Make all the requested folds</span>
     <span class="n">nfolds</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">kfolder</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_iter</span><span class="p">))</span>
@@ -657,11 +657,11 @@
     <span class="k">for</span> <span class="n">ks</span> <span class="ow">in</span> <span class="n">K</span><span class="p">:</span>
         <span class="n">mid</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">valid_matrix</span><span class="p">(</span><span class="n">ks</span><span class="p">):</span>
-            <span class="n">pg</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;svc__C&quot;</span><span class="p">:</span> <span class="n">C_grid</span><span class="p">,</span> <span class="s2">&quot;kmtransformer__K&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">Bunch</span><span class="p">(</span><span class="n">mat</span><span class="o">=</span><span class="n">ks</span><span class="p">)]}</span>
+            <span class="n">pg</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"svc__C"</span><span class="p">:</span> <span class="n">C_grid</span><span class="p">,</span> <span class="s2">"kmtransformer__K"</span><span class="p">:</span> <span class="p">[</span><span class="n">Bunch</span><span class="p">(</span><span class="n">mat</span><span class="o">=</span><span class="n">ks</span><span class="p">)]}</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ks</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">valid_matrix</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ks</span><span class="p">):</span>
-            <span class="n">pg</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">&quot;svc__C&quot;</span><span class="p">:</span> <span class="n">C_grid</span><span class="p">,</span> <span class="s2">&quot;kmtransformer__K&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">Bunch</span><span class="p">(</span><span class="n">mat</span><span class="o">=</span><span class="n">k</span><span class="p">)]}</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ks</span><span class="p">]</span>
+            <span class="n">pg</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"svc__C"</span><span class="p">:</span> <span class="n">C_grid</span><span class="p">,</span> <span class="s2">"kmtransformer__K"</span><span class="p">:</span> <span class="p">[</span><span class="n">Bunch</span><span class="p">(</span><span class="n">mat</span><span class="o">=</span><span class="n">k</span><span class="p">)]}</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ks</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Not a valid object for kernel matrix/ces&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Not a valid object for kernel matrix/ces'</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">kfolds</span> <span class="ow">in</span> <span class="n">nfolds</span><span class="p">:</span>
             <span class="n">fold_info</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
@@ -681,7 +681,7 @@
 <a class="viewcode-back" href="../../generated/grakel.graph_from_networkx.html#grakel.graph_from_networkx">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">graph_from_networkx</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">node_labels_tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_labels_tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_weight_tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                         <span class="n">as_Graph</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">val_node_labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">val_edge_labels</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Transform an iterable of networkx objects to an iterable of Graphs.</span>
+<span class="w">    </span><span class="sd">"""Transform an iterable of networkx objects to an iterable of Graphs.</span>
 
 <span class="sd">    A function for helping a user that has a collection of graphs in networkx to use grakel.</span>
 
@@ -691,11 +691,11 @@
 <span class="sd">            Define where to search for labels of nodes, inside the `node` attribute of each graph.</span>
 <span class="sd">            If None no labels are assigned.</span>
 
-<span class="sd">        edge_labels_tag : tuple</span>
+<span class="sd">        edge_labels_tag : str</span>
 <span class="sd">            Define where to search for labels of edges, inside the `edge` attribute of each graph.</span>
 <span class="sd">            If None no labels are assigned.</span>
 
-<span class="sd">        edge_weight_tag : int</span>
+<span class="sd">        edge_weight_tag : str</span>
 <span class="sd">            Define where to search for weights inside the `edge` attribute of each graph.</span>
 <span class="sd">            If None 1.0 weights are assigned.</span>
 
@@ -715,18 +715,18 @@
 <span class="sd">            Returns a generator containing the same collections to be given as an input for</span>
 <span class="sd">            any grakel kernel.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
-    <span class="n">v2</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="k">if</span> <span class="n">nx</span><span class="o">.</span><span class="n">__version__</span> <span class="o">&gt;</span> <span class="s1">&#39;2.&#39;</span><span class="p">:</span>
-        <span class="n">v2</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+            <span class="s2">"networkx should be installed for using graph_from_networkx. "</span>
+            <span class="s2">"Install it with: pip install grakel[networkx]"</span>
+        <span class="p">)</span>
 
     <span class="k">if</span> <span class="n">node_labels_tag</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">nodel_init</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">val_node_labels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">return</span> <span class="kc">None</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">return</span> <span class="nb">dict</span><span class="p">()</span>
+            <span class="k">return</span> <span class="nb">dict</span><span class="p">()</span> <span class="k">if</span> <span class="n">val_node_labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">nodel_put</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">val_node_labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -738,15 +738,12 @@
         <span class="k">def</span><span class="w"> </span><span class="nf">nodel_put</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
             <span class="n">nl</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">node_labels_tag</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;node_labels_tag must be a str indicating the &#39;</span>
-                         <span class="s1">&#39;tag of the labels inside nodes or None&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'node_labels_tag must be a str indicating the '</span>
+                         <span class="s1">'tag of the labels inside nodes or None'</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">edge_labels_tag</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">edgel_init</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">val_edge_labels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">return</span> <span class="kc">None</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">return</span> <span class="nb">dict</span><span class="p">()</span>
+            <span class="k">return</span> <span class="nb">dict</span><span class="p">()</span> <span class="k">if</span> <span class="n">val_edge_labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">edgel_put</span><span class="p">(</span><span class="n">el</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">val_edge_labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -755,46 +752,31 @@
         <span class="k">def</span><span class="w"> </span><span class="nf">edgel_init</span><span class="p">():</span>
             <span class="k">return</span> <span class="nb">dict</span><span class="p">()</span>
 
-        <span class="k">if</span> <span class="n">v2</span><span class="p">:</span>
-            <span class="k">def</span><span class="w"> </span><span class="nf">edgel_put</span><span class="p">(</span><span class="n">el</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
-                <span class="n">el</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">edge_labels_tag</span><span class="p">]</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">def</span><span class="w"> </span><span class="nf">edgel_put</span><span class="p">(</span><span class="n">el</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
-                <span class="n">el</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">]][</span><span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="n">edge_labels_tag</span><span class="p">]</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">edgel_put</span><span class="p">(</span><span class="n">el</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+            <span class="n">el</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">edge_labels_tag</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;edge_labels_tag must be a str indicating the &#39;</span>
-                         <span class="s1">&#39;tag of the labels inside edges or None&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'edge_labels_tag must be a str indicating the '</span>
+                         <span class="s1">'tag of the labels inside edges or None'</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">edge_weight_tag</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">get_weight</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
             <span class="k">return</span> <span class="mf">1.0</span>
     <span class="k">elif</span> <span class="nb">type</span><span class="p">(</span><span class="n">edge_weight_tag</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">v2</span><span class="p">:</span>
-            <span class="k">def</span><span class="w"> </span><span class="nf">get_weight</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">):</span>
-                <span class="k">return</span> <span class="n">d</span><span class="p">[</span><span class="n">e</span><span class="p">][</span><span class="n">edge_weight_tag</span><span class="p">]</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">def</span><span class="w"> </span><span class="nf">get_weight</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">):</span>
-                <span class="k">return</span> <span class="n">d</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]][</span><span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="n">edge_weight_tag</span><span class="p">]</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">get_weight</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">d</span><span class="p">[</span><span class="n">e</span><span class="p">][</span><span class="n">edge_weight_tag</span><span class="p">]</span>
 
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;weight_labels_tag must be a str indicating  &#39;</span>
-                         <span class="s1">&#39;tag of the labels inside edges or None (1.0)&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'weight_labels_tag must be a str indicating  '</span>
+                         <span class="s1">'tag of the labels inside edges or None (1.0)'</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;X must be an iterable&#39;</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">v2</span><span class="p">:</span>
-        <span class="k">def</span><span class="w"> </span><span class="nf">take_ne</span><span class="p">(</span><span class="n">graph</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span> <span class="n">graph</span><span class="o">.</span><span class="n">edges</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">def</span><span class="w"> </span><span class="nf">take_ne</span><span class="p">(</span><span class="n">graph</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">graph</span><span class="o">.</span><span class="n">node</span><span class="p">,</span> <span class="n">graph</span><span class="o">.</span><span class="n">edge</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'X must be an iterable'</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">G</span> <span class="ow">in</span> <span class="n">X</span><span class="p">:</span>
         <span class="n">graph_object</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
         <span class="n">nl</span> <span class="o">=</span> <span class="n">nodel_init</span><span class="p">()</span>
         <span class="n">el</span> <span class="o">=</span> <span class="n">edgel_init</span><span class="p">()</span>
-        <span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">take_ne</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+        <span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span>
         <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">():</span>
             <span class="n">graph_object</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
             <span class="n">nodel_put</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
@@ -809,10 +791,86 @@
 
 
 
+<div class="viewcode-block" id="networkx_from_graph">
+<a class="viewcode-back" href="../../generated/grakel.networkx_from_graph.html#grakel.networkx_from_graph">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">networkx_from_graph</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">node_labels_tag</span><span class="o">=</span><span class="s1">'label'</span><span class="p">,</span> <span class="n">edge_labels_tag</span><span class="o">=</span><span class="s1">'label'</span><span class="p">,</span>
+                        <span class="n">edge_weight_tag</span><span class="o">=</span><span class="s1">'weight'</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Transform a grakel Graph object to a networkx graph.</span>
+
+<span class="sd">    A function for helping a user that has processed a collection of grakel</span>
+<span class="sd">    graphs return them to the networkx format.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">        G : grakel.Graph</span>
+<span class="sd">            The grakel graph to be converted.</span>
+
+<span class="sd">        node_labels_tag : str or None, default='label'</span>
+<span class="sd">            Define the attribute name under which node labels are stored.</span>
+<span class="sd">            If None, node labels are not attached to the networkx graph.</span>
+
+<span class="sd">        edge_labels_tag : str or None, default='label'</span>
+<span class="sd">            Define the attribute name under which edge labels are stored.</span>
+<span class="sd">            If None, edge labels are not attached to the networkx graph.</span>
+
+<span class="sd">        edge_weight_tag : str or None, default='weight'</span>
+<span class="sd">            Define the attribute name under which edge weights are stored.</span>
+<span class="sd">            If None, weights are not attached (networkx defaults to 1.0).</span>
+
+<span class="sd">        directed : bool, default=False</span>
+<span class="sd">            If True return a networkx.DiGraph, otherwise a networkx.Graph.</span>
+<span class="sd">            Note: grakel.Graph does not store directedness, so this must be</span>
+<span class="sd">            set to match the original graph.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">        netG : networkx.Graph or networkx.DiGraph</span>
+<span class="sd">            The equivalent networkx graph.</span>
+
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+            <span class="s2">"networkx should be installed for using networkx_from_graph. "</span>
+            <span class="s2">"Install it with: pip install grakel[networkx]"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Ensure a dictionary representation and a complete vertex set</span>
+    <span class="n">G</span><span class="o">.</span><span class="n">desired_format</span><span class="p">(</span><span class="s2">"dictionary"</span><span class="p">)</span>
+    <span class="n">edge_dict</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">edge_dictionary</span>
+    <span class="n">node_labels</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">node_labels</span>
+    <span class="n">edge_labels</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">edge_labels</span>
+
+    <span class="n">netG</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">()</span> <span class="k">if</span> <span class="n">directed</span> <span class="k">else</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
+
+    <span class="n">vertices</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span> <span class="k">if</span> <span class="n">G</span><span class="o">.</span><span class="n">vertices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">vertices</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">edge_dict</span><span class="p">)</span>
+    <span class="n">vertices</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">v</span> <span class="k">for</span> <span class="n">vs</span> <span class="ow">in</span> <span class="n">edge_dict</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vs</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">:</span>
+        <span class="n">netG</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="o">**</span><span class="p">({</span><span class="n">node_labels_tag</span><span class="p">:</span> <span class="n">node_labels</span><span class="p">[</span><span class="n">u</span><span class="p">]}</span>
+                            <span class="k">if</span> <span class="n">node_labels_tag</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">node_labels</span>
+                            <span class="ow">and</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">node_labels</span> <span class="k">else</span> <span class="p">{}))</span>
+
+    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">edge_dict</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">edge_dict</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">attrs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">edge_weight_tag</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">attrs</span><span class="p">[</span><span class="n">edge_weight_tag</span><span class="p">]</span> <span class="o">=</span> <span class="n">w</span>
+            <span class="k">if</span> <span class="n">edge_labels_tag</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">edge_labels</span> \
+                    <span class="ow">and</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="ow">in</span> <span class="n">edge_labels</span><span class="p">:</span>
+                <span class="n">attrs</span><span class="p">[</span><span class="n">edge_labels_tag</span><span class="p">]</span> <span class="o">=</span> <span class="n">edge_labels</span><span class="p">[(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)]</span>
+            <span class="n">netG</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="o">**</span><span class="n">attrs</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">netG</span></div>
+
+
+
 <div class="viewcode-block" id="graph_from_pandas">
 <a class="viewcode-back" href="../../generated/grakel.graph_from_pandas.html#grakel.graph_from_pandas">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">graph_from_pandas</span><span class="p">(</span><span class="n">edge_df</span><span class="p">,</span> <span class="n">node_df</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">as_Graph</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Produces a collection of Graph Objects from pandas dataframes.</span>
+<span class="w">    </span><span class="sd">"""Produces a collection of Graph Objects from pandas dataframes.</span>
 
 <span class="sd">    A function for helping a user that has a bunch of graph csv</span>
 <span class="sd">    files make a collection for grakel input.</span>
@@ -854,7 +912,7 @@
 <span class="sd">            Dictionary with keys te keys of the graphs inside the pandas dataframe and values the</span>
 <span class="sd">            corresponding graph object</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataFrame</span>
 
     <span class="k">if</span> <span class="n">node_df</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -872,24 +930,24 @@
         <span class="k">if</span> <span class="n">labs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
                 <span class="n">gidx</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">gtag</span><span class="p">]</span>
-                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;node_label&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"node_label"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">elif</span> <span class="nb">type</span><span class="p">(</span><span class="n">labs</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">list</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
                 <span class="n">gidx</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">gtag</span><span class="p">]</span>
-                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;node_label&quot;</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">labs</span><span class="p">)</span>
+                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"node_label"</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">labs</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
                 <span class="n">gidx</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">gtag</span><span class="p">]</span>
-                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;node_label&quot;</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">labs</span><span class="p">]</span>
+                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"node_label"</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">labs</span><span class="p">]</span>
         <span class="n">throw_error</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;node_df must be a tuple containing a pandas.DataFrame object &#39;</span>
-                         <span class="s1">&#39;a column name corresponding to the valid column index for graphs indexes &#39;</span>
-                         <span class="s1">&#39;and a None, column name or list of column names corresponding to no-labels, &#39;</span>
-                         <span class="s1">&#39;labels or attributes.&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'node_df must be a tuple containing a pandas.DataFrame object '</span>
+                         <span class="s1">'a column name corresponding to the valid column index for graphs indexes '</span>
+                         <span class="s1">'and a None, column name or list of column names corresponding to no-labels, '</span>
+                         <span class="s1">'labels or attributes.'</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">edge_df</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">tuple</span> <span class="ow">and</span>
         <span class="nb">len</span><span class="p">(</span><span class="n">edge_df</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span> <span class="ow">and</span>
@@ -914,60 +972,60 @@
                 <span class="k">pass</span>
         <span class="k">elif</span> <span class="nb">type</span><span class="p">(</span><span class="n">labs</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">list</span><span class="p">:</span>
             <span class="k">def</span><span class="w"> </span><span class="nf">set_label</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">&quot;edge_label&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">d</span><span class="p">[</span><span class="s2">&quot;edge_label&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">"edge_label"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">d</span><span class="p">[</span><span class="s2">"edge_label"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
                 <span class="n">el</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">row</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">labs</span><span class="p">])</span>
-                <span class="n">d</span><span class="p">[</span><span class="s2">&quot;edge_label&quot;</span><span class="p">][</span><span class="n">e</span><span class="p">]</span> <span class="o">=</span> <span class="n">el</span>
+                <span class="n">d</span><span class="p">[</span><span class="s2">"edge_label"</span><span class="p">][</span><span class="n">e</span><span class="p">]</span> <span class="o">=</span> <span class="n">el</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">directed</span><span class="p">:</span>
-                    <span class="n">d</span><span class="p">[</span><span class="s2">&quot;edge_label&quot;</span><span class="p">][(</span><span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span> <span class="o">=</span> <span class="n">el</span>
+                    <span class="n">d</span><span class="p">[</span><span class="s2">"edge_label"</span><span class="p">][(</span><span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span> <span class="o">=</span> <span class="n">el</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">def</span><span class="w"> </span><span class="nf">set_label</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">&quot;edge_label&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">d</span><span class="p">[</span><span class="s2">&quot;edge_label&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">"edge_label"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">d</span><span class="p">[</span><span class="s2">"edge_label"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
                 <span class="n">el</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">labs</span><span class="p">]</span>
-                <span class="n">d</span><span class="p">[</span><span class="s2">&quot;edge_label&quot;</span><span class="p">][</span><span class="n">e</span><span class="p">]</span> <span class="o">=</span> <span class="n">el</span>
+                <span class="n">d</span><span class="p">[</span><span class="s2">"edge_label"</span><span class="p">][</span><span class="n">e</span><span class="p">]</span> <span class="o">=</span> <span class="n">el</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">directed</span><span class="p">:</span>
-                    <span class="n">d</span><span class="p">[</span><span class="s2">&quot;edge_label&quot;</span><span class="p">][(</span><span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span> <span class="o">=</span> <span class="n">el</span>
+                    <span class="n">d</span><span class="p">[</span><span class="s2">"edge_label"</span><span class="p">][(</span><span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span> <span class="o">=</span> <span class="n">el</span>
 
         <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
             <span class="n">src</span><span class="p">,</span> <span class="n">dst</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">src_c</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="n">dst_c</span><span class="p">]</span>
             <span class="n">gidx</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">gtag</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">gidx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">graphs</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">throw_error</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;This graph didn</span><span class="se">\&#39;</span><span class="s1">t appear on node labels dataframe&#39;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'This graph didn</span><span class="se">\'</span><span class="s1">t appear on node labels dataframe'</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-                    <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-                    <span class="k">if</span> <span class="s2">&quot;node_label&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">]:</span>
-                        <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;node_label&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-                    <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;edge_label&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-            <span class="k">if</span> <span class="n">src</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">]:</span>
+                    <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="s2">"node_label"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">]:</span>
+                        <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"node_label"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"edge_label"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">src</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">]:</span>
                 <span class="k">if</span> <span class="n">throw_error</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;This node didn</span><span class="se">\&#39;</span><span class="s1">t appear on node labels dataframe for graph &#39;</span>
-                                     <span class="s1">&#39;with id &#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">gidx</span><span class="p">))</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'This node didn</span><span class="se">\'</span><span class="s1">t appear on node labels dataframe for graph '</span>
+                                     <span class="s1">'with id '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">gidx</span><span class="p">))</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">][</span><span class="n">src</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-            <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">][</span><span class="n">src</span><span class="p">][</span><span class="n">dst</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_weight</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+                    <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">][</span><span class="n">src</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+            <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">][</span><span class="n">src</span><span class="p">][</span><span class="n">dst</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_weight</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">directed</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">dst</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">dst</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">]:</span>
                     <span class="k">if</span> <span class="n">throw_error</span><span class="p">:</span>
-                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;This node didn</span><span class="se">\&#39;</span><span class="s1">t appear on node labels dataframe &#39;</span>
-                                         <span class="s1">&#39;for graph with id &#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">gidx</span><span class="p">))</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'This node didn</span><span class="se">\'</span><span class="s1">t appear on node labels dataframe '</span>
+                                         <span class="s1">'for graph with id '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">gidx</span><span class="p">))</span>
                     <span class="k">else</span><span class="p">:</span>
-                        <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">][</span><span class="n">dst</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">][</span><span class="n">dst</span><span class="p">][</span><span class="n">src</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_weight</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+                        <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">][</span><span class="n">dst</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">][</span><span class="n">dst</span><span class="p">][</span><span class="n">src</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_weight</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
             <span class="n">set_label</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">graphs</span><span class="p">[</span><span class="n">gidx</span><span class="p">],</span> <span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dst</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;edge_df must be a tuple containing a pandas.DataFrame object &#39;</span>
-                         <span class="s1">&#39;a column name corresponding to a valid column index of the dataframe &#39;</span>
-                         <span class="s1">&#39;that contain the index of the graph that an edge belongs inside the &#39;</span>
-                         <span class="s1">&#39;dataframe, a column name corresponding to weights inside the dataframe&#39;</span>
-                         <span class="s1">&#39;(or None if weights do not exist) and a list of column names &#39;</span>
-                         <span class="s1">&#39;corresponding or column name corresponding to labels or None &#39;</span>
-                         <span class="s1">&#39;if none of this exists&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'edge_df must be a tuple containing a pandas.DataFrame object '</span>
+                         <span class="s1">'a column name corresponding to a valid column index of the dataframe '</span>
+                         <span class="s1">'that contain the index of the graph that an edge belongs inside the '</span>
+                         <span class="s1">'dataframe, a column name corresponding to weights inside the dataframe'</span>
+                         <span class="s1">'(or None if weights do not exist) and a list of column names '</span>
+                         <span class="s1">'corresponding or column name corresponding to labels or None '</span>
+                         <span class="s1">'if none of this exists'</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">Graph</span><span class="p">(</span><span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">],</span> <span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">&quot;node_label&quot;</span><span class="p">],</span> <span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">&quot;edge_label&quot;</span><span class="p">])</span>
-            <span class="k">if</span> <span class="n">as_Graph</span> <span class="k">else</span> <span class="p">[</span><span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">&quot;graph&quot;</span><span class="p">],</span> <span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">&quot;node_label&quot;</span><span class="p">],</span> <span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">&quot;edge_label&quot;</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">Graph</span><span class="p">(</span><span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">],</span> <span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">"node_label"</span><span class="p">],</span> <span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">"edge_label"</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">as_Graph</span> <span class="k">else</span> <span class="p">[</span><span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">"graph"</span><span class="p">],</span> <span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">"node_label"</span><span class="p">],</span> <span class="n">graphs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">"edge_label"</span><span class="p">]]</span>
             <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">graphs</span><span class="o">.</span><span class="n">keys</span><span class="p">()}</span></div>
 
 
@@ -975,8 +1033,8 @@
 <div class="viewcode-block" id="graph_from_csv">
 <a class="viewcode-back" href="../../generated/grakel.graph_from_csv.html#grakel.graph_from_csv">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">graph_from_csv</span><span class="p">(</span><span class="n">edge_files</span><span class="p">,</span> <span class="n">node_files</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">index_type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
-                   <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="n">as_Graph</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Produces a collection of Graph Objects from a collection of csv files.</span>
+                   <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">","</span><span class="p">,</span> <span class="n">as_Graph</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Produces a collection of Graph Objects from a collection of csv files.</span>
 
 <span class="sd">    A function for helping a user that has a bunch of graph csv</span>
 <span class="sd">    files make a collection for grakel input.</span>
@@ -991,11 +1049,11 @@
 
 <span class="sd">                &lt;v_i&gt;&lt;sep&gt;&lt;v_j&gt;[weight][labels/attr]</span>
 
-<span class="sd">                weights: &quot;&lt;sep&gt;&lt;weight&gt;&quot;, &lt;weight_flag&gt; is True</span>
-<span class="sd">                         &quot;&quot;, &lt;weight_flag&gt; is False</span>
-<span class="sd">                labels/attr: &quot;&lt;sep&gt;&lt;label&gt;&quot;, &lt;attributes_flag&gt; is False</span>
-<span class="sd">                             &quot;&lt;sep&gt;&lt;a_1&gt;, .. , &lt;sep&gt;&lt;a_n&gt;&quot;, &lt;attributes_flag&gt; is True</span>
-<span class="sd">                             &quot;&quot;, &lt;attributes_flag&gt; is None</span>
+<span class="sd">                weights: "&lt;sep&gt;&lt;weight&gt;", &lt;weight_flag&gt; is True</span>
+<span class="sd">                         "", &lt;weight_flag&gt; is False</span>
+<span class="sd">                labels/attr: "&lt;sep&gt;&lt;label&gt;", &lt;attributes_flag&gt; is False</span>
+<span class="sd">                             "&lt;sep&gt;&lt;a_1&gt;, .. , &lt;sep&gt;&lt;a_n&gt;", &lt;attributes_flag&gt; is True</span>
+<span class="sd">                             "", &lt;attributes_flag&gt; is None</span>
 
 <span class="sd">        node_files : tuple(iter(str), bool) or None, default=None</span>
 <span class="sd">            node_files = (iter(&lt;node_file_address&gt;), index_type, &lt;attributes_flag&gt;).</span>
@@ -1005,14 +1063,14 @@
 
 <span class="sd">                &lt;v_i&gt;&lt;sep&gt;[labels/attr]</span>
 
-<span class="sd">                labels/attr: &quot;&lt;sep&gt;&lt;label&gt;&quot;, &lt;attributes_flag&gt; is False</span>
-<span class="sd">                             &quot;&lt;sep&gt;&lt;a_1&gt;, .. , &lt;sep&gt;&lt;a_n&gt;&quot;, &lt;attributes_flag&gt; is True</span>
-<span class="sd">                             &quot;&quot;, &lt;attributes_flag&gt; is None</span>
+<span class="sd">                labels/attr: "&lt;sep&gt;&lt;label&gt;", &lt;attributes_flag&gt; is False</span>
+<span class="sd">                             "&lt;sep&gt;&lt;a_1&gt;, .. , &lt;sep&gt;&lt;a_n&gt;", &lt;attributes_flag&gt; is True</span>
+<span class="sd">                             "", &lt;attributes_flag&gt; is None</span>
 
 <span class="sd">        directed : bool, default=False</span>
 <span class="sd">            Defines if the graph should be considered as directed.</span>
 
-<span class="sd">        sep : str, default=&quot;,&quot;</span>
+<span class="sd">        sep : str, default=","</span>
 <span class="sd">            The separator for the csv files.</span>
 
 <span class="sd">        as_Graph : bool, default=False</span>
@@ -1024,17 +1082,17 @@
 <span class="sd">            Returns a generator containing the same collections to be given as an input for</span>
 <span class="sd">            any grakel kernel.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">edge_files_error</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;edge_file argument must contain an iterable of strings of edge files, &#39;</span>
-                         <span class="s1">&#39;a bool weight_flag and attributes_flag bool or None&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'edge_file argument must contain an iterable of strings of edge files, '</span>
+                         <span class="s1">'a bool weight_flag and attributes_flag bool or None'</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">node_files_error</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;node_files argument can be None or contain an iterable of strings&#39;</span>
-                         <span class="s1">&#39;of edge files and attributes_flag bool or None&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'node_files argument can be None or contain an iterable of strings'</span>
+                         <span class="s1">'of edge files and attributes_flag bool or None'</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">index_type</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">type</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;index_type must be a class `type` object&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'index_type must be a class `type` object'</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">edge_files</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">tuple</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">edge_files</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span> <span class="ow">or</span>
             <span class="nb">type</span><span class="p">(</span><span class="n">edge_files</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">bool</span> <span class="ow">or</span>
@@ -1052,7 +1110,7 @@
             <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">:</span>
                 <span class="n">edge_files_error</span><span class="p">()</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Each edge file address must be a valid address&#39;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Each edge file address must be a valid address'</span><span class="p">)</span>
             <span class="n">efs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">node_files</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1064,7 +1122,7 @@
             <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">:</span>
                 <span class="n">edge_files_error</span><span class="p">()</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Each edge file address must be a valid address&#39;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Each edge file address must be a valid address'</span><span class="p">)</span>
             <span class="n">nfs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">node_files_error</span><span class="p">()</span>
@@ -1084,7 +1142,7 @@
         <span class="k">def</span><span class="w"> </span><span class="nf">get_el</span><span class="p">(</span><span class="n">ef</span><span class="p">,</span> <span class="n">g</span><span class="p">):</span>
             <span class="n">el</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">ef</span><span class="p">:</span>
-                <span class="n">q</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">)</span>
+                <span class="n">q</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">)</span>
                 <span class="n">ea</span><span class="p">,</span> <span class="n">eb</span> <span class="o">=</span> <span class="p">[</span><span class="n">index_type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">q</span><span class="p">[:</span><span class="mi">2</span><span class="p">]]</span>
                 <span class="n">m</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span>
                 <span class="n">g</span><span class="p">[</span><span class="n">ea</span><span class="p">][</span><span class="n">eb</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_weight</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
@@ -1097,7 +1155,7 @@
         <span class="k">def</span><span class="w"> </span><span class="nf">get_el</span><span class="p">(</span><span class="n">ef</span><span class="p">,</span> <span class="n">g</span><span class="p">):</span>
             <span class="n">el</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">ef</span><span class="p">:</span>
-                <span class="n">q</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">)</span>
+                <span class="n">q</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">)</span>
                 <span class="n">ea</span><span class="p">,</span> <span class="n">eb</span> <span class="o">=</span> <span class="p">[</span><span class="n">index_type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">q</span><span class="p">[:</span><span class="mi">2</span><span class="p">]]</span>
                 <span class="n">m</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span>
                 <span class="n">g</span><span class="p">[</span><span class="n">ea</span><span class="p">][</span><span class="n">eb</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_weight</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
@@ -1111,7 +1169,7 @@
         <span class="k">for</span> <span class="n">efa</span> <span class="ow">in</span> <span class="n">efs</span><span class="p">:</span>
             <span class="n">nl</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="n">graph_object</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">dict</span><span class="p">)</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">efa</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">ef</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">efa</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">ef</span><span class="p">:</span>
                 <span class="n">el</span> <span class="o">=</span> <span class="n">get_el</span><span class="p">(</span><span class="n">ef</span><span class="p">,</span> <span class="n">graph_object</span><span class="p">)</span>
             <span class="n">graph_object</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">graph_object</span><span class="p">)</span>
 
@@ -1121,28 +1179,28 @@
                 <span class="k">yield</span> <span class="p">[</span><span class="n">graph_object</span><span class="p">,</span> <span class="n">nl</span><span class="p">,</span> <span class="n">el</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">nfs</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">efs</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;The number of edge files and the number of node files must be the same&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'The number of edge files and the number of node files must be the same'</span><span class="p">)</span>
         <span class="k">for</span> <span class="p">(</span><span class="n">nfa</span><span class="p">,</span> <span class="n">efa</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">nfs</span><span class="p">,</span> <span class="n">efs</span><span class="p">):</span>
             <span class="n">graph_object</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">nfa</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">nf</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">nfa</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">nf</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">node_files</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="n">nl</span> <span class="o">=</span> <span class="kc">None</span>
                     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">nf</span><span class="p">:</span>
-                        <span class="n">graph_object</span><span class="p">[</span><span class="n">index_type</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+                        <span class="n">graph_object</span><span class="p">[</span><span class="n">index_type</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
                 <span class="k">elif</span> <span class="n">node_files</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
                     <span class="n">nl</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
                     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">nf</span><span class="p">:</span>
-                        <span class="n">q</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">)</span>
+                        <span class="n">q</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">)</span>
                         <span class="n">graph_object</span><span class="p">[</span><span class="n">index_type</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
                         <span class="n">nl</span><span class="p">[</span><span class="n">index_type</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">i</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">q</span><span class="p">[</span><span class="mi">1</span><span class="p">:]])</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">nl</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
                     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">nf</span><span class="p">:</span>
-                        <span class="n">q</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">)</span>
+                        <span class="n">q</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">)</span>
                         <span class="n">graph_object</span><span class="p">[</span><span class="n">index_type</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
                         <span class="n">nl</span><span class="p">[</span><span class="n">index_type</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())]</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">efa</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">ef</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">efa</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">ef</span><span class="p">:</span>
                 <span class="n">el</span> <span class="o">=</span> <span class="n">get_el</span><span class="p">(</span><span class="n">ef</span><span class="p">,</span> <span class="n">graph_object</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">as_Graph</span><span class="p">:</span>
@@ -1153,7 +1211,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">graph_from_torch_geometric</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">node_one_hot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">edge_one_hot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ignore_y</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Produces a collection of Graph Objects from a collection of csv files.</span>
+<span class="w">    </span><span class="sd">"""Produces a collection of Graph Objects from a collection of csv files.</span>
 
 <span class="sd">    A function for helping a user that has a bunch of graph csv</span>
 <span class="sd">    files make a collection for grakel input.</span>
@@ -1177,19 +1235,19 @@
 <span class="sd">        grakel_graphs : dict</span>
 <span class="sd">            Returns a dictionary with keys:</span>
 
-<span class="sd">                - &#39;graph&#39; : `list[grakel.Graph]`</span>
+<span class="sd">                - 'graph' : `list[grakel.Graph]`</span>
 <span class="sd">                    </span>
 <span class="sd">                    + If input is torch_geometric.data.Data returns a single element.</span>
 <span class="sd">                    </span>
 <span class="sd">                    + If input is torch_geometric.data.Data returns a list of graphs.</span>
 
-<span class="sd">                - &#39;y&#39; : `list[int]`</span>
+<span class="sd">                - 'y' : `list[int]`</span>
 <span class="sd">                    </span>
 <span class="sd">                    + List of labels of graphs.</span>
 <span class="sd">                    </span>
 <span class="sd">                    + If ignore_y is True this argument is ommited.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">one_hot_node</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">node_one_hot</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
@@ -1211,12 +1269,12 @@
         <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">edge_attr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">edge_labels</span> <span class="o">=</span> <span class="p">{</span><span class="n">edges</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span> <span class="n">one_hot_edge</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">edge_attr</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">edge_attr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])}</span>
 
-        <span class="n">x</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;graph&#39;</span><span class="p">:</span> <span class="n">Graph</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">node_labels</span><span class="p">,</span> <span class="n">edge_labels</span><span class="p">)}</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'graph'</span><span class="p">:</span> <span class="n">Graph</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">node_labels</span><span class="p">,</span> <span class="n">edge_labels</span><span class="p">)}</span>
         <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">x</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+                <span class="n">x</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
             <span class="k">except</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Either set ignore_y=True or use a &#39;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Either set ignore_y=True or use a '</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">x</span>
     <span class="k">else</span><span class="p">:</span>
@@ -1229,7 +1287,7 @@
             <span class="n">e</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
             <span class="n">group</span> <span class="o">=</span> <span class="n">lookup</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
             <span class="k">if</span> <span class="n">lookup</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">!=</span> <span class="n">lookup</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">]]:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Both nodes from an edge should correspond to the same graph.&#39;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Both nodes from an edge should correspond to the same graph.'</span><span class="p">)</span>
             <span class="n">edges</span><span class="p">[</span><span class="n">group</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
             <span class="k">if</span>  <span class="n">data</span><span class="o">.</span><span class="n">edge_attr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">edge_labels</span><span class="p">[</span><span class="n">group</span><span class="p">][</span><span class="n">e</span><span class="p">]</span> <span class="o">=</span> <span class="n">one_hot_edge</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">edge_attr</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
@@ -1241,7 +1299,7 @@
 
         <span class="n">x</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">group_id</span><span class="p">:</span>
-            <span class="n">x</span><span class="p">[</span><span class="s1">&#39;graph&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">x</span><span class="p">[</span><span class="s1">'graph'</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                 <span class="n">Graph</span><span class="p">(</span>
                   <span class="n">edges</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> 
                   <span class="p">(</span><span class="n">node_labels</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">if</span> <span class="n">node_labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">),</span>
@@ -1251,9 +1309,9 @@
             <span class="k">if</span> <span class="ow">not</span> <span class="n">ignore_y</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="k">try</span><span class="p">:</span>
-                        <span class="n">x</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()))</span>
+                        <span class="n">x</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()))</span>
                     <span class="k">except</span><span class="p">:</span>
-                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Either set ignore_y=True or input a Data/DataBatch with y attribute.&#39;</span><span class="p">)</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Either set ignore_y=True or input a Data/DataBatch with y attribute.'</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">x</span>
 </pre></div>
 
@@ -1278,8 +1336,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1300,7 +1358,6 @@
 
   <p class="sphinx-version">
     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
-    <br/>
   </p>
 </div>
       
@@ -1313,7 +1370,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

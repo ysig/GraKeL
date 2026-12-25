@@ -140,7 +140,7 @@ Examples that use graph kernels to perform various tasks (e.g., graph classifica
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Example of transforming NetworkX graphs to GraKeL graphs.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Example of transforming NetworkX graphs to GraKeL graphs, and transforming GraKeL graphs back to NetworkX.">
 
 .. only:: html
 

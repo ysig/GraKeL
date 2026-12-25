@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -8,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Overview &#8212; GraKeL 0.1.11 documentation</title>
+    <title>Overview &#8212; GraKeL 0.1.12 documentation</title>
   
   
   
@@ -27,23 +26,23 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/css/supplementary.css?v=43a1fbfa" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=1e825a29"></script>
+    <script src="_static/documentation_options.js?v=297ad043"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,8 +52,9 @@
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Documentation" href="documentation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.11" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -102,7 +102,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -126,8 +126,8 @@
       
     
     
-    <img src="_static/logo.svg" class="logo__image only-light" alt="GraKeL 0.1.11 documentation - Home"/>
-    <img src="_static/logo.svg" class="logo__image only-dark pst-js-only" alt="GraKeL 0.1.11 documentation - Home"/>
+    <img src="_static/logo.svg" class="logo__image only-light" alt="GraKeL 0.1.12 documentation - Home"/>
+    <img src="_static/logo.svg" class="logo__image only-dark pst-js-only" alt="GraKeL 0.1.12 documentation - Home"/>
   
   
 </a></div>
@@ -194,7 +194,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -205,15 +205,15 @@
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -250,7 +250,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -271,7 +271,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -341,15 +341,15 @@
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -450,6 +450,78 @@
 <section id="what-s-new">
 <h1>What’s New<a class="headerlink" href="#what-s-new" title="Link to this heading">#</a></h1>
 <ul>
+<li><p>Version <strong>0.1.12</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Python support is now <strong>3.10 to 3.14</strong>: wheels are built for 3.13 and
+3.14 as well, and Python 3.9 is dropped. On 3.9, pip keeps installing
+0.1.11. Building from source needs Cython 3.2 or newer.</p>
+</div>
+<ul class="simple">
+<li><p>A fixed-corpus numerical regression suite under <code class="code docutils literal notranslate"><span class="pre">tests/regression/</span></code>
+freezes the kernel matrices of seven kernels, captured from GraKeL 0.1.10
+(for <code class="code docutils literal notranslate"><span class="pre">GraphletSampling</span></code>, after the fixes below).
+<code class="code docutils literal notranslate"><span class="pre">RandomWalk</span></code> and <code class="code docutils literal notranslate"><span class="pre">RandomWalkLabeled</span></code> are deliberately absent:
+their behaviour differs between versions, so no single reference matrix
+represents them. In 0.1.10 the initialisation of <code class="code docutils literal notranslate"><span class="pre">self.mu_</span></code> in the
+random walk kernel was fixed (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/71">#71</a>), where
+<code class="code docutils literal notranslate"><span class="pre">RandomWalkLabeled</span></code> had returned an all ones matrix (<a class="reference external" href="https://github.com/ysig/GraKeL/issues/96">#96</a>), so 0.1.10 no longer behaves
+like 0.1.8; in 0.1.11 the geometric <code class="code docutils literal notranslate"><span class="pre">RandomWalk</span></code> kernel keeps its
+series convergent: the decay factor is checked against the spectral
+radius of the graphs it is given and lowered, with a warning, when it
+would diverge. Previously this produced negative self similarities and
+NaNs once normalized.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">networkx_from_graph</span></code> converts a <code class="code docutils literal notranslate"><span class="pre">grakel.Graph</span></code> back into a
+NetworkX graph, completing the round trip with
+<code class="code docutils literal notranslate"><span class="pre">graph_from_networkx</span></code>. NetworkX is now an optional dependency,
+installable with <code class="code docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">grakel[networkx]</span></code>, and support is
+pinned to NetworkX &gt;= 3.0.</p></li>
+<li><p>Fixed a label-conversion bug in <code class="code docutils literal notranslate"><span class="pre">Graph</span></code> that silently dropped edge
+labels when converting an adjacency-format graph with edge-only labels to
+the dictionary format.</p></li>
+<li><p>Refitting an estimator no longer reuses state from its previous fit
+(<a class="reference external" href="https://github.com/ysig/GraKeL/pull/138">#138</a>). With
+<code class="code docutils literal notranslate"><span class="pre">normalize=True</span></code>, <code class="code docutils literal notranslate"><span class="pre">transform</span></code> after a second <code class="code docutils literal notranslate"><span class="pre">fit</span></code>
+normalized against the diagonal of the first training set: a shape error
+when the two training sets differ in size, and silently wrong values when
+they have the same size. <code class="code docutils literal notranslate"><span class="pre">ShortestPath</span></code>, <code class="code docutils literal notranslate"><span class="pre">GraphletSampling</span></code>
+and <code class="code docutils literal notranslate"><span class="pre">NeighborhoodSubgraphPairwiseDistance</span></code> carried their own
+feature caches across a refit in the same way, and <code class="code docutils literal notranslate"><span class="pre">OddSth</span></code> crashed
+in a normalized <code class="code docutils literal notranslate"><span class="pre">transform</span></code> that followed <code class="code docutils literal notranslate"><span class="pre">fit</span></code> rather than
+<code class="code docutils literal notranslate"><span class="pre">fit_transform</span></code>.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">RandomWalk</span></code> with the default <code class="code docutils literal notranslate"><span class="pre">method_type=&quot;fast&quot;</span></code> no longer
+fails for the exponential kernel or for a finite <code class="code docutils literal notranslate"><span class="pre">p</span></code> (<a class="reference external" href="https://github.com/ysig/GraKeL/pull/140">#140</a>). It returned a 1x1 array
+instead of a number, which recent numpy refuses to store in the kernel
+matrix (<code class="code docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">setting</span> <span class="pre">an</span> <span class="pre">array</span> <span class="pre">element</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">sequence</span></code>).</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">GraphletSampling</span></code> was checked against the original paper,
+<a class="reference external" href="https://proceedings.mlr.press/v5/shervashidze09a.html">Shervashidze et al. (2009)</a>, and corrected,
+so <strong>its kernel values change</strong>:</p>
+<ul>
+<li><p>Graphlets were counted wrongly. Every graphlet type already seen in an
+earlier graph was counted once too often, and with the default
+<code class="code docutils literal notranslate"><span class="pre">sampling=None</span></code> some connected subgraphs were skipped, depending
+on how the vertices were numbered. Both errors were spotted by
+<a class="reference external" href="https://github.com/Egbertjing">&#64;Egbertjing</a>, who also fixed the
+first one (<a class="reference external" href="https://github.com/ysig/GraKeL/pull/143">#143</a>). Accuracies
+can change as well: on MUTAG, with normalized kernels and <code class="code docutils literal notranslate"><span class="pre">k=4</span></code>,
+the errors had raised the accuracy from 67% to 76%, where the paper
+reports 69%.</p></li>
+<li><p>With <code class="code docutils literal notranslate"><span class="pre">epsilon</span></code> and <code class="code docutils literal notranslate"><span class="pre">delta</span></code>, it drew 2 to 5 times fewer
+samples than the bound in the paper requires for <code class="code docutils literal notranslate"><span class="pre">k</span></code> up to 5, and
+fewer still for larger <code class="code docutils literal notranslate"><span class="pre">k</span></code>. It now draws as many as required, which
+is slower by the same factor. Set <code class="code docutils literal notranslate"><span class="pre">n_samples</span></code> to choose the number
+yourself.</p></li>
+<li><p>The new option <code class="code docutils literal notranslate"><span class="pre">connected_only=False</span></code> counts all graphlets of size
+<code class="code docutils literal notranslate"><span class="pre">k</span></code>, as in the paper, and not only the connected ones. The default
+still counts only the connected ones.</p></li>
+<li><p>With <code class="code docutils literal notranslate"><span class="pre">sampling=None</span></code>, a fitted kernel can now be pickled. Changing
+<code class="code docutils literal notranslate"><span class="pre">k</span></code> with <code class="code docutils literal notranslate"><span class="pre">set_params</span></code> after a fit is no longer ignored.</p></li>
+</ul>
+</li>
+<li><p>The test suite moved from <code class="code docutils literal notranslate"><span class="pre">grakel/tests</span></code> to <code class="code docutils literal notranslate"><span class="pre">tests/</span></code> at the
+root of the repository, so it no longer ships inside the package.</p></li>
+</ul>
+</li>
 <li><p>Version <strong>0.1.11</strong></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -602,6 +674,8 @@ manipulating precomputed kernel matrices in a <code class="code docutils literal
 <li class="toctree-l1"><a class="reference internal" href="tutorials.html">Tutorials</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="tutorials.html#id2">Digit Classification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tutorials.html#id3">Text Categorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials.html#id4">Weisfeiler-Lehman Optimal Assignment with SVM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials.html#id5">Graph Conversions</a></li>
 </ul>
 </li>
 </ul>
@@ -609,6 +683,7 @@ manipulating precomputed kernel matrices in a <code class="code docutils literal
 </section>
 <section id="acknowledgements">
 <h1>Acknowledgements<a class="headerlink" href="#acknowledgements" title="Link to this heading">#</a></h1>
+<p>We would like to thank <a class="reference external" href="https://github.com/Egbertjing">&#64;Egbertjing</a> for spotting the errors in the graphlet counts of <code class="code docutils literal notranslate"><span class="pre">GraphletSampling</span></code>, and for contributing a fix.</p>
 <p>We would like to thank <a class="reference external" href="https://github.com/SneachChea">&#64;SneachChea</a> for a round of tooling, CI, and docs modernization.</p>
 <p>We would like to thank <a class="reference external" href="https://github.com/eddiebergman">&#64;eddiebergman</a> for modernizing our CI and extending our python support.</p>
 </section>
@@ -643,8 +718,8 @@ manipulating precomputed kernel matrices in a <code class="code docutils literal
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -665,7 +740,6 @@ manipulating precomputed kernel matrices in a <code class="code docutils literal
 
   <p class="sphinx-version">
     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
-    <br/>
   </p>
 </div>
       
@@ -678,7 +752,7 @@ manipulating precomputed kernel matrices in a <code class="code docutils literal
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

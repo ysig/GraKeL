@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -7,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>grakel.kernels.graph_hopper &#8212; GraKeL 0.1.11 documentation</title>
+    <title>grakel.kernels.graph_hopper &#8212; GraKeL 0.1.12 documentation</title>
   
   
   
@@ -26,23 +25,23 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/supplementary.css?v=43a1fbfa" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=1e825a29"></script>
+    <script src="../../../_static/documentation_options.js?v=297ad043"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -51,8 +50,9 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.11" />
+  <meta name="docsearch:version" content="0.1.12" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -100,7 +100,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -124,8 +124,8 @@
       
     
     
-    <img src="../../../_static/logo.svg" class="logo__image only-light" alt="GraKeL 0.1.11 documentation - Home"/>
-    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="GraKeL 0.1.11 documentation - Home"/>
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt="GraKeL 0.1.12 documentation - Home"/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="GraKeL 0.1.12 documentation - Home"/>
   
   
 </a></div>
@@ -192,7 +192,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -203,15 +203,15 @@
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -248,7 +248,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -269,7 +269,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -339,15 +339,15 @@
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -413,7 +413,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -437,7 +437,7 @@
                 <article class="bd-article">
                   
   <h1>Source code for grakel.kernels.graph_hopper</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;The Graph Hopper kernel as defined in :cite:`feragen2013scalable`.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""The Graph Hopper kernel as defined in :cite:`feragen2013scalable`."""</span>
 
 <span class="c1"># Author: Ioannis Siglidis &lt;y.siglidis@gmail.com&gt;</span>
 <span class="c1"># License: BSD 3 clause</span>
@@ -458,14 +458,14 @@
 <div class="viewcode-block" id="GraphHopper">
 <a class="viewcode-back" href="../../../generated/grakel.GraphHopper.html#grakel.GraphHopper">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GraphHopper</span><span class="p">(</span><span class="n">Kernel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Graph Hopper Histogram kernel as found in :cite:`feragen2013scalable`.</span>
+<span class="w">    </span><span class="sd">"""Graph Hopper Histogram kernel as found in :cite:`feragen2013scalable`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    kernel_type : str, tuple or function</span>
 <span class="sd">        For `kernel_type` of **type**:</span>
-<span class="sd">            + **str** can either be &#39;linear&#39;, &#39;gaussian&#39;, &#39;bridge&#39;.</span>
-<span class="sd">            + **tuple** can be of the form (&#39;gaussian&#39;, mu) where mu is a number.</span>
+<span class="sd">            + **str** can either be 'linear', 'gaussian', 'bridge'.</span>
+<span class="sd">            + **tuple** can be of the form ('gaussian', mu) where mu is a number.</span>
 <span class="sd">            + **function** can be a function that takes two tuples of np.arrays for each graph</span>
 <span class="sd">              corresponding to the M matrix and the attribute matrix and returns a number.</span>
 
@@ -479,41 +479,41 @@
 <span class="sd">        Defines if the norm of the attributes will be calculated</span>
 <span class="sd">        (in order to avoid recalculation when using it with e.g. gaussian).</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">_graph_format</span> <span class="o">=</span> <span class="s2">&quot;all&quot;</span>
+    <span class="n">_graph_format</span> <span class="o">=</span> <span class="s2">"all"</span>
 
 <div class="viewcode-block" id="GraphHopper.__init__">
 <a class="viewcode-back" href="../../../generated/grakel.GraphHopper.html#grakel.GraphHopper.__init__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">kernel_type</span><span class="o">=</span><span class="s2">&quot;linear&quot;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize an Graph Hopper kernel.&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">kernel_type</span><span class="o">=</span><span class="s2">"linear"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Initialize an Graph Hopper kernel."""</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">GraphHopper</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="n">n_jobs</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="n">normalize</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span> <span class="o">=</span> <span class="n">kernel_type</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;kernel_type&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"kernel_type"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize all transformer arguments, needing initialization.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Initialize all transformer arguments, needing initialization."""</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">GraphHopper</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="s2">&quot;kernel_type&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="s2">"kernel_type"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">str</span><span class="p">:</span>
-                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span> <span class="o">==</span> <span class="s2">&quot;linear&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span> <span class="o">==</span> <span class="s2">"linear"</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">metric_</span> <span class="o">=</span> <span class="n">linear_kernel</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">calculate_norm_</span> <span class="o">=</span> <span class="kc">False</span>
-                <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span> <span class="o">==</span> <span class="s2">&quot;gaussian&quot;</span><span class="p">:</span>
+                <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span> <span class="o">==</span> <span class="s2">"gaussian"</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">metric_</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">gaussian_kernel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">calculate_norm_</span> <span class="o">=</span> <span class="kc">True</span>
-                <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span> <span class="o">==</span> <span class="s2">&quot;bridge&quot;</span><span class="p">:</span>
+                <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span> <span class="o">==</span> <span class="s2">"bridge"</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">metric_</span> <span class="o">=</span> <span class="n">bridge_kernel</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">calculate_norm_</span> <span class="o">=</span> <span class="kc">False</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                        <span class="s1">&#39;Unsupported kernel with name &quot;&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;&quot;&#39;</span>
+                        <span class="s1">'Unsupported kernel with name "'</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'"'</span>
                     <span class="p">)</span>
             <span class="k">elif</span> <span class="p">(</span>
                 <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">tuple</span>
                 <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
-                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;gaussian&quot;</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"gaussian"</span>
                 <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">Real</span><span class="p">)</span>
             <span class="p">):</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">metric_</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">gaussian_kernel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_type</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
@@ -523,13 +523,13 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">calculate_norm_</span> <span class="o">=</span> <span class="kc">False</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-                    <span class="s1">&#39;Unrecognized &quot;kernel_type&quot;: can either be a str &#39;</span>
-                    <span class="s1">&#39;from the supported: &quot;linear&quot;, &quot;gaussian&quot;, &quot;bridge&quot; &#39;</span>
-                    <span class="s1">&#39;or tuple (&quot;gaussian&quot;, mu) or a callable.&#39;</span>
+                    <span class="s1">'Unrecognized "kernel_type": can either be a str '</span>
+                    <span class="s1">'from the supported: "linear", "gaussian", "bridge" '</span>
+                    <span class="s1">'or tuple ("gaussian", mu) or a callable.'</span>
                 <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">parse_input</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse and check the given input for the Graph Hopper kernel.</span>
+<span class="w">        </span><span class="sd">"""Parse and check the given input for the Graph Hopper kernel.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -546,9 +546,9 @@
 <span class="sd">        out : np.array, shape=(len(X), n_labels)</span>
 <span class="sd">            A np array for frequency (cols) histograms for all Graphs (rows).</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;input must be an iterable</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"input must be an iterable</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">ni</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="n">diam</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
@@ -562,31 +562,31 @@
                 <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">is</span> <span class="n">Graph</span><span class="p">:</span>
                     <span class="n">g</span> <span class="o">=</span> <span class="n">Graph</span><span class="p">(</span>
                         <span class="n">x</span><span class="o">.</span><span class="n">get_adjacency_matrix</span><span class="p">(),</span>
-                        <span class="n">x</span><span class="o">.</span><span class="n">get_labels</span><span class="p">(</span><span class="n">purpose</span><span class="o">=</span><span class="s2">&quot;adjacency&quot;</span><span class="p">),</span>
+                        <span class="n">x</span><span class="o">.</span><span class="n">get_labels</span><span class="p">(</span><span class="n">purpose</span><span class="o">=</span><span class="s2">"adjacency"</span><span class="p">),</span>
                         <span class="p">{},</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">_graph_format</span><span class="p">,</span>
                     <span class="p">)</span>
                 <span class="k">elif</span> <span class="n">is_iter</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
                     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                        <span class="n">warn</span><span class="p">(</span><span class="s2">&quot;Ignoring empty element on index: &quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+                        <span class="n">warn</span><span class="p">(</span><span class="s2">"Ignoring empty element on index: "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
                         <span class="k">continue</span>
                     <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
-                        <span class="n">g</span> <span class="o">=</span> <span class="n">Graph</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="p">{},</span> <span class="s2">&quot;adjacency&quot;</span><span class="p">)</span>
+                        <span class="n">g</span> <span class="o">=</span> <span class="n">Graph</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="p">{},</span> <span class="s2">"adjacency"</span><span class="p">)</span>
                         <span class="n">g</span><span class="o">.</span><span class="n">change_format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_graph_format</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-                        <span class="s2">&quot;each element of X must be either a &quot;</span>
-                        <span class="s2">&quot;graph object or a list with at least &quot;</span>
-                        <span class="s2">&quot;a graph like object and node, &quot;</span>
+                        <span class="s2">"each element of X must be either a "</span>
+                        <span class="s2">"graph object or a list with at least "</span>
+                        <span class="s2">"a graph like object and node, "</span>
                     <span class="p">)</span>
 
-                <span class="n">spm</span><span class="p">,</span> <span class="n">attr</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">build_shortest_path_matrix</span><span class="p">(</span><span class="n">labels</span><span class="o">=</span><span class="s2">&quot;vertex&quot;</span><span class="p">)</span>
+                <span class="n">spm</span><span class="p">,</span> <span class="n">attr</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">build_shortest_path_matrix</span><span class="p">(</span><span class="n">labels</span><span class="o">=</span><span class="s2">"vertex"</span><span class="p">)</span>
                 <span class="n">nv</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">nv</span><span class="p">()</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">attributes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">attr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nv</span><span class="p">)])</span>
                 <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-                        <span class="s2">&quot;All attributes of a single graph should have the same dimension.&quot;</span>
+                        <span class="s2">"All attributes of a single graph should have the same dimension."</span>
                     <span class="p">)</span>
 
                 <span class="c1"># Discrete labels come through as scalars, which leaves a</span>
@@ -594,19 +594,19 @@
                 <span class="c1"># the kernel arithmetic with an unreadable shape mismatch.</span>
                 <span class="k">if</span> <span class="n">attributes</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">attributes</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">):</span>
                     <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-                        <span class="s2">&quot;GraphHopper needs continuous node attributes: each &quot;</span>
-                        <span class="s2">&quot;node label must be a numeric vector, giving an array &quot;</span>
-                        <span class="s2">&quot;of shape (n_nodes, n_features) per graph. Got an &quot;</span>
-                        <span class="s2">&quot;array of shape &quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">attributes</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot; with &quot;</span>
-                        <span class="s2">&quot;dtype &quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">attributes</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot; on the graph at &quot;</span>
-                        <span class="s2">&quot;index &quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;. Datasets with discrete labels &quot;</span>
-                        <span class="s2">&quot;(MUTAG and the like) are not applicable to this &quot;</span>
-                        <span class="s2">&quot;kernel -- either fetch a dataset with node &quot;</span>
-                        <span class="s2">&quot;attributes, using prefer_attr_nodes=True, or use a &quot;</span>
-                        <span class="s2">&quot;kernel for discrete labels such as WeisfeilerLehman &quot;</span>
-                        <span class="s2">&quot;or ShortestPath.&quot;</span>
+                        <span class="s2">"GraphHopper needs continuous node attributes: each "</span>
+                        <span class="s2">"node label must be a numeric vector, giving an array "</span>
+                        <span class="s2">"of shape (n_nodes, n_features) per graph. Got an "</span>
+                        <span class="s2">"array of shape "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">attributes</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" with "</span>
+                        <span class="s2">"dtype "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">attributes</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" on the graph at "</span>
+                        <span class="s2">"index "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s2">". Datasets with discrete labels "</span>
+                        <span class="s2">"(MUTAG and the like) are not applicable to this "</span>
+                        <span class="s2">"kernel -- either fetch a dataset with node "</span>
+                        <span class="s2">"attributes, using prefer_attr_nodes=True, or use a "</span>
+                        <span class="s2">"kernel for discrete labels such as WeisfeilerLehman "</span>
+                        <span class="s2">"or ShortestPath."</span>
                     <span class="p">)</span>
-                <span class="n">diam</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">spm</span><span class="p">[</span><span class="n">spm</span> <span class="o">&lt;</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;Inf&quot;</span><span class="p">)])))</span>
+                <span class="n">diam</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">spm</span><span class="p">[</span><span class="n">spm</span> <span class="o">&lt;</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"Inf"</span><span class="p">)])))</span>
                 <span class="n">graphs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">g</span><span class="o">.</span><span class="n">get_adjacency_matrix</span><span class="p">(),</span> <span class="n">nv</span><span class="p">,</span> <span class="n">attributes</span><span class="p">))</span>
                 <span class="n">ni</span> <span class="o">+=</span> <span class="mi">1</span>
 
@@ -633,11 +633,11 @@
                 <span class="c1"># Single-source shortest path from node j</span>
                 <span class="n">D</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">dijkstra</span><span class="p">(</span><span class="n">ed</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
 
-                <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;Inf&quot;</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">node_nr</span><span class="p">)))</span>
+                <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"Inf"</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">node_nr</span><span class="p">)))</span>
                 <span class="n">p</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
 
                 <span class="c1"># Restrict to the connected component of node j</span>
-                <span class="n">conn_comp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">D</span> <span class="o">&lt;</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;Inf&quot;</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">conn_comp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">D</span> <span class="o">&lt;</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"Inf"</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
 
                 <span class="c1"># To-be DAG adjacency matrix of connected component of node j</span>
                 <span class="n">A_cc</span> <span class="o">=</span> <span class="n">A</span><span class="p">[</span><span class="n">conn_comp</span><span class="p">,</span> <span class="p">:][:,</span> <span class="n">conn_comp</span><span class="p">]</span>
@@ -710,7 +710,7 @@
         <span class="k">return</span> <span class="n">out</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">pairwise_operation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Graph Hopper kernel as proposed in :cite:`feragen2013scalable`.</span>
+<span class="w">        </span><span class="sd">"""Graph Hopper kernel as proposed in :cite:`feragen2013scalable`.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -722,7 +722,7 @@
 <span class="sd">        kernel : number</span>
 <span class="sd">            The kernel value.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">xp</span><span class="p">,</span> <span class="n">yp</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">m</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">yp</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
         <span class="n">m_sq</span> <span class="o">=</span> <span class="n">m</span><span class="o">**</span><span class="mi">2</span>
@@ -738,7 +738,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">linear_kernel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Graph Hopper linear pairwise kernel as proposed in :cite:`feragen2013scalable`.</span>
+<span class="w">    </span><span class="sd">"""Graph Hopper linear pairwise kernel as proposed in :cite:`feragen2013scalable`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -750,7 +750,7 @@
 <span class="sd">    kernel : number</span>
 <span class="sd">        The kernel value.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">M_i</span><span class="p">,</span> <span class="n">NA_i</span> <span class="o">=</span> <span class="n">x</span>
     <span class="n">M_j</span><span class="p">,</span> <span class="n">NA_j</span> <span class="o">=</span> <span class="n">y</span>
     <span class="n">weight_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">M_i</span><span class="p">,</span> <span class="n">M_j</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
@@ -759,7 +759,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">gaussian_kernel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">mu</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Graph Hopper gaussian pairwise kernel as proposed in :cite:`feragen2013scalable`.</span>
+<span class="w">    </span><span class="sd">"""Graph Hopper gaussian pairwise kernel as proposed in :cite:`feragen2013scalable`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -774,7 +774,7 @@
 <span class="sd">    kernel : number</span>
 <span class="sd">        The kernel value.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">M_i</span><span class="p">,</span> <span class="n">NA_i</span><span class="p">,</span> <span class="n">norm2_i</span> <span class="o">=</span> <span class="n">x</span>
     <span class="n">M_j</span><span class="p">,</span> <span class="n">NA_j</span><span class="p">,</span> <span class="n">norm2_j</span> <span class="o">=</span> <span class="n">y</span>
     <span class="n">weight_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">M_i</span><span class="p">,</span> <span class="n">M_j</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
@@ -785,7 +785,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">bridge_kernel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Graph Hopper bridge kernel as proposed in :cite:`feragen2013scalable`.</span>
+<span class="w">    </span><span class="sd">"""Graph Hopper bridge kernel as proposed in :cite:`feragen2013scalable`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -797,7 +797,7 @@
 <span class="sd">    kernel : number</span>
 <span class="sd">        The kernel value.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">M_i</span><span class="p">,</span> <span class="n">NA_i</span> <span class="o">=</span> <span class="n">x</span>
     <span class="n">M_j</span><span class="p">,</span> <span class="n">NA_j</span> <span class="o">=</span> <span class="n">y</span>
     <span class="n">weight_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">M_i</span><span class="p">,</span> <span class="n">M_j</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
@@ -811,7 +811,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">kernelmatrix2distmatrix</span><span class="p">(</span><span class="n">K</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a Kernel Matrix to a Distance Matrix.</span>
+<span class="w">    </span><span class="sd">"""Convert a Kernel Matrix to a Distance Matrix.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -823,13 +823,13 @@
 <span class="sd">    D : np.array, n_dim=2</span>
 <span class="sd">        The distance matrix.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">diag_K</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">diag_K</span> <span class="o">+</span> <span class="n">diag_K</span><span class="o">.</span><span class="n">T</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">K</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">od_vectors_dag</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">shortestpath_dists</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute the set of occurrence and distance vectors for G.</span>
+<span class="w">    </span><span class="sd">"""Compute the set of occurrence and distance vectors for G.</span>
 
 <span class="sd">    Defined in :cite:`feragen2013scalable`.</span>
 
@@ -846,15 +846,15 @@
 <span class="sd">    -------</span>
 <span class="sd">    occ : np.array, n_dim=2</span>
 <span class="sd">        n x d descendant matrix occ, where n: `G.shape[0]` loops through the</span>
-<span class="sd">        nodes of G, and d: &#39;diameter of G&#39;. The rows of the occ matrix will be</span>
+<span class="sd">        nodes of G, and d: 'diameter of G'. The rows of the occ matrix will be</span>
 <span class="sd">        padded with zeros on the right.</span>
 
 <span class="sd">    des : np.array, n_dim=2</span>
 <span class="sd">        n x d descendant matrix des, where n: `G.shape[0]` loops through the</span>
-<span class="sd">        nodes of G, and d: &#39;diameter of G&#39;. The rows of the des matrix will be</span>
+<span class="sd">        nodes of G, and d: 'diameter of G'. The rows of the des matrix will be</span>
 <span class="sd">        padded with zeros on the right.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">dag_size</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">DAG_gen_vector</span> <span class="o">=</span> <span class="n">shortestpath_dists</span> <span class="o">+</span> <span class="mi">1</span>
 
@@ -915,8 +915,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -937,7 +937,6 @@
 
   <p class="sphinx-version">
     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
-    <br/>
   </p>
 </div>
       
@@ -950,7 +949,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

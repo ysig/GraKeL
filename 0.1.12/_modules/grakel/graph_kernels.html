@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>grakel.graph_kernels &#8212; GraKeL 0.1.12 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/supplementary.css?v=43a1fbfa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=297ad043"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/grakel/graph_kernels';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.12" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt="GraKeL 0.1.12 documentation - Home"/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="GraKeL 0.1.12 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../documentation.html">
+    Documentation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    GraKeL
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../classes.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ysig/GraKeL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/GraKeL/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../documentation.html">
+    Documentation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../benchmarks.html">
+    Benchmarks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    GraKeL
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../classes.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ysig/GraKeL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/GraKeL/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">grakel.graph_kernels</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for grakel.graph_kernels</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The main graph kernel class, implemented as a sci-kit transformer."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">svd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseEstimator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformerMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_random_state</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.utils.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_is_fitted</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">GraphletSampling</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomWalk</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomWalkLabeled</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShortestPath</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShortestPathAttr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">WeisfeilerLehman</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeighborhoodHash</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyramidMatch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">SubgraphMatching</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeighborhoodSubgraphPairwiseDistance</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">LovaszTheta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">SvmTheta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">OddSth</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">Propagation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">PropagationAttr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">HadamardCode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiscaleLaplacian</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">VertexHistogram</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">EdgeHistogram</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">GraphHopper</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">CoreFramework</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel.kernels</span><span class="w"> </span><span class="kn">import</span> <span class="n">WeisfeilerLehmanOptimalAssignment</span>
+
+
+<span class="c1"># Supported base kernels</span>
+<span class="n">sbk</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">"vertex_histogram"</span><span class="p">,</span> <span class="s2">"subtree_wl"</span><span class="p">,</span> <span class="s2">"VH"</span><span class="p">,</span> <span class="s2">"ST-WL"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"edge_histogram"</span><span class="p">,</span> <span class="s2">"EH"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"random_walk"</span><span class="p">,</span> <span class="s2">"RW"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"shortest_path"</span><span class="p">,</span> <span class="s2">"SP"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"graphlet_sampling"</span><span class="p">,</span> <span class="s2">"GR"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"subgraph_matching"</span><span class="p">,</span> <span class="s2">"SM"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"multiscale_laplacian"</span><span class="p">,</span> <span class="s2">"ML"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"lovasz_theta"</span><span class="p">,</span> <span class="s2">"LOVT"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"svm_theta"</span><span class="p">,</span> <span class="s2">"SVMT"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"neighborhood_hash"</span><span class="p">,</span> <span class="s2">"NH"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"neighborhood_subgraph_pairwise_distance"</span><span class="p">,</span> <span class="s2">"NSPD"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"odd_sth"</span><span class="p">,</span> <span class="s2">"ODD"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"propagation"</span><span class="p">,</span> <span class="s2">"PR"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"pyramid_match"</span><span class="p">,</span> <span class="s2">"PM"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"graph_hopper"</span><span class="p">,</span> <span class="s2">"GH"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"weisfeiler_lehman_optimal_assignment"</span><span class="p">,</span> <span class="s2">"WL-OA"</span><span class="p">]</span>
+    <span class="p">]</span>
+
+<span class="n">sbks</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">ls</span> <span class="ow">in</span> <span class="n">sbk</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ls</span><span class="p">)</span>
+
+<span class="c1"># Supported frameworks</span>
+<span class="n">sf</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">"weisfeiler_lehman"</span><span class="p">,</span> <span class="s2">"WL"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"hadamard_code"</span><span class="p">,</span> <span class="s2">"HC"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"core_framework"</span><span class="p">,</span> <span class="s2">"CORE"</span><span class="p">]</span>
+    <span class="p">]</span>
+
+<span class="n">sfs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">ls</span> <span class="ow">in</span> <span class="n">sf</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ls</span><span class="p">)</span>
+
+<span class="c1"># Supported kernels message</span>
+<span class="n">sep</span> <span class="o">=</span> <span class="sa">u</span><span class="s2">"</span><span class="se">\n</span><span class="s2"> </span><span class="se">\u27E1</span><span class="s2"> "</span>
+<span class="n">sk_msg</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Base-Kernels</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="mi">12</span><span class="o">*</span><span class="s2">"-"</span> <span class="o">+</span> <span class="n">sep</span> <span class="o">+</span> <span class="n">sep</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">','</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">synonyms</span><span class="p">)</span> <span class="k">for</span> <span class="n">synonyms</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">)</span> <span class="o">+</span>
+          <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Frameworks</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="mi">10</span><span class="o">*</span><span class="s2">"-"</span> <span class="o">+</span> <span class="n">sep</span> <span class="o">+</span> <span class="n">sep</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">','</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">synonyms</span><span class="p">)</span> <span class="k">for</span> <span class="n">synonyms</span> <span class="ow">in</span> <span class="n">sf</span><span class="p">))</span>
+
+<span class="c1"># Defaults</span>
+<span class="n">default_n_components</span> <span class="o">=</span> <span class="mi">100</span>
+
+
+<div class="viewcode-block" id="GraphKernel">
+<a class="viewcode-back" href="../../generated/grakel.GraphKernel.html#grakel.GraphKernel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GraphKernel</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">,</span> <span class="n">TransformerMixin</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""A generic wrapper for graph kernels.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    kernel : list*(dict or str)</span>
+<span class="sd">        A single element or a list of :code:`dict` with:</span>
+
+<span class="sd">            * "name" : [str] - with the kernel name</span>
+
+<span class="sd">            * "name_of_parameter_1" : value</span>
+
+<span class="sd">            * "name_of_parameter_2" : value</span>
+
+<span class="sd">            * :math:`\;\cdots\;`</span>
+
+<span class="sd">            * "name_of_parameter_k" : value</span>
+
+<span class="sd">        or of :code:`str`, designating a kernel name.</span>
+
+<span class="sd">        available "name" or "name-alias" / "parametres" are:</span>
+<span class="sd">            1. base_graph_kernels (the structure must always reach a base kernel)</span>
+
+<span class="sd">                - "vertex_histogram" or "subtree_wl" or "VH" or "ST-WL"</span>
+<span class="sd">                    + (**o**) "sparse" : bool or 'auto'</span>
+
+<span class="sd">                - "edge_histogram" or "EH"</span>
+<span class="sd">                    + (**o**) "sparse" : bool or 'auto'</span>
+
+<span class="sd">                - "random_walk" or "RW"</span>
+<span class="sd">                    + (**o**) "with_labels" : bool</span>
+
+<span class="sd">                    + (**o**) "lamda" : float</span>
+
+<span class="sd">                    + (**o**) "method_type" : [str], "baseline", "fast"</span>
+
+<span class="sd">                    + (**o**) "kernel_type" : [str], "geometric", "exponential"</span>
+
+<span class="sd">                    + (**o**) "p" : [int] &gt; 0</span>
+
+
+<span class="sd">                - "shortest_path" or "SP"</span>
+<span class="sd">                    + (**o**) "algorithm_type" : [str] "dijkstra", "floyd_warshall"</span>
+
+<span class="sd">                    + (**o**) "as_attributes" : [bool]</span>
+
+<span class="sd">                    + (**o**) "metric" : [function] : (attribute_x, attribute_y) -&gt; number</span>
+
+<span class="sd">                    + (**o**) "with_labels" : [bool]</span>
+
+<span class="sd">                - "graphlet_sampling" or "GR"</span>
+<span class="sd">                    + (**o**) "k" : [int]</span>
+
+<span class="sd">                    + (**o**) "sampling" : [dict] or **None**</span>
+
+<span class="sd">                    + (**o**) "connected_only" : [bool]</span>
+
+<span class="sd">                - "multiscale_laplacian" or "ML"</span>
+<span class="sd">                    + (**o**) "L" : [int] &gt; 0</span>
+
+<span class="sd">                    + (**o**) "gamma" : [float] &gt; .0</span>
+
+<span class="sd">                    + (**o**) "heta" : [float] &gt; .0</span>
+
+<span class="sd">                    + (**o**) "n_samples" : [int] &gt; 0, if "which": "fast"</span>
+
+<span class="sd">                    + (**o**) "P" : [int] &gt; 0, if "which": "fast"</span>
+
+<span class="sd">                - "subgraph_matching" or "SM"</span>
+<span class="sd">                    + (**o**) "kv" : [function] : (node_x, node_y, Lx, Ly) -&gt; number</span>
+
+<span class="sd">                    + (**o**) "ke" : [function] : (edge_x, edge_y, Lx, Ly) -&gt; number</span>
+
+<span class="sd">                    + (**o**) "lw" : a lambda weight function for cliques: set -&gt; number</span>
+
+<span class="sd">                - "lovasz_theta" or "LOVT"</span>
+<span class="sd">                    + (**o**) "n_samples" : [int] &gt; 1</span>
+
+<span class="sd">                    + (**o**) "subsets_size_range" : [tuple] of two [int]</span>
+
+<span class="sd">                    + (**o**) "metric" : [function] (number, number) -&gt; number</span>
+
+<span class="sd">                - "svm_theta" or "SVMT"</span>
+<span class="sd">                    + (**o**) "n_samples" : [int] &gt; 1</span>
+
+<span class="sd">                    + (**o**) "subsets_size_range" : [tuple] with 2 [int] elements</span>
+
+<span class="sd">                    + (**o**) "metric" : [function] (number, number) -&gt; number</span>
+
+<span class="sd">                - "neighborhood_hash" or "NH"</span>
+<span class="sd">                    + (**o**) "nh_type" : [str] "simple" or "count-sensitive"</span>
+
+<span class="sd">                    + (**o**) "R" : [int] &gt; 0</span>
+
+<span class="sd">                    + (**o**) "bits" : [int] &gt; 0</span>
+
+<span class="sd">                - "neighborhood_subgraph_pairwise_distance" or "NSPD"</span>
+<span class="sd">                    + (**o**) "r" : (int) positive integer</span>
+
+<span class="sd">                    + (**o**) "d" : (int) positive integer</span>
+
+<span class="sd">                - "odd_sth" or "ODD"</span>
+<span class="sd">                    + (**o**) "h" : [int] &gt; 0</span>
+
+<span class="sd">                - "propagation" or "PR"</span>
+<span class="sd">                    + (**o**) t_max: [int] &gt; 0</span>
+
+<span class="sd">                    + (**o**) T: [dict] [int]: [np.arrays]</span>
+
+<span class="sd">                    + (**o**) with_attributes: [bool], default=False</span>
+
+<span class="sd">                    + (**o**) M: [str] {"H", "TV"} if `with_attributes=True` else {"L1", "L2"}</span>
+
+<span class="sd">                    + (**o**) w: [int] &gt; 0</span>
+
+<span class="sd">                    + (**o**) metric: [function] x:[Counter] , y:[Counter] -&gt; [number]</span>
+
+<span class="sd">                - "pyramid_match" or "PM"</span>
+<span class="sd">                    + (**o**) with_labels: [bool]</span>
+
+<span class="sd">                    + (**o**) d: [int] &gt; 0</span>
+
+<span class="sd">                    + (**o**) L: [int] &gt;= 0</span>
+
+<span class="sd">                - "graph_hopper" or "GH"</span>
+<span class="sd">                    + (**o**) kernel_type: [str: {'linear', 'gaussian'}] or [tuple: {('gaussian', mu)}]</span>
+<span class="sd">                      or [function] x:[(np.array, np.array)] , y:[(np.array, np.array)] -&gt; [number]</span>
+
+<span class="sd">                - "weisfeiler_lehman_optimal_assignment" or "WL-OA"</span>
+<span class="sd">                    + (**o**) "n_iter" : [int] &gt;= 0</span>
+
+<span class="sd">            2. frameworks (if a next kernel in the list it asssigned as a base-kernel, else see default)</span>
+<span class="sd">                - "weisfeiler_lehman" or "WL" / default="VH"</span>
+<span class="sd">                    + (**o**) "n_iter" : [int] &gt;= 0</span>
+
+<span class="sd">                - "hadamard_code" or "HC" / default="VH"</span>
+<span class="sd">                    + (**o**) "n_iter" : [int] &gt; 0</span>
+
+<span class="sd">                - "core_framework" or "CORE" / default="SP"</span>
+<span class="sd">                    + (**o**) "min_core" : [int] &gt;= -1</span>
+
+<span class="sd">        where (**o**): stands for optional parameters</span>
+
+<span class="sd">    Nystroem : int or bool, optional</span>
+<span class="sd">        Defines the number of nystroem components.</span>
+<span class="sd">        To initialize the default (100 components), set -1 or 0.</span>
+
+<span class="sd">    n_jobs : int or None, optional</span>
+<span class="sd">        Defines the number of jobs of a joblib.Parallel objects needed for parallelization</span>
+<span class="sd">        or None for direct execution. The use or not of this function depends on each kernel.</span>
+
+<span class="sd">    normalize : bool, optional</span>
+<span class="sd">        Normalize the output of the graph kernel.</span>
+<span class="sd">        Ignored when Nystroem GraphKernel object is instanciated.</span>
+
+<span class="sd">    verbose : bool, optional</span>
+<span class="sd">        Define if messages will be printed on stdout.</span>
+
+<span class="sd">    random_state :  RandomState or int, default=None</span>
+<span class="sd">        A random number generator instance or an int to initialize a RandomState as a seed.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    _initialized : dict</span>
+<span class="sd">        Monitors which parameter derived object should be _initialized.</span>
+
+<span class="sd">    kernel_ : function</span>
+<span class="sd">        The full kernel applied between graph objects.</span>
+
+<span class="sd">    nystroem_ : int</span>
+<span class="sd">        Holds the nystroem, number of components.</span>
+<span class="sd">        If not _initialized, it stands as a False</span>
+<span class="sd">        boolean variable.</span>
+
+<span class="sd">    components_ : array, shape=(n_components, n_features)</span>
+<span class="sd">        Subset of training graphs used to construct the feature map.</span>
+
+<span class="sd">    nystroem_normalization_ : array, shape=(n_components, n_components)</span>
+<span class="sd">        Normalization matrix needed for embedding.</span>
+<span class="sd">        Square root of the kernel matrix on ``components_``.</span>
+
+<span class="sd">    component_indices_ : array, shape=(n_components)</span>
+<span class="sd">        Indices of ``components_`` in the training set.</span>
+
+<span class="sd">    random_state_ : RandomState</span>
+<span class="sd">        A RandomState object handling all randomness of the class.</span>
+
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="GraphKernel.__init__">
+<a class="viewcode-back" href="../../generated/grakel.GraphKernel.html#grakel.GraphKernel.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">kernel</span><span class="o">=</span><span class="s2">"shortest_path"</span><span class="p">,</span>
+                 <span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                 <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                 <span class="n">n_jobs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">Nystroem</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""`__init__` for `GraphKernel` object."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kernel</span> <span class="o">=</span> <span class="n">kernel</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span> <span class="o">=</span> <span class="n">normalize</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">=</span> <span class="n">verbose</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_jobs</span> <span class="o">=</span> <span class="n">n_jobs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">random_state</span> <span class="o">=</span> <span class="n">random_state</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Nystroem</span> <span class="o">=</span> <span class="n">Nystroem</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"kernel"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                             <span class="s2">"Nystroem"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                             <span class="s2">"random_state"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                             <span class="s2">"normalize"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                             <span class="s2">"verbose"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                             <span class="s2">"n_jobs"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Fit a dataset, for a transformer.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        X : iterable</span>
+<span class="sd">            Each element must be an iterable with at most three features and at</span>
+<span class="sd">            least one. The first that is obligatory is a valid graph structure</span>
+<span class="sd">            (adjacency matrix or edge_dictionary) while the second is</span>
+<span class="sd">            node_labels and the third edge_labels (that fitting the given grap</span>
+<span class="sd">            format). The train samples.</span>
+
+<span class="sd">        y : None</span>
+<span class="sd">            There is no need of a target in a transformer, yet the pipeline API</span>
+<span class="sd">            requires this parameter.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        self : object</span>
+<span class="sd">            Returns self.</span>
+
+<span class="sd">        """</span>
+        <span class="c1"># Initialize the Graph Kernel.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+
+        <span class="c1"># Input validation and parsing</span>
+        <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nystroem_</span><span class="p">):</span>
+            <span class="n">X</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+            <span class="n">nx</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+            <span class="c1"># get basis vectors</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nystroem_</span> <span class="o">&gt;</span> <span class="n">nx</span><span class="p">:</span>
+                <span class="n">n_components</span> <span class="o">=</span> <span class="n">nx</span>
+                <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"n_components &gt; n_samples. This is not "</span>
+                              <span class="s2">"possible.</span><span class="se">\n</span><span class="s2">n_components was set to n_samples"</span>
+                              <span class="s2">", which results in inefficient evaluation of"</span>
+                              <span class="s2">" the full kernel."</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">n_components</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nystroem_</span>
+
+            <span class="n">n_components</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">n_components</span><span class="p">)</span>
+            <span class="n">inds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">random_state_</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">nx</span><span class="p">)</span>
+            <span class="n">basis_inds</span> <span class="o">=</span> <span class="n">inds</span><span class="p">[:</span><span class="n">n_components</span><span class="p">]</span>
+            <span class="n">basis</span> <span class="o">=</span> <span class="p">[</span><span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">basis_inds</span><span class="p">]</span>
+
+            <span class="c1"># sqrt of kernel matrix on basis vectors</span>
+            <span class="n">U</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">V</span> <span class="o">=</span> <span class="n">svd</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kernel_</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">basis</span><span class="p">))</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="mf">1e-12</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nystroem_</span> <span class="o">=</span> <span class="n">n_components</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nystroem_normalization_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">U</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">S</span><span class="p">),</span> <span class="n">V</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">components_</span> <span class="o">=</span> <span class="n">basis</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">component_indices_</span> <span class="o">=</span> <span class="n">inds</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">kernel_</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+        <span class="c1"># Return the transformer</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Calculate the kernel matrix, between given and fitted dataset.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        X : iterable</span>
+<span class="sd">            Each element must be an iterable with at most three features and at</span>
+<span class="sd">            least one. The first that is obligatory is a valid graph structure</span>
+<span class="sd">            (adjacency matrix or edge_dictionary) while the second is</span>
+<span class="sd">            node_labels and the third edge_labels (that fitting the given graph</span>
+<span class="sd">            format). If None the kernel matrix is calculated upon fit data.</span>
+<span class="sd">            The test samples.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        K : numpy array, shape = [n_targets, n_input_graphs]</span>
+<span class="sd">            corresponding to the kernel matrix, a calculation between</span>
+<span class="sd">            all pairs of graphs between target an features</span>
+
+<span class="sd">        """</span>
+        <span class="c1"># Transform - calculate kernel matrix</span>
+        <span class="n">check_is_fitted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'kernel_'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'nystroem_'</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nystroem_</span><span class="p">):</span>
+            <span class="c1"># Check if nystroem has been initialized had been called</span>
+            <span class="n">check_is_fitted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'components_'</span><span class="p">)</span>
+            <span class="n">K</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nystroem_normalization_</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">K</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">K</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit_transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Fit and transform, on the same dataset.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        X : iterable</span>
+<span class="sd">            Each element must be an iterable with at most three features and at</span>
+<span class="sd">            least one. The first that is obligatory is a valid graph structure</span>
+<span class="sd">            (adjacency matrix or edge_dictionary) while the second is</span>
+<span class="sd">            node_labels and the third edge_labels (that fitting the given graph</span>
+<span class="sd">            format). If None the kernel matrix is calculated upon fit data.</span>
+<span class="sd">            The test samples.</span>
+
+<span class="sd">        y : None</span>
+<span class="sd">            There is no need of a target in a transformer, yet the pipeline API</span>
+<span class="sd">            requires this parameter.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        K : numpy array, shape = [n_targets, n_input_graphs]</span>
+<span class="sd">            corresponding to the kernel matrix, a calculation between</span>
+<span class="sd">            all pairs of graphs between target an features</span>
+
+<span class="sd">        """</span>
+        <span class="c1"># Initialize the Graph Kernel</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+
+        <span class="c1"># Transform - calculate kernel matrix</span>
+        <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nystroem_</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+            <span class="n">K</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nystroem_normalization_</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">K</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel_</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">K</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Initialize all transformer arguments, needing initialisation."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="s2">"Nystroem"</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Nystroem</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Nystroem parameter must be an int, '</span>
+                                 <span class="s1">'indicating the number of components'</span>
+                                 <span class="s1">'or a boolean'</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">Nystroem</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">nystroem_</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">Nystroem</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">Nystroem</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="c1"># picking default number of components</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">nystroem_</span> <span class="o">=</span> <span class="n">default_n_components</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">Nystroem</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'number of nystroem components '</span>
+                                 <span class="s1">'must be positive'</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">nystroem_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Nystroem</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="s2">"Nystroem"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="n">param</span><span class="p">]</span>
+               <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"random_state"</span><span class="p">,</span> <span class="s2">"normalize"</span><span class="p">,</span> <span class="s2">"verbose"</span><span class="p">,</span> <span class="s2">"n_jobs"</span><span class="p">,</span> <span class="s2">"kernel"</span><span class="p">]):</span>
+            <span class="c1"># Intialise random_state_</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="s2">"random_state"</span><span class="p">]:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">random_state_</span> <span class="o">=</span> <span class="n">check_random_state</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">random_state</span><span class="p">)</span>
+
+            <span class="n">k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel</span>
+            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">dict</span> <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">str</span><span class="p">:</span>
+                <span class="c1"># allow single kernel dictionary inputs</span>
+                <span class="n">k</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">kernel</span><span class="p">]</span>
+            <span class="k">elif</span> <span class="nb">type</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">list</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'A "kernel" must be defined at the __init__ '</span>
+                                 <span class="s1">'function of the graph kernel generic wrapper.'</span>
+                                 <span class="s1">'Valid kernel types are dict, str, and list of dict or str.'</span><span class="p">)</span>
+
+            <span class="n">hidden_args</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"verbose"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">,</span> <span class="s2">"normalize"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span><span class="p">,</span>
+                           <span class="s2">"n_jobs"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_jobs</span><span class="p">}</span>
+
+            <span class="c1"># Initialize a new kernel each time a new fit is being called</span>
+            <span class="n">kernel</span><span class="p">,</span> <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">make_kernel_</span><span class="p">(</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">hidden_args</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">kernel_</span> <span class="o">=</span> <span class="n">kernel</span><span class="p">(</span><span class="o">**</span><span class="n">params</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"random_state"</span><span class="p">,</span> <span class="s2">"normalize"</span><span class="p">,</span> <span class="s2">"verbose"</span><span class="p">,</span> <span class="s2">"n_jobs"</span><span class="p">,</span> <span class="s2">"kernel"</span><span class="p">]:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="n">param</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">make_kernel_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kernel_list</span><span class="p">,</span> <span class="n">hidden_args</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Produce the desired kernel function.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        kernel_list : (list)</span>
+<span class="sd">            List of kernel dictionaries as defined at the documentation</span>
+<span class="sd">            of class parameters.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        kernel : kernel (class).</span>
+<span class="sd">            Returns an instance of a kernel type object corresponding to the</span>
+<span class="sd">            certain kernel.</span>
+
+<span class="sd">        """</span>
+        <span class="n">kernel</span> <span class="o">=</span> <span class="n">kernel_list</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">kernel</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">str</span><span class="p">:</span>
+            <span class="n">kernel_name</span><span class="p">,</span> <span class="n">kernel</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">kernel</span><span class="p">),</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="nb">type</span><span class="p">(</span><span class="n">kernel</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">dict</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'each element of the list of kernels must be a dictionary or a string'</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"name"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kernel</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'each dictionary concerning a kernel must '</span>
+                                 <span class="s1">'have a "name" parameter designating the '</span>
+                                 <span class="s1">'kernel'</span><span class="p">)</span>
+            <span class="n">kernel_name</span> <span class="o">=</span> <span class="n">kernel</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span> <span class="ow">in</span> <span class="n">hidden_args</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">keys</span> <span class="ow">in</span> <span class="n">kernel</span><span class="p">:</span>
+                <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">'Overriding global kernel attribute '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span> <span class="o">+</span> <span class="s1">' with '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="o">+</span>
+                              <span class="s1">'. Please set this attribute as an argument of GraphKernel.'</span><span class="p">)</span>
+            <span class="n">kernel</span><span class="p">[</span><span class="n">keys</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">get_random_state_</span><span class="p">(</span><span class="n">kernel</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">kernel</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span>
+                <span class="s2">"random_state"</span><span class="p">,</span>
+                <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">random_state_</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">random_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbks</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kernel_list</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">'Kernel List not empty while reaching a base-kernel - '</span>
+                              <span class="s1">'the rest kernel names will be ignored'</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="n">VertexHistogram</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="n">EdgeHistogram</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">kernel</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"with_labels"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+                    <span class="k">return</span> <span class="n">RandomWalkLabeled</span><span class="p">,</span> <span class="n">kernel</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">RandomWalk</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">3</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">kernel</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"as_attributes"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+                    <span class="k">return</span> <span class="n">ShortestPathAttr</span><span class="p">,</span> <span class="n">kernel</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">ShortestPath</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">4</span><span class="p">]:</span>
+                <span class="n">kernel</span><span class="p">[</span><span class="s2">"random_state"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_random_state_</span><span class="p">(</span><span class="n">kernel</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">GraphletSampling</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">5</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="n">SubgraphMatching</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">6</span><span class="p">]:</span>
+                <span class="n">kernel</span><span class="p">[</span><span class="s2">"random_state"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_random_state_</span><span class="p">(</span><span class="n">kernel</span><span class="p">)</span>
+                <span class="k">return</span> <span class="p">(</span><span class="n">MultiscaleLaplacian</span><span class="p">,</span> <span class="n">kernel</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">7</span><span class="p">]:</span>
+                <span class="n">kernel</span><span class="p">[</span><span class="s2">"random_state"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_random_state_</span><span class="p">(</span><span class="n">kernel</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">LovaszTheta</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">8</span><span class="p">]:</span>
+                <span class="n">kernel</span><span class="p">[</span><span class="s2">"random_state"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_random_state_</span><span class="p">(</span><span class="n">kernel</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">SvmTheta</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">9</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="n">NeighborhoodHash</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">10</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="n">NeighborhoodSubgraphPairwiseDistance</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">11</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="n">OddSth</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">12</span><span class="p">]:</span>
+                <span class="n">kernel</span><span class="p">[</span><span class="s2">"random_state"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_random_state_</span><span class="p">(</span><span class="n">kernel</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">kernel</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"with_attributes"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+                    <span class="k">return</span> <span class="n">PropagationAttr</span><span class="p">,</span> <span class="n">kernel</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">Propagation</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">13</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="n">PyramidMatch</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">14</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="n">GraphHopper</span><span class="p">,</span> <span class="n">kernel</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sbk</span><span class="p">[</span><span class="mi">15</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="n">WeisfeilerLehmanOptimalAssignment</span><span class="p">,</span> <span class="n">kernel</span>
+
+        <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sfs</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kernel_list</span><span class="p">):</span>
+                <span class="n">kernel</span><span class="p">[</span><span class="s2">"base_graph_kernel"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">make_kernel_</span><span class="p">(</span><span class="n">kernel_list</span><span class="p">,</span> <span class="p">{})</span>
+            <span class="k">if</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sf</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="p">(</span><span class="n">WeisfeilerLehman</span><span class="p">,</span> <span class="n">kernel</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sf</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="p">(</span><span class="n">HadamardCode</span><span class="p">,</span> <span class="n">kernel</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">kernel_name</span> <span class="ow">in</span> <span class="n">sf</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="p">(</span><span class="n">CoreFramework</span><span class="p">,</span> <span class="n">kernel</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unsupported kernel: "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">kernel_name</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+                             <span class="s2">"Supported kernels are:</span><span class="se">\n\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">sk_msg</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_params</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Call the parent method."""</span>
+        <span class="c1"># Copy the parameters</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+
+        <span class="c1"># Iterate over the parameters</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">key</span><span class="p">,</span> <span class="n">delim</span><span class="p">,</span> <span class="n">sub_key</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s1">'__'</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">delim</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">sub_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="n">sub_key</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">elif</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="c1"># Set parameters</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">GraphKernel</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">set_params</span><span class="p">(</span><span class="o">**</span><span class="n">params</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2019, DaSciM (BSD License).
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

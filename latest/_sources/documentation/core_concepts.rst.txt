@@ -171,7 +171,7 @@ The :class:`grakel.GraphKernel` class is a *generic wrapper class*. This class p
                             'sampling': {'n_samples': 5}})
 
         >>> gk.transform([H3O])
-        array([[20.]])
+        array([[15.]])
 
     As you can see, the new kernel value is not equal to the previous one. If we re-run the above code, we will obtain the same kernel value since the algorithm will sample exactly the same graphlets from both graphs. As shown below, we can also obtain the same kernel value if :code:`random_state` is initialized as an attribute of :code:`GraphKernel` instead of the graphlet kernel itself.
 
@@ -183,7 +183,7 @@ The :class:`grakel.GraphKernel` class is a *generic wrapper class*. This class p
                     random_state=20)
     
         >>> gk.transform([H3O])
-        array([[20.]])
+        array([[15.]])
 
     If we provide a :code:`random_state` value to both :code:`GraphKernel` and :code:`kernel`, then each one will have an effect only on the corresponding instances.
 
@@ -196,7 +196,7 @@ The :class:`grakel.GraphKernel` class is a *generic wrapper class*. This class p
                     random_state=20)
     
         >>> gk.transform([H3O])
-        array([[20.]])
+        array([[15.]])
 
     while
 
@@ -204,7 +204,7 @@ The :class:`grakel.GraphKernel` class is a *generic wrapper class*. This class p
 
         >>> gk = GraphKernel(kernel=dict(name="graphlet_sampling", sampling=dict(n_samples=5)), random_state=0)
         >>> gk.fit([H2O]).transform([H3O])
-        array([[10.]])
+        array([[5.]])
 
 
 * :code:`verbose` : Currently not supported.
