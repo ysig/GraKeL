@@ -160,14 +160,11 @@ class GraphletSampling(Kernel):
                 raise TypeError('k must be bigger than 3')
 
             self._initialized["k"] = True
-            # what is sampled depends on k
-            self._initialized["sampling"] = False
 
         if not self._initialized["connected_only"]:
             if not isinstance(self.connected_only, (bool, np.bool_)):
                 raise TypeError('connected_only must be a boolean')
             self._initialized["connected_only"] = True
-            self._initialized["sampling"] = False
 
         if not self._initialized["sampling"]:
             sampling = self.sampling

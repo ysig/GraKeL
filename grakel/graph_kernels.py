@@ -570,4 +570,4 @@ class GraphKernel(BaseEstimator, TransformerMixin):
                 self._initialized[key] = False
 
         # Set parameters
-        super(GraphKernel, self).set_params(**params)
+        return super(GraphKernel, self).set_params(**params)

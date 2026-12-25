@@ -564,6 +564,14 @@ def test_core_framework():
         positive_eig(core_framework, dataset)
 
 
+def test_core_framework_min_core():
+    """Only the cores above min_core are used."""
+    # the 0-core, that min_core=0 leaves out, is the whole graph
+    K_all, K = (CoreFramework(min_core=min_core, base_graph_kernel=VertexHistogram)
+                .fit_transform(dataset) for min_core in (-1, 0))
+    npt.assert_allclose(K_all - K, VertexHistogram().fit_transform(dataset))
+
+
 def print_kernel(name, kernel, X, Y):
     """Print kernels in case of verbose execution."""
     if time_kernel:

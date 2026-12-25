@@ -49,7 +49,7 @@ class NeighborhoodHash(Kernel):
         """Initialize a `neighborhood_hash` kernel."""
         super(NeighborhoodHash, self).__init__(n_jobs=n_jobs,
                                                normalize=normalize,
-                                               verbose=False)
+                                               verbose=verbose)
 
         self.random_state = random_state
         self.R = R

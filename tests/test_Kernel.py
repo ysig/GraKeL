@@ -1,11 +1,14 @@
 """A random input test for Kernel Oblects similar to test_estimator."""
 # Author: Ioannis Siglidis <y.siglidis@gmail.com>
 # License: BSD 3 clause
+import inspect
 import sys
 import warnings
 import numpy as np
 
 from grakel.datasets import generate_dataset
+
+import grakel.kernels
 
 from grakel import GraphKernel
 from grakel.kernels import GraphletSampling
@@ -1161,6 +1164,40 @@ def test_refit_graph_kernel_wrapper():
             _assert_refit_matches_fresh(make, train_first, train_refit,
                                         test, seed_with_transform)
 
+
+@pytest.mark.parametrize("kernel", [GraphKernel] + [
+    kernel for _, kernel in inspect.getmembers(grakel.kernels, inspect.isclass)])
+def test_constructor_stores_parameters(kernel):
+    """Every parameter is stored as it is given, as scikit-learn requires."""
+    if kernel is LovaszTheta and not cvxopt:
+        pytest.skip("cvxopt is not installed")
+    for name in kernel().get_params():
+        value = object()
+        assert getattr(kernel(**{name: value}), name) is value
+
+
+@pytest.mark.parametrize("kernel, params, new", [
+    (RandomWalk, {}, {"p": 3}),
+    (RandomWalk, {}, {"kernel_type": "exponential"}),
+    (RandomWalkLabeled, {}, {"kernel_type": "exponential"}),
+    (Propagation, {"random_state": 1}, {"M": "H"}),
+    (GraphletSampling, {"k": 3}, {"k": 4}),
+    (CoreFramework, {}, {"min_core": 1}),
+    (GraphKernel, {"kernel": "shortest_path"}, {"kernel": "vertex_histogram"}),
+])
+def test_set_params_after_fit(kernel, params, new):
+    """A change applies to a fitted kernel as it does to a new one."""
+    X, _ = generate_dataset(n_graphs=10,
+                            r_vertices=(6, 10),
+                            r_connectivity=(0.3, 0.7),
+                            r_weight_edges=(1, 1),
+                            n_graphs_test=2,
+                            random_state=np.random.RandomState(1),
+                            features=("nl", 3))
+    fitted = kernel(**params).fit(X)
+    assert fitted.set_params(**new) is fitted
+    np.testing.assert_allclose(fitted.fit_transform(X),
+                               kernel(**{**params, **new}).fit_transform(X))
 
 if __name__ == "__main__":
     warnings.filterwarnings("once")
