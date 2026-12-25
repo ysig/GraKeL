@@ -66,7 +66,7 @@ class GraphletSampling(Kernel):
                 "a" must be set.
 
             - a : int
-                Number of isomorphism classes of graphlets.
+                Number of isomorphism classes of (undirected) graphlets.
                 If -1 the number is the maximum possible, from a database
                 3 until 9 or else predicted through interpolation.
                 For calculation of the number of samples achieving the certain
@@ -78,7 +78,7 @@ class GraphletSampling(Kernel):
         Whether to count only the connected graphlets of size k. If False, the
         disconnected ones are counted as well, by going through every subset of
         k nodes. Only used if sampling is None: random sampling always draws
-        both.
+        both. The direction of edges does not matter for being connected.
 
         .. versionadded:: 0.1.12
 
@@ -554,7 +554,9 @@ def sample_graphlets_all_connected(A, k, *args):
 
     """
     G = {i: set(np.where(A[i, :] != 0)[0]) for i in range(A.shape[0])}
-    for s in ConSubg(G, k, np.all(A == A.T)):
+    # The direction of edges matters for the graphlets, not for connectivity
+    N = {i: set(np.where(A[i, :] + A[:, i] != 0)[0]) for i in range(A.shape[0])}
+    for s in ConSubg(N, k, True):
         enum = {j: i for i, j in enumerate(s)}
         yield bGraph(len(s), iter((enum[i], enum[j]) for i in s for j in s & G[i])), 1
 
