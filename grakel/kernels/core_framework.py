@@ -25,10 +25,13 @@ class CoreFramework(Kernel):
         dictionary of parameters. General parameters concerning
         normalization, concurrency, .. will be ignored, and the
         ones of given on `__init__` will be passed in case it is needed.
-        Default `base_graph_kernel` is `VertexHistogram`.
+        Default `base_graph_kernel` is `ShortestPath`.
 
     min_core : int, default=-1
         Core numbers bigger than min_core will only be considered.
+
+        .. versionchanged:: 0.1.13
+           The given value is no longer ignored.
 
     Attributes
     ----------
