@@ -5,7 +5,7 @@ import os
 import sys
 import numpy as np
 
-from itertools import combinations
+from itertools import combinations, permutations, product
 from math import comb
 from time import time
 from warnings import warn
@@ -44,6 +44,7 @@ from grakel.kernels import EdgeHistogram
 from grakel.kernels import GraphHopper
 from grakel.kernels import CoreFramework
 from grakel.kernels._c_functions import ConSubg
+from grakel.kernels._isomorphism import Graph as bGraph
 
 import pytest
 
@@ -383,6 +384,44 @@ def test_graphlet_sampling_set_params():
         assert gs_kernel._phi_X.sum() == n
 
 
+def test_graphlet_sampling_directed():
+    """On directed graphs, graphlets differ by the direction of their edges."""
+    # stars with 4 edges that all go out of the center, or all into it
+    star = np.zeros((5, 5), dtype=int)
+    star[0, 1:] = 1
+    for params in [{}, {"connected_only": False}]:
+        K = GraphletSampling(k=3, **params).fit_transform([[star], [star.T]])
+        # both have 6 graphlets with 2 edges, but not of the same type. The
+        # other 4 are 3 vertices without edges, which are not connected
+        other = 0 if params == {} else 16
+        npt.assert_array_equal(K, [[36 + other, other], [other, 36 + other]])
+
+    # the numbering of the vertices does not matter
+    rs = np.random.RandomState(0)
+    X = [(rs.rand(7, 7) < p) * (1 - np.eye(7, dtype=int)) for p in (.1, .2, .3, .5)]
+    p = rs.permutation(7)
+    for params in [{}, {"connected_only": False}]:
+        for k in (3, 4):
+            gs_kernel = GraphletSampling(k=k, **params)
+            K = gs_kernel.fit_transform([[x] for x in X])
+            npt.assert_array_equal(
+                gs_kernel.transform([[x[p, :][:, p]] for x in X]), K)
+
+
+def test_graph_isomorphism():
+    """Isomorphic graphs, and only they, have the same canonical form."""
+    def n_forms(edges):
+        forms = set()
+        for chosen in product([False, True], repeat=len(edges)):
+            g = bGraph(4, [e for es, c in zip(edges, chosen) if c for e in es])
+            forms.add(str(g.relabel(g.canonical_labeling())))
+        return len(forms)
+
+    # there are 11 graphs with 4 vertices, and 218 directed graphs
+    assert n_forms([[(u, v), (v, u)] for u, v in combinations(range(4), 2)]) == 11
+    assert n_forms([[e] for e in permutations(range(4), 2)]) == 218
+
+
 def test_consubg_finds_all_connected():
     """ConSubg returns every connected subgraph on k nodes."""
     rs = np.random.RandomState(0)
@@ -562,6 +601,14 @@ def test_core_framework():
         print_kernel("Core Framework", core_framework, dataset_tr, dataset_te)
     else:
         positive_eig(core_framework, dataset)
+
+
+def test_core_framework_min_core():
+    """Only the cores above min_core are used."""
+    # the 0-core, that min_core=0 leaves out, is the whole graph
+    K_all, K = (CoreFramework(min_core=min_core, base_graph_kernel=VertexHistogram)
+                .fit_transform(dataset) for min_core in (-1, 0))
+    npt.assert_allclose(K_all - K, VertexHistogram().fit_transform(dataset))
 
 
 def print_kernel(name, kernel, X, Y):

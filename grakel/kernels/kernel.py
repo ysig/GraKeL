@@ -425,21 +425,15 @@ class Kernel(BaseEstimator, TransformerMixin):
 
     def set_params(self, **params):
         """Call the parent method."""
-        if len(self._initialized):
+        if len(params):
             # Copy the parameters
             params = copy.deepcopy(params)
 
-            # Iterate over the parameters
-            for key, value in params.items():
-                key, delim, sub_key = key.partition('__')
-                if delim:
-                    if sub_key in self._initialized:
-                        self._initialized[sub_key] = False
-                elif key in self._initialized:
-                    self._initialized[key] = False
+            # Parameters depend on each other: initialize all of them again
+            self._initialized = dict.fromkeys(self._initialized, False)
 
         # Set parameters
-        super(Kernel, self).set_params(**params)
+        return super(Kernel, self).set_params(**params)
 
 
 def indexes(n_jobs, nsamples):
