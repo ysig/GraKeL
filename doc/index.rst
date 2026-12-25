@@ -16,6 +16,20 @@ Overview
 What's New
 ==========
 
+- Version **0.1.13**
+
+  + :code:`GraphletSampling` now handles directed graphs correctly, so its
+    kernel values change for them. The same graphlet was often taken for a
+    different one, depending on how its vertices were numbered. With the
+    default settings, it was also skipped unless one of its vertices could
+    reach all the others. Results for undirected graphs do not change.
+  + :code:`set_params` now returns the kernel, as in scikit-learn, and changes
+    apply to a fitted kernel as they do to a new one. Before, a new :code:`M`
+    was ignored by :code:`Propagation`, and :code:`RandomWalk` and
+    :code:`SubgraphMatching` could fail after a change.
+  + :code:`CoreFramework` ignored the :code:`min_core` given to its
+    constructor and always used all the cores. It now has an effect.
+
 - Version **0.1.12**
 
   .. note::
