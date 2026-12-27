@@ -1,6 +1,8 @@
 import numpy as np
 import pytest
 from numpy.testing import assert_allclose
+from scipy.sparse import csr_matrix
+from sklearn.exceptions import NotFittedError
 
 from grakel import Graph, GraphKernel, WassersteinWeisfeilerLehman
 
@@ -91,6 +93,34 @@ def test_vertex_permutation_preserves_similarity(with_attributes):
              {"y": 2, "z": 1, "x": 3})
     kernel = WassersteinWeisfeilerLehman(n_iter=2, with_attributes=with_attributes)
     assert_allclose(kernel.fit([left]).transform([right]), [[1]])
+
+
+@pytest.mark.parametrize("with_attributes", [False, True])
+def test_sparse_adjacency_matches_dense(with_attributes):
+    adjacency = np.array([[0, 1], [1, 0]])
+    values = {0: 1, 1: 2}
+    sparse = (csr_matrix(adjacency), values)
+    kernel = WassersteinWeisfeilerLehman(with_attributes=with_attributes)
+    assert_allclose(kernel.fit([(adjacency, values)]).transform([sparse]), [[1]])
+
+
+def test_continuous_transport_preserves_small_costs():
+    adjacency = np.zeros((2, 2))
+    graph = (adjacency, {0: 0.0, 1: 1e-9})
+    swapped = (adjacency, {0: 1e-9, 1: 0.0})
+    different = (adjacency, {0: 1e-9, 1: 2e-9})
+    kernel = WassersteinWeisfeilerLehman(n_iter=0, gamma=1e9, with_attributes=True)
+    assert_allclose(kernel.fit([graph]).transform([graph, swapped, different]),
+                    [[1], [1], [np.exp(-1)]])
+
+
+@pytest.mark.parametrize("with_attributes", [False, True])
+def test_requires_fit(with_attributes):
+    kernel = WassersteinWeisfeilerLehman(with_attributes=with_attributes)
+    with pytest.raises(NotFittedError):
+        kernel.transform([([[0]], {0: 0})])
+    with pytest.raises(NotFittedError):
+        kernel.diagonal()
 
 
 @pytest.mark.parametrize("graph, with_attributes, error", [

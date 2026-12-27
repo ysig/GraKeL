@@ -8,7 +8,7 @@ import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import coo_array
 from scipy.spatial.distance import cdist
-from sklearn.utils.validation import check_is_fitted
+from sklearn.exceptions import NotFittedError
 
 from grakel.kernels.kernel import Kernel
 
@@ -61,8 +61,10 @@ class WassersteinWeisfeilerLehman(Kernel):
 
     def parse_input(self, X):
         """Convert graphs to node embeddings or categorical histograms."""
-        graphs = super().parse_input(X)
         transforming = self._method_calling == 3
+        if transforming and self.X is None:
+            raise NotFittedError("Call fit before transforming graphs with WWL.")
+        graphs = super().parse_input(X)
         if self.with_attributes:
             width = self.X[0].shape[1] if transforming else None
         else:
@@ -72,7 +74,7 @@ class WassersteinWeisfeilerLehman(Kernel):
 
         embeddings = []
         for graph in graphs:
-            adjacency = graph.get_adjacency_matrix()
+            adjacency = np.asarray(graph.get_adjacency_matrix())
             if not len(adjacency):
                 raise ValueError("WWL requires non-empty graphs.")
             if not np.isfinite(adjacency).all():
@@ -146,7 +148,8 @@ class WassersteinWeisfeilerLehman(Kernel):
 
     def diagonal(self):
         """Return the unit diagonal for fitted and, if present, test graphs."""
-        check_is_fitted(self, ["X"])
+        if self.X is None:
+            raise NotFittedError("Call fit before requesting the WWL diagonal.")
         train = np.ones(len(self.X))
         if self._is_transformed:
             return train, np.ones(len(self._Y))
@@ -155,6 +158,11 @@ class WassersteinWeisfeilerLehman(Kernel):
 
 def _wasserstein_distance(x, y):
     costs = cdist(x, y)
+    scale = costs.max()
+    if scale == 0:
+        return 0.0
+    # Keep uniformly small costs above the solver's absolute tolerance.
+    costs /= scale
     n, m = costs.shape
     # Each transport variable contributes to one source and one target sum.
     rows = np.concatenate((np.repeat(np.arange(n), m), n + np.tile(np.arange(m), n)))
@@ -164,4 +172,4 @@ def _wasserstein_distance(x, y):
     result = linprog(costs.ravel(), A_eq=constraints, b_eq=marginals, method="highs")
     if not result.success:
         raise RuntimeError("WWL optimal transport failed: " + result.message)
-    return result.fun
+    return result.fun * scale
