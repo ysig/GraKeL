@@ -32,6 +32,7 @@ from grakel.kernels import EdgeHistogram
 from grakel.kernels import GraphHopper
 from grakel.kernels import CoreFramework
 from grakel.kernels import WeisfeilerLehmanOptimalAssignment
+from grakel.kernels import WassersteinWeisfeilerLehman
 
 
 # Supported base kernels
@@ -51,7 +52,8 @@ sbk = [
     ["propagation", "PR"],
     ["pyramid_match", "PM"],
     ["graph_hopper", "GH"],
-    ["weisfeiler_lehman_optimal_assignment", "WL-OA"]
+    ["weisfeiler_lehman_optimal_assignment", "WL-OA"],
+    ["wasserstein_weisfeiler_lehman", "WWL"]
     ]
 
 sbks = set(e for ls in sbk for e in ls)
@@ -202,6 +204,13 @@ class GraphKernel(BaseEstimator, TransformerMixin):
 
                 - "weisfeiler_lehman_optimal_assignment" or "WL-OA"
                     + (**o**) "n_iter" : [int] >= 0
+
+                - "wasserstein_weisfeiler_lehman" or "WWL"
+                    + (**o**) "n_iter" : [int] >= 0
+
+                    + (**o**) "gamma" : [float] > 0
+
+                    + (**o**) "with_attributes" : [bool]
 
             2. frameworks (if a next kernel in the list it asssigned as a base-kernel, else see default)
                 - "weisfeiler_lehman" or "WL" / default="VH"
@@ -539,6 +548,8 @@ class GraphKernel(BaseEstimator, TransformerMixin):
                 return GraphHopper, kernel
             elif kernel_name in sbk[15]:
                 return WeisfeilerLehmanOptimalAssignment, kernel
+            elif kernel_name in sbk[16]:
+                return WassersteinWeisfeilerLehman, kernel
 
         elif kernel_name in sfs:
             if len(kernel_list):
