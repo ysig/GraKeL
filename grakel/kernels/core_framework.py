@@ -18,6 +18,8 @@ from collections.abc import Iterable
 class CoreFramework(Kernel):
     """The core kernel framework, as proposed in :cite:`nikolentzos2018degeneracy`.
 
+    It is only defined for undirected graphs.
+
     Parameters
     ----------
     base_graph_kernel : `grakel.kernels.kernel` or tuple, default=None
@@ -149,6 +151,12 @@ class CoreFramework(Kernel):
                                     'graph object or a list with at least '
                                     'a graph like object and node labels '
                                     'dict \n')
+                # The k-cores are only defined for undirected graphs
+                edges = x.get_adjacency_matrix() > 0
+                if not np.array_equal(edges, edges.T):
+                    raise ValueError('CoreFramework is only defined for undirected graphs, but the '
+                                     'graph on index ' + str(idx) + ' is directed: every edge has '
+                                     'to be given in both directions.')
                 # workaround for leaving a sparse representation for x
                 x.change_format(self._graph_format)
                 c = core_number(x)

@@ -848,6 +848,20 @@ def test_core_framework_min_core():
     npt.assert_allclose(K_all - K, VertexHistogram().fit_transform(dataset))
 
 
+@pytest.mark.parametrize('kernel, x, y', [(CoreFramework(), 'x', 'y'),
+                                          (MultiscaleLaplacian(P=2), [1., 0.], [0., 1.])])
+def test_undirected_only(kernel, x, y):
+    """Directed graphs raise an error if the paper only defines undirected ones."""
+    labels = {0: x, 1: y, 2: y}
+    undirected = [{0: [1, 2], 1: [0], 2: [0]}, labels]
+    directed = [{0: [1, 2], 1: [0]}, labels]
+    with pytest.raises(ValueError, match='undirected graphs, but the graph on index 0 is directed'):
+        kernel.fit_transform([directed])
+    kernel.fit([undirected])
+    with pytest.raises(ValueError, match='undirected graphs, but the graph on index 1 is directed'):
+        kernel.transform([undirected, directed])
+
+
 def print_kernel(name, kernel, X, Y):
     """Print kernels in case of verbose execution."""
     if time_kernel:
