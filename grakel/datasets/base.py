@@ -209,18 +209,16 @@ def read_data(
     # Associate graphs nodes with indexes
     with open(indicator_path, "r") as f:
         for (i, line) in enumerate(f, 1):
-            ngc[i] = int(line[:-1])
-            if int(line[:-1]) not in Graphs:
-                Graphs[int(line[:-1])] = set()
-            if int(line[:-1]) not in node_labels:
-                node_labels[int(line[:-1])] = dict()
-            if int(line[:-1]) not in edge_labels:
-                edge_labels[int(line[:-1])] = dict()
+            ngc[i] = int(line)
+            if ngc[i] not in Graphs:
+                Graphs[ngc[i]] = set()
+                node_labels[ngc[i]] = dict()
+                edge_labels[ngc[i]] = dict()
 
     # Extract graph edges
     with open(edges_path, "r") as f:
         for (i, line) in enumerate(f, 1):
-            edge = line[:-1].replace(' ', '').split(",")
+            edge = line.split(",")
             elc.append((int(edge[0]), int(edge[1])))
             Graphs[ngc[elc[i][0]]].add(elc[i])
             if is_symmetric:
@@ -235,8 +233,7 @@ def read_data(
         with open(node_attributes_path, "r") as f:
             for (i, line) in enumerate(f, 1):
                 node_labels[ngc[i]][i] = \
-                    [float(num) for num in
-                     line[:-1].replace(' ', '').split(",")]
+                    [float(num) for num in line.split(",")]
     # Extract node labels
     elif dataset_metadata[name].get(
             "nl",
@@ -264,8 +261,7 @@ def read_data(
             )):
         with open(edge_attributes_path, "r") as f:
             for (i, line) in enumerate(f, 1):
-                attrs = [float(num)
-                         for num in line[:-1].replace(' ', '').split(",")]
+                attrs = [float(num) for num in line.split(",")]
                 edge_labels[ngc[elc[i][0]]][elc[i]] = attrs
                 if is_symmetric:
                     edge_labels[ngc[elc[i][1]]][(elc[i][1], elc[i][0])] = attrs
@@ -277,10 +273,10 @@ def read_data(
             ):
         with open(edge_labels_path, "r") as f:
             for (i, line) in enumerate(f, 1):
-                edge_labels[ngc[elc[i][0]]][elc[i]] = int(line[:-1])
+                edge_labels[ngc[elc[i][0]]][elc[i]] = int(line)
                 if is_symmetric:
                     edge_labels[ngc[elc[i][1]]][(elc[i][1], elc[i][0])] = \
-                        int(line[:-1])
+                        int(line)
 
     # A node that has neither edges nor a label would be lost in a set of edges
     unlabeled = [i for (i, g) in ngc.items() if i not in node_labels[g]]

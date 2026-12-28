@@ -321,6 +321,35 @@ def test_read_data_two_labels(monkeypatch):
     assert len(set(labels.values())) == len(set(pairs)) == 12
 
 
+def test_read_data_no_final_newline(tmp_path, monkeypatch):
+    """The last line of a file counts in full, even if it does not end with a new line."""
+    # Ten graphs with two nodes and one edge each
+    nodes = range(1, 21)
+    lines = {
+        'graph_indicator': [(n + 1) // 2 for n in nodes],
+        'A': ['%d, %d' % (n, n + 1 if n % 2 else n - 1) for n in nodes],
+        'graph_labels': range(11, 21),
+        'node_labels': [100 + n for n in nodes],
+        'edge_labels': [200 + n for n in nodes],
+        'node_attributes': ['%d.25, %d.75' % (n, n) for n in nodes],
+        'edge_attributes': ['%d.25, %d.75' % (n, n) for n in nodes],
+    }
+    path = tmp_path / 'TINY'
+    path.mkdir()
+    for name, values in lines.items():
+        (path / ('TINY_%s.txt' % name)).write_text('\n'.join(map(str, values)))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setitem(dataset_metadata, 'TINY', {})
+
+    labels = read_data('TINY')
+    assert [len(labels.data), list(labels.target)] == [10, list(range(11, 21))]
+    edges = {(19, 20), (20, 19)}
+    assert labels.data[-1] == [edges, {19: 119, 20: 120}, {(19, 20): 219, (20, 19): 220}]
+    attributes = read_data('TINY', prefer_attr_nodes=True, prefer_attr_edges=True)
+    first, last = [19.25, 19.75], [20.25, 20.75]
+    assert attributes.data[-1] == [edges, {19: first, 20: last}, {(19, 20): first, (20, 19): last}]
+
+
 def test_read_data_graphs_without_nodes(tmp_path, monkeypatch):
     """Graphs without nodes are left out together with their classes, as many of them in Fingerprint."""
     # Graphs 1, 3 and 5 are only in the file of the classes
