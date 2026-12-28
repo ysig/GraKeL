@@ -26,7 +26,8 @@ class PyramidMatch(Kernel):
         A flag that determines if the kernel computation will consider labels.
 
     L : int, default=4
-        Pyramid histogram level.
+        Number of pyramid levels. They are indexed from 0 to L-1 here, while the
+        paper indexes them from 0 to L.
 
     d : int, default=6
         The dimension of the hypercube.
@@ -276,10 +277,10 @@ class PyramidMatch(Kernel):
                 else:
                     xpp, ypp = xp, yp
                 intersec[p] = np.sum(np.minimum(xpp, ypp))
-                k += intersec[self.L-1]
-                for p in range(self.L-1):
-                    # Computes the new matches that occur at level p.
-                    # These matches weight less than those that occur at
-                    # higher levels (e.g. p+1 level)
-                    k += (1.0/(2**(self.L-p-1)))*(intersec[p]-intersec[p+1])
+            k += intersec[self.L-1]
+            for p in range(self.L-1):
+                # Computes the new matches that occur at level p.
+                # These matches weight less than those that occur at
+                # higher levels (e.g. p+1 level)
+                k += (1.0/(2**(self.L-p-1)))*(intersec[p]-intersec[p+1])
         return k

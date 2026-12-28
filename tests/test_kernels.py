@@ -468,6 +468,18 @@ def test_pyramid_match():
         positive_eig(pm_kernel, dataset)
 
 
+def test_pyramid_match_values():
+    """The matches of each level must be weighted once."""
+    edge = [[0, 1], [1, 0]]
+    path = [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]]
+
+    # Identical graphs match at the finest level: vertices x dimensions.
+    # The edge and the path share 4 points up to the 4 cells of the third
+    # level and none in the 8 cells of the last one: 0 + (4 - 0)/2.
+    K = PyramidMatch(with_labels=False).fit_transform([[edge], [path]])
+    npt.assert_allclose(K, [[4, 2], [2, 16]])
+
+
 def test_neighborhood_hash():
     """Eigenvalue test for the Neighborhood Hash kernel."""
     nh_kernel = NeighborhoodHash(verbose=verbose, normalize=normalize)
