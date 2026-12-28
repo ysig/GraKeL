@@ -1,3 +1,4 @@
+from collections import defaultdict
 from fractions import Fraction
 
 import numpy as np
@@ -106,6 +107,25 @@ def test_sparse_adjacency_matches_dense(with_attributes):
     assert_allclose(kernel.fit([(adjacency, values)]).transform([sparse]), [[1]])
 
 
+@pytest.mark.parametrize("with_attributes", [False, True])
+def test_labels_of_other_vertices_do_not_change_a_matrix(with_attributes):
+    adjacency = np.array([[0, 1], [1, 0]])
+    own, more = {0: 1, 1: 2}, {0: 1, 1: 2, 2: 3}
+    kernel = WassersteinWeisfeilerLehman(with_attributes=with_attributes).fit([(adjacency, own)])
+    assert_allclose(kernel.transform([(adjacency, more), (csr_matrix(adjacency), more)]), [[1], [1]])
+
+
+@pytest.mark.parametrize("with_attributes", [False, True])
+def test_labels_may_have_a_default(with_attributes):
+    adjacency = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])
+    ways = [adjacency, csr_matrix(adjacency), {(0, 1), (1, 0), (1, 2), (2, 1)}]
+    graphs = [make(way, defaultdict(lambda: 3, {1: 5}))
+              for way in ways for make in (lambda *graph: graph, Graph)]
+    kernel = WassersteinWeisfeilerLehman(with_attributes=with_attributes)
+    kernel.fit([(adjacency, {0: 3, 1: 5, 2: 3})])
+    assert_allclose(kernel.transform(graphs), np.ones((6, 1)))
+
+
 def test_categorical_sparse_adjacency_stays_sparse():
     class SparseOnly(csr_matrix):
         def todense(self, *args, **kwargs):
@@ -169,6 +189,8 @@ def test_requires_fit(with_attributes):
 @pytest.mark.parametrize("graph, with_attributes, error", [
     ((np.zeros((0, 0)), {}), False, "non-empty"),
     (([[0, 1], [1, 0]], {0: "red"}), False, "every vertex"),
+    ((csr_matrix([[0, 1], [1, 0]]), {0: "red"}), False, "every vertex"),
+    ((csr_matrix([[0, 1], [1, 0]]), {2: "red"}), False, "every vertex"),
     (({"a": {"b": 1}, "b": {"a": 1}}, {"a": "red"}), False, "every vertex"),
     (([[0]], {0: ["red"]}), False, "hashable"),
     (([[0]], {0: [np.nan]}), True, "finite"),
@@ -179,7 +201,7 @@ def test_invalid_graph_input(graph, with_attributes, error):
 
 
 @pytest.mark.parametrize("params", [{"n_iter": -1}, {"n_iter": 0.5}, {"gamma": 0},
-                                   {"gamma": np.nan}, {"with_attributes": "yes"}])
+                                    {"gamma": np.nan}, {"with_attributes": "yes"}])
 def test_invalid_parameters(params):
     with pytest.raises(ValueError):
         WassersteinWeisfeilerLehman(**params).fit([([[0]], {0: 0})])

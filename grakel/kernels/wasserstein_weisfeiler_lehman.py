@@ -102,9 +102,7 @@ class WassersteinWeisfeilerLehman(Kernel):
                     neighbors = [np.flatnonzero(row) for row in adjacency]
                     degrees = [len(row) for row in neighbors]
             labels = graph.get_labels(purpose="any", return_none=True)
-            if labels is not None and not all(vertex in labels for vertex in vertices):
-                raise ValueError("WWL requires a node value for every vertex.")
-            values = degrees if labels is None else [labels[vertex] for vertex in vertices]
+            values = degrees if labels is None else _values_of(vertices, labels)
 
             if self.with_attributes:
                 embedding = self._continuous_embedding(adjacency, degrees, values)
@@ -196,7 +194,17 @@ def _categorical_graph(sample):
     for i, (start, end) in enumerate(zip(adjacency.indptr, adjacency.indptr[1:])):
         edges[i] = dict.fromkeys(adjacency.indices[start:end], 1)
     labels = sample[1] if len(sample) > 1 else None
+    if labels:
+        # In a dictionary graph, a label adds its vertex; in a matrix, it does not.
+        labels = dict(zip(edges, _values_of(edges, labels)))
     return Graph(edges, labels, graph_format="dictionary")
+
+
+def _values_of(vertices, labels):
+    try:
+        return [labels[vertex] for vertex in vertices]
+    except KeyError as exc:
+        raise ValueError("WWL requires a node value for every vertex.") from exc
 
 
 def _wasserstein_distance(x, y):
