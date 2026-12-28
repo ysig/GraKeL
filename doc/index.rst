@@ -64,7 +64,7 @@ What's New
     than one label (by up to 1.6% on MUTAG). For undirected graphs, they are
     now the same as with :code:`method_type="baseline"`.
   + The kernel values of :code:`RandomWalk` and :code:`RandomWalkLabeled`
-    change for directed graphs, and in two cases also for undirected ones. The
+    change for directed graphs, and in some cases also for undirected ones. The
     default parameters stay the same, and all changes come from these errors:
 
     * The methods of both kernels were only right for undirected graphs. With
@@ -75,8 +75,15 @@ What's New
     * With :code:`p` or :code:`kernel_type="exponential"`, :code:`RandomWalk`
       was also wrong for undirected graphs whose adjacency matrix has repeated
       eigenvalues (35% of the values on MUTAG, by up to 3.8%).
-    * If :code:`lamda` was exactly at the limit that the graphs allow, the
-      values could be NaN. It is now lowered, as it is beyond the limit.
+    * The default method stopped after 20 steps, as in the program of the
+      authors. This is not always enough if :code:`lamda` is close to the limit
+      that the graphs allow. For random trees with 100 to 200 vertices, the
+      values were too small by up to 0.2% at 99% of the limit, and by up to 15%
+      at 99.9%. The paper only stops at a tolerance, and so does GraKeL now.
+    * If :code:`lamda` was exactly at this limit, the values could be NaN. It is
+      now lowered, as it is beyond the limit.
+    * If :code:`fit` had to lower :code:`lamda`, the same object also used the
+      lower value for all graphs that it was fitted to later.
 
     :code:`CoreFramework` and :code:`MultiscaleLaplacian` are only defined for
     undirected graphs. For directed ones, they now raise an error that says so.
