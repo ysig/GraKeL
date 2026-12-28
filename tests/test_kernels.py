@@ -480,6 +480,16 @@ def test_weisfeiler_lehman_optimal_assignment():
         positive_eig(wl_oa_kernel, dataset)
 
 
+def test_weisfeiler_lehman_optimal_assignment_sparse():
+    """Sparse and dense features give the same values, for any number of graphs."""
+    X = dataset[:20]
+    for transformed in (X[:3], X):
+        K = [WeisfeilerLehmanOptimalAssignment(sparse=sparse).fit(X).transform(transformed)
+             for sparse in (False, True)]
+        assert K[0].shape == (len(transformed), 20)
+        npt.assert_array_equal(*K)
+
+
 def test_pyramid_match():
     """Eigenvalue test for the Pyramid Match kernel."""
     pm_kernel = PyramidMatch(verbose=verbose, normalize=normalize)
