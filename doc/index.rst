@@ -63,6 +63,34 @@ What's New
     an edge in the wrong order, so the values were wrong for graphs with more
     than one label (by up to 1.6% on MUTAG). For undirected graphs, they are
     now the same as with :code:`method_type="baseline"`.
+  + The kernel values of :code:`RandomWalk` and :code:`RandomWalkLabeled`
+    change for directed graphs, and in some cases also for undirected ones. The
+    default parameters stay the same, and all changes come from these errors:
+
+    * The methods of both kernels were only right for undirected graphs. With
+      the default settings, the values of directed ones were wrong unless
+      :code:`lamda` was small. With :code:`p` or
+      :code:`kernel_type="exponential"`, nearly all values of
+      :code:`RandomWalk` were wrong.
+    * With :code:`p` or :code:`kernel_type="exponential"`, :code:`RandomWalk`
+      was also wrong for undirected graphs whose adjacency matrix has repeated
+      eigenvalues (35% of the values on MUTAG, by up to 3.8%).
+    * The default method stopped after 20 steps, even if it was not done. This
+      matters if :code:`lamda` is very close to the limit that the graphs allow.
+      For paths with 50 to 150 vertices, the values were too small by up to
+      0.13% at 99% of the limit, and by up to 15% at 99.9%. On MUTAG, the error
+      was only about 1e-9. The `program of the authors
+      <https://web.archive.org/web/20220929194452/https://ethz.ch/content/dam/ethz/special-interest/bsse/borgwardt-lab/Projects/GraphKernels/graph_kernels.zip>`__
+      also stops after 20 steps. In the `paper
+      <https://www.jmlr.org/papers/v11/vishwanathan10a.html>`__, the kernel is
+      the full sum (equations 8 and 16), and GraKeL now follows the paper.
+    * If :code:`lamda` was exactly at this limit, the values could be NaN. It is
+      now lowered, as it is beyond the limit.
+    * If :code:`fit` had to lower :code:`lamda`, the same object also used the
+      lower value for all graphs that it was fitted to later.
+
+    :code:`CoreFramework` and :code:`MultiscaleLaplacian` are only defined for
+    undirected graphs. For directed ones, they now raise an error that says so.
   + A kernel no longer depends on the kernels that used the same :code:`Graph`
     objects before. After :code:`ShortestPath`, for example,
     :code:`WeisfeilerLehman` gave wrong values or failed, unless the vertices

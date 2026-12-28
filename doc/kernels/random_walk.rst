@@ -29,6 +29,9 @@ and edge set:
 	    E_{\times} = \{\{(v_i,v_j),(u_i,u_j)\} : \{v_i,u_i\} \in E_i \wedge \{v_j,u_j\} \in E_j\}
     \end{equation}
 
+If the graphs are directed, the edges of :math:`G_{\times}` are the ordered pairs
+:math:`((v_i,v_j),(u_i,u_j))` with :math:`(v_i,u_i) \in E_i` and :math:`(v_j,u_j) \in E_j`.
+
 Performing a random walk on :math:`G_{\times}` is equivalent to performing a simultaneous random walk
 on :math:`G_i` and :math:`G_j`.
 The geometric random walk kernel counts common walks (of potentially infinite length) in two graphs
@@ -60,6 +63,8 @@ The computational complexity of the method severely limits its applicability to 
 To account for this, Vishwanathan et al. proposed in :cite:`vishwanathan2010graph` four efficient 
 methods to compute random walk graph kernels which generally reduce the computational complexity from 
 :math:`\mathcal{O}(n^6)` to :math:`\mathcal{O}(n^3)`.
+For directed graphs, whose adjacency matrices are not symmetric, the implementations below use one of them:
+fixed-point iterations.
 Mahé et al. proposed in :cite:`mahe2004extensions` some other extensions of random walk kernels.
 Specifically, they proposed a label enrichment approach which increases specificity and in most
 cases also reduces computational complexity.
