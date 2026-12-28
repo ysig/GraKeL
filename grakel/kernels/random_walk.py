@@ -159,10 +159,13 @@ class RandomWalk(Kernel):
         if rho <= 0:
             return
         limit = 1.0 / (rho ** 2)
+        # rho has rounding errors, so a lamda exactly at the limit can look as
+        # if it was just below it
+        too_large = limit * (1 - 1e-9)
 
         if self._method_calling in (1, 2):
             # fitting: pick a lamda that works, and say so
-            if self.lamda >= limit:
+            if self.lamda >= too_large:
                 self._lamda = self._lamda_safety * limit
                 warnings.warn(
                     'lamda=' + repr(self.lamda) + ' makes the random walk '
@@ -175,7 +178,7 @@ class RandomWalk(Kernel):
         else:
             # transforming: the fitted lamda has to stand, or the test kernel
             # would not be the one the model was fitted with
-            if self._lamda >= limit:
+            if self._lamda >= too_large:
                 warnings.warn(
                     'the graphs passed to transform have a larger spectral '
                     'radius (' + format(rho, '.4g') + ') than the fitted '

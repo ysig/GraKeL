@@ -437,6 +437,22 @@ def test_random_walk_directed_lamda(kernel):
     npt.assert_allclose(*K, rtol=1e-6)
 
 
+@pytest.mark.parametrize('kernel', [RandomWalk, RandomWalkLabeled])
+@pytest.mark.parametrize('steps', [[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5], range(1, 11)], ids=['undirected', 'directed'])
+def test_random_walk_lamda_at_limit(kernel, steps):
+    """If lamda is exactly at the limit, it is lowered in spite of rounding errors."""
+    # A ring with 10 edges from every vertex, so the limit is 1/10^2. The
+    # rounding errors depend on the order of the vertices.
+    n = 20
+    ring = sum(np.roll(np.eye(n), k, axis=1) for k in steps)
+    rng = np.random.RandomState(0)
+    for _ in range(20):
+        order = rng.permutation(n)
+        with pytest.warns(RuntimeWarning, match='Using lamda=0.009 instead'):
+            K = kernel(lamda=0.01).fit_transform([[ring[order][:, order], dict.fromkeys(range(n), 'x')]])
+        npt.assert_allclose(K, n**2/(1 - 0.9), rtol=1e-9)
+
+
 def test_shortest_path():
     """Eigenvalue test for the Shortest Path kernel."""
     sp_kernel = ShortestPath(verbose=verbose, normalize=normalize)

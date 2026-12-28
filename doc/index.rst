@@ -73,6 +73,9 @@ What's New
     also wrong for some undirected graphs, whose adjacency matrix has repeated
     eigenvalues (35% of the values on MUTAG, by up to 3.8%). The default settings
     are not affected.
+  + :code:`RandomWalk` and :code:`RandomWalkLabeled` could return NaN if
+    :code:`lamda` was exactly at the limit that the graphs allow. It is now
+    lowered in this case too.
   + :code:`CoreFramework` and :code:`MultiscaleLaplacian` are only defined for
     undirected graphs. For directed ones, they now raise an error that says so.
   + A kernel no longer depends on the kernels that used the same :code:`Graph`
