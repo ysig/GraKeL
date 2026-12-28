@@ -36,11 +36,11 @@ Which values change
      - All
      - It did not solve the optimization problem of the paper. With the default settings, all values were 0 for graphs with 12 or more vertices.
    * - :ref:`RandomWalkLabeled <random_walk>`
-     - Graphs with more than one label, and directed graphs
-     - It compared the two labels of an edge in the wrong order, and its method was only right for undirected graphs.
+     - Graphs with more than one label, and directed graphs. For all others, only with a :code:`lamda` very close to its limit, or after a second :code:`fit`
+     - It compared the two labels of an edge in the wrong order, and its method was only right for undirected graphs. Close to the limit, it stopped too early. A second :code:`fit` could use the :code:`lamda` that an earlier one had lowered.
    * - :ref:`RandomWalk <random_walk>`
-     - Directed graphs. With :code:`p`, with :code:`kernel_type="exponential"`, or with a :code:`lamda` very close to its limit, also some undirected ones
-     - Its methods were only right for undirected graphs, and not even for all of these. Also, a second :code:`fit` could use the :code:`lamda` that an earlier one had lowered.
+     - Directed graphs. For undirected ones, only with :code:`p`, with :code:`kernel_type="exponential"`, with a :code:`lamda` very close to its limit, or after a second :code:`fit`
+     - Its methods were only right for undirected graphs, and not even for all of these. Close to the limit, it stopped too early. A second :code:`fit` could use the :code:`lamda` that an earlier one had lowered.
    * - :ref:`GraphletSampling <graphlet_sampling>`
      - Directed graphs
      - The same graphlet was often taken for a different one.

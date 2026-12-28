@@ -159,9 +159,9 @@ What's New
       eigenvalues (35% of the values on MUTAG, by up to 3.8%).
     * The default method stopped after 20 steps, even if it was not done. This
       matters if :code:`lamda` is very close to the limit that the graphs allow.
-      For paths with 50 to 150 vertices, the values were too small by up to
-      0.13% at 99% of the limit, and by up to 15% at 99.9%. On MUTAG, the error
-      was only about 1e-9. The `program of the authors
+      For a path with 100 vertices, the value was 0.16% too small at 99% of the
+      limit, and 17% at 99.9%. On MUTAG, the error was only about 1e-9. The
+      `program of the authors
       <https://web.archive.org/web/20220929194452/https://ethz.ch/content/dam/ethz/special-interest/bsse/borgwardt-lab/Projects/GraphKernels/graph_kernels.zip>`__
       also stops after 20 steps. In the `paper
       <https://www.jmlr.org/papers/v11/vishwanathan10a.html>`__, the kernel is
