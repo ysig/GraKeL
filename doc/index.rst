@@ -61,8 +61,20 @@ What's New
 
   + The default method of :code:`RandomWalkLabeled` compared the two labels of
     an edge in the wrong order, so the values were wrong for graphs with more
-    than one label (by up to 1.6% on MUTAG). For undirected graphs, they are
-    now the same as with :code:`method_type="baseline"`.
+    than one label (by up to 1.6% on MUTAG). They are now the same as with
+    :code:`method_type="baseline"`.
+  + The kernel values of :code:`RandomWalk` and :code:`RandomWalkLabeled`
+    change for directed graphs. The methods they used are only right for
+    undirected ones. With the default settings, this led to wrong values unless
+    :code:`lamda` was small. With :code:`p` or
+    :code:`kernel_type="exponential"`, nearly all values of :code:`RandomWalk`
+    were wrong.
+  + With :code:`p` or :code:`kernel_type="exponential"`, :code:`RandomWalk` was
+    also wrong for some undirected graphs, whose adjacency matrix has repeated
+    eigenvalues (35% of the values on MUTAG, by up to 3.8%). The default settings
+    are not affected.
+  + :code:`CoreFramework` and :code:`MultiscaleLaplacian` are only defined for
+    undirected graphs. For directed ones, they now raise an error that says so.
   + A kernel no longer depends on the kernels that used the same :code:`Graph`
     objects before. After :code:`ShortestPath`, for example,
     :code:`WeisfeilerLehman` gave wrong values or failed, unless the vertices
