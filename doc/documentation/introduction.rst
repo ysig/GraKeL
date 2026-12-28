@@ -183,7 +183,15 @@ A node-labeled graph is a graph endowed with a function :math:`\ell : V \rightar
     edges = {1: [2, 3], 2: [1], 3: [1]}
     node_labels = {1: 'a', 2: 'b', 3: 'a'}
     G = Graph(edges, node_labels=node_labels)
-    
+
+  A node that has a label belongs to the graph, even if it has no edges. In the following graph, this is node 4. Without labels, it can be listed with no neighbors: ``edges = {1: [2, 3], 2: [1], 3: [1], 4: []}``.
+
+  .. code-block:: python
+
+    edges = [(1, 2), (1, 3), (2, 1), (3, 1)]
+    node_labels = {1: 'a', 2: 'b', 3: 'a', 4: 'b'}
+    G = Graph(edges, node_labels=node_labels)
+
 * | A dictionary keyed by node indices (i.e., :math:`0,\ldots,(|V|-1)`) to their labels.
 
   .. code-block:: python
