@@ -80,6 +80,11 @@ What's New
     without edges in :code:`LovaszTheta` and in the kernels that need edge
     labels, graphs with one vertex in :code:`SvmTheta`, :code:`Graph` objects
     in :code:`HadamardCode`, and :code:`from grakel.kernels import *`.
+  + :code:`fetch_dataset` could not download :code:`IMDB-MULTI` and
+    :code:`FIRSTMM_DB`, and could not read :code:`Cuneiform` with its default
+    options. The nodes of :code:`Cuneiform` have two labels, a vertex type and
+    a glyph type. Together they count as one label:
+    :code:`3 * vertex type + glyph type`.
 
 - Version **0.1.12**
 
