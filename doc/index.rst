@@ -157,11 +157,15 @@ What's New
     * With :code:`p` or :code:`kernel_type="exponential"`, :code:`RandomWalk`
       was also wrong for undirected graphs whose adjacency matrix has repeated
       eigenvalues (35% of the values on MUTAG, by up to 3.8%).
-    * The default method stopped after 20 steps, as in the program of the
-      authors. This is not always enough if :code:`lamda` is close to the limit
-      that the graphs allow. For random trees with 100 to 200 vertices, the
-      values were too small by up to 0.2% at 99% of the limit, and by up to 15%
-      at 99.9%. The paper only stops at a tolerance, and so does GraKeL now.
+    * The default method stopped after 20 steps, even if it was not done. This
+      matters if :code:`lamda` is very close to the limit that the graphs allow.
+      For paths with 50 to 150 vertices, the values were too small by up to
+      0.13% at 99% of the limit, and by up to 15% at 99.9%. On MUTAG, the error
+      was only about 1e-9. The `program of the authors
+      <https://web.archive.org/web/20220929194452/https://ethz.ch/content/dam/ethz/special-interest/bsse/borgwardt-lab/Projects/GraphKernels/graph_kernels.zip>`__
+      also stops after 20 steps. In the `paper
+      <https://www.jmlr.org/papers/v11/vishwanathan10a.html>`__, the kernel is
+      the full sum (equations 8 and 16), and GraKeL now follows the paper.
     * If :code:`lamda` was exactly at this limit, the values could be NaN. It is
       now lowered, as it is beyond the limit.
     * If :code:`fit` had to lower :code:`lamda`, the same object also used the

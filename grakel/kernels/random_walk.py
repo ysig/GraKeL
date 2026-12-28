@@ -729,9 +729,10 @@ def solve(A, b, symmetric, below_limit):
 
     """
     if symmetric:
-        # The tolerance is the one of :cite:`vishwanathan2010graph` s.5. The
-        # program of its authors stops after 20 steps, which can be too early if
-        # lamda is close to its limit. Beyond it, the kernel is not defined.
+        # The kernel is the full sum of :cite:`vishwanathan2010graph` eq. 8 and
+        # 16, and the paper solves the system up to this tolerance (s.5). The
+        # program of its authors also stops after 20 steps, which can be too
+        # early if lamda is close to its limit. Beyond it, there is no such sum.
         x, info = cg(A, b, rtol=1.0e-6, maxiter=1000 if below_limit else 20)
     else:
         # The Conjugate Gradient Method needs a symmetric matrix
@@ -742,6 +743,7 @@ def solve(A, b, symmetric, below_limit):
 def add_by_doubling(P, Q):
     """Add up the common walks of two graphs, for a series that converges slowly.
 
+    This is the sum that defines the kernel, :cite:`vishwanathan2010graph` eq. 8.
     Every step doubles the number of lengths in the sum: if S has the walks with
     less than k steps, by the pair of vertices that they start from, then
     P^k S (Q^k)^T has those with k to 2k - 1 steps. For positive weights, all
