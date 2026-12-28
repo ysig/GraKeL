@@ -84,6 +84,7 @@ Kernels
    GraphHopper
    CoreFramework
    WeisfeilerLehmanOptimalAssignment
+   WassersteinWeisfeilerLehman
 
 **User guide:** See the :ref:`kernels` section for further details.
 

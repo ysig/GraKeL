@@ -389,6 +389,8 @@ class Graph:
                 if cond_labels_nodes or cond_labels_edges:
                     lov_sorted = sorted(list(self.vertices))
                     if cond_labels_nodes:
+                        if any(vertex not in self.node_labels for vertex in lov_sorted):
+                            raise ValueError("Provide a node label for every vertex.")
                         self.index_node_labels = \
                             {i: self.node_labels[k] for (i, k) in
                              enumerate(lov_sorted)}
