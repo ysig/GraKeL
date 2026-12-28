@@ -227,11 +227,12 @@ def matrix_to_dict(matrix, op='==', const_value=0, allow_diagonal=False):
 
 
 def distribute_samples(n, subsets_size_range, n_samples):
-    """Distribute samples evenly in a given range.
+    """Distribute samples in a given range.
 
-    A function that is used in order to distribute evenly, the amount of
-    samples that will be drawn from a range of subset's sizes, from an
-    original set of given size.
+    A function that is used in order to distribute the amount of samples that
+    will be drawn from a range of subset's sizes, from an original set of
+    given size. Sizes that have more subsets get more samples, as in
+    `mec_kernel.m` of the authors of Johansson et al. (2014).
 
     Parameters
     ----------
@@ -250,15 +251,26 @@ def distribute_samples(n, subsets_size_range, n_samples):
             Returns a dictionary of samples, for each subset.
 
     """
-    # A set has no subsets that are larger than itself
-    sizes = range(subsets_size_range[0], min(subsets_size_range[1], n) + 1)
-    if len(sizes) == 0:
+    # Check input
+    min_ss, max_ss = subsets_size_range[0], subsets_size_range[1]
+
+    # Distribute samples to subset groups
+    maxd = min(max_ss, n)
+    if maxd < min_ss:
+        # no subset is that small
         return dict()
 
-    # What is left over goes to the smallest sizes, because all sets have these
-    share, rest = divmod(n_samples, len(sizes))
-    samples = {size: share + (i < rest) for i, size in enumerate(sizes)}
-    return {size: s for size, s in samples.items() if s > 0}
+    # Sizes below the range take part in this as well, but their samples are not drawn
+    w = np.array([comb(n, k) for k in range(1, maxd+1)], dtype=float)
+    w = w / np.sum(w)
+
+    smpls = np.floor(w * n_samples).astype(int)
+
+    # What is left over goes to the smallest sizes
+    for r in range(int(n_samples - np.sum(smpls))):
+        smpls[r % maxd] += 1
+
+    return {k: smpls[k-1] for k in range(min_ss, maxd+1) if smpls[k-1] > 0}
 
 
 def sample_subsets(n, subsets_size_range, n_samples, random_state):
@@ -286,11 +298,13 @@ def sample_subsets(n, subsets_size_range, n_samples, random_state):
             than its samples.
 
     """
-    samples = distribute_samples(n, subsets_size_range, n_samples)
+    # All sizes that the set has get the same number of samples. What is left
+    # over goes to the smallest sizes, because all sets have these.
+    n_sizes = max(min(subsets_size_range[1], n) - subsets_size_range[0] + 1, 0)
 
     subsets = list()
-    for size in range(subsets_size_range[0], subsets_size_range[1] + 1):
-        s = samples.get(size, 0)
+    for i, size in enumerate(range(subsets_size_range[0], subsets_size_range[1] + 1)):
+        s = n_samples//n_sizes + (i < n_samples % n_sizes) if i < n_sizes else 0
         if comb(n, size) <= s:
             drawn = list(combinations(range(n), size))
         else:

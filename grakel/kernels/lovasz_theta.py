@@ -9,8 +9,8 @@ import numpy as np
 from grakel.kernels import Kernel
 from grakel.graph import Graph
 from grakel.tools import compare_samples
+from grakel.tools import distribute_samples
 from grakel.tools import one_class_svm
-from grakel.tools import sample_subsets
 
 from sklearn.utils import check_random_state
 
@@ -38,7 +38,9 @@ min_weight = float("1e-10")
 class LovaszTheta(Kernel):
     """Lovasz theta kernel as proposed in :cite:`johansson2014global`.
 
-    The direction and the weights of edges are ignored.
+    The values and the samples of the subsets are those of the code of the
+    authors, which differs from the paper there. The direction and the weights
+    of edges are ignored.
 
     Parameters
     ----------
@@ -46,7 +48,7 @@ class LovaszTheta(Kernel):
         The pair of graphs on which the kernel is applied.
 
     n_samples : int, default=50
-        The number of samples from each graph, divided evenly among the sizes of the subsets.
+        The number of samples from each graph. Sizes that have more subsets get more of them.
 
     subsets_size_range : tuple, len=2, default=(2,8)
         (min, max) size of the vertex set of sampled subgraphs.
@@ -258,8 +260,20 @@ class LovaszTheta(Kernel):
             with the value of each sampled subset.
 
         """
-        subsets = sample_subsets(U.shape[1], self.subsets_size_range, self.n_samples, self.random_state_)
-        phi = [np.array([_minimum_cone_(U[:, indexes]) for indexes in level]) for level in subsets]
+        # Calculate subsets
+        n = U.shape[1]
+        samples_on_subsets = distribute_samples(n, self.subsets_size_range, self.n_samples)
+
+        phi = list()
+        for level in range(self.subsets_size_range[0], self.subsets_size_range[1] + 1):
+            if level == n:
+                # The set of all vertices always counts, once
+                subsets = [np.arange(n)]
+            else:
+                subsets = [self.random_state_.choice(n, level, replace=False)
+                           for _ in range(samples_on_subsets.get(level, 0))]
+            phi.append(np.array([_minimum_cone_(U[:, indexes]) for indexes in subsets]))
+
         if self.base_kernel_ is None:
             # The mean of the products of all pairs is the product of the means
             return np.array([np.mean(values) if len(values) else 0. for values in phi])
@@ -370,13 +384,13 @@ def _minimum_cone_(U):
 
     Returns
     -------
-    lovasz_value : float
-        Returns 1/cos(t)^2, where t is the angle between the center
-        of the cone and the vectors that are the furthest from it.
+    angle_cosine : float
+        Returns the cosine of the angle between the center of the
+        cone and the vectors that are the furthest from it.
 
     """
     # The largest cos(t) is the distance between the origin and the convex hull
     # of the vectors, and the maximum of the one-class SVM is 1 over its square.
     # The small diagonal leaves only one solution if vectors are equal.
     K = np.dot(U.T, U) + 1e-10*np.eye(U.shape[1])
-    return np.sum(one_class_svm(K))
+    return 1/sqrt(np.sum(one_class_svm(K)))
