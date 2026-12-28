@@ -100,9 +100,18 @@ def test_directed_graphs(kernel):
     """The direction and the weights of edges and self loops are ignored."""
     # A directed cycle of 3 vertices, and an edge to one of them
     A = np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0], [0, 0, 1, 0]])
-    graphs = [A + A.T, A, A.T, np.triu(A + A.T), np.tril(A + A.T), A + np.eye(4), .5*A, -A]
+    graphs = [A + A.T, A, A.T, np.triu(A + A.T), np.tril(A + A.T), A + np.eye(4), .5*A]
     K = kernel(subsets_size_range=(1, 4)).fit_transform([[B] for B in graphs])
     npt.assert_allclose(K, K[0, 0])
+
+
+@both_kernels
+def test_negative_weights(kernel):
+    """The paper has no weights, so negative ones count as in earlier versions."""
+    # They are edges in LovaszTheta, but not in SvmTheta
+    theta = 5 if kernel is SvmTheta else np.sqrt(5)
+    K = kernel(subsets_size_range=(5, 5)).fit_transform([[-cycle(5)]])
+    npt.assert_allclose(K, [[theta**2]], rtol=1e-4)
 
 
 def test_svm_theta_alphas():

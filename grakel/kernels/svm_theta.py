@@ -26,7 +26,8 @@ def _inner(x, y):
 class SvmTheta(Kernel):
     """Calculate the SVM theta kernel.
 
-    See :cite:`johansson2014global`. The direction and the weights of edges are ignored.
+    See :cite:`johansson2014global`. The direction and the weights of edges are ignored,
+    but only a positive weight makes an edge.
 
     Parameters
     ----------
@@ -211,7 +212,7 @@ def _calculate_svm_theta_(A):
 
     """
     # The kernel is defined for undirected graphs, without weights and self loops
-    A = np.abs(A) > min_weight
+    A = A > min_weight
     A = (A | A.T).astype(float)
     np.fill_diagonal(A, .0)
 
