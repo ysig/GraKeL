@@ -3,6 +3,8 @@
 # License: BSD 3 clause
 import pickle
 
+from collections import defaultdict
+
 import numpy as np
 import numpy.testing as npt
 
@@ -232,6 +234,17 @@ def test_graph_sparse_matrix():
     npt.assert_array_equal(B, A)
 
 
+def test_graph_labels_with_default():
+    """Every vertex needs a label, which may be a default."""
+    edges = {('a', 'b'), ('b', 'a'), ('b', 'c'), ('c', 'b')}
+    for graph_format in ('adjacency', 'all'):
+        g = Graph(edges, defaultdict(lambda: 'x', b='y'), graph_format=graph_format)
+        assert g.get_labels(purpose='adjacency') == {0: 'x', 1: 'y', 2: 'x'}
+
+        with pytest.raises(ValueError, match='every vertex'):
+            Graph(edges, {'b': 'y'}, graph_format=graph_format)
+
+
 def test_subgraph_edge_labels():
     """A subgraph keeps the labels of its edges in either format."""
     edge_labels = {(0, 1): 'p', (1, 0): 'p', (1, 2): 'q', (2, 1): 'q'}
@@ -251,4 +264,5 @@ if __name__ == '__main__':
     test_graph_no_edges()
     test_graph_both_formats()
     test_graph_sparse_matrix()
+    test_graph_labels_with_default()
     test_subgraph_edge_labels()
