@@ -178,6 +178,8 @@ class GraphKernel(BaseEstimator, TransformerMixin):
                 - "odd_sth" or "ODD"
                     + (**o**) "h" : [int] > 0
 
+                    + (**o**) "lamda" : [float] > 0
+
                 - "propagation" or "PR"
                     + (**o**) t_max: [int] > 0
 
