@@ -1,13 +1,15 @@
-"""The ODD-Sth kernel as defined in :cite:`Martino2012ATK`."""
+"""The ODD-STh kernel as defined in :cite:`Martino2012ATK`."""
 
 # Author: Ioannis Siglidis <y.siglidis@gmail.com>
 # License: BSD 3 clause
-import copy
 import warnings
 
 import numpy as np
 
 from collections import defaultdict
+from numbers import Real
+
+from scipy.sparse import csr_matrix
 
 from sklearn.utils.validation import check_is_fitted
 from sklearn.exceptions import NotFittedError
@@ -19,43 +21,42 @@ from collections.abc import Iterable
 
 
 class OddSth(Kernel):
-    """ODD-Sth kernel as proposed in :cite:`Martino2012ATK`.
+    """ODD-STh kernel as proposed in :cite:`Martino2012ATK`.
+
+    A breadth first search starts from every vertex, once for every depth from
+    0 to `h`, and its shortest paths form a DAG. Every vertex of every DAG
+    gives a tree: all that can be reached from it. The kernel counts the pairs
+    of equal trees in two graphs. A pair of trees with n vertices has the
+    weight `lamda` ** n.
 
     Parameters
     ----------
     h : int, default=None
-        Maximum (single) dag height.
-        If None there is no restriction.
+        The maximum depth of a search.
+        If None there is no restriction. This is the same as any `h` that is
+        large enough: a search deeper than the farthest vertex adds nothing.
+
+    lamda : float, default=1.0
+        The decay factor, bigger than zero. Below 1 large trees count less,
+        above 1 they count more. By default all trees count the same.
 
     Attributes
     ----------
-    _nx : int
-        The number of parsed inputs on fit.
+    X : csr_matrix, shape = [n_graphs, n_trees]
+        How often each tree is found in each of the fitted graphs, times the
+        square root of its weight.
 
-    _ny : int
-        The number of parsed inputs on transform.
-
-    _phi_x : np.array, n_dim=2
-        A numpy array corresponding all the frequency values for
-        each vertex, coresponding to the fitted data, in the
-        resulting bigDAG of the fitted and transformed data.
-
-    _phi_y : np.array, n_dim=2
-        A numpy array corresponding all the frequency values for
-        each vertex, corresponding to the transformed data, in the
-        resulting bigDAG of the fitted and transformed data.
-
-    _C : np.array, n_dim=1
-        A numpy array corresponding to the vertex depth of each node, in
-        the resulting bigDAG of the fitted and transformed data.
+    _trees : _Trees
+        All the different trees of the fitted graphs.
 
     """
 
-    def __init__(self, n_jobs=None, normalize=False, verbose=False, h=None):
+    def __init__(self, n_jobs=None, normalize=False, verbose=False, h=None, lamda=1.0):
         """Initialise an `odd_sth` kernel."""
         super(OddSth, self).__init__(n_jobs=n_jobs, normalize=normalize, verbose=verbose)
         self.h = h
-        self._initialized.update({"h": False})
+        self.lamda = lamda
+        self._initialized.update({"h": False, "lamda": False})
 
     def initialize(self):
         """Initialize all transformer arguments, needing initialization."""
@@ -71,8 +72,15 @@ class OddSth(Kernel):
             self.h_ = -1 if self.h is None else self.h
             self._initialized["h"] = True
 
+        if not self._initialized["lamda"]:
+            if not isinstance(self.lamda, Real) or not 0 < self.lamda < np.inf:
+                raise ValueError("lamda must be a number bigger than zero")
+
+            self.lamda_ = float(self.lamda)
+            self._initialized["lamda"] = True
+
     def parse_input(self, X):
-        """Parse and create features for the propagation kernel.
+        """Parse the graphs and count their trees.
 
         Parameters
         ----------
@@ -86,17 +94,18 @@ class OddSth(Kernel):
 
         Returns
         -------
-        out : tuple
-            A tuple corresponding to the calculated bigDAG.
+        phi : csr_matrix, shape = [n_graphs, n_trees]
+            How often each tree is found in each graph, times the square root
+            of its weight. On transform, the trees that are not in the fitted
+            graphs come last.
 
         """
         if not isinstance(X, Iterable):
             raise TypeError("input must be an iterable\n")
         else:
-            i = 0
-            out = None
-            if self._method_calling == 3:
-                out = copy.deepcopy(self.X)
+            # On transform, the fitted trees have to stay as they are
+            trees = self._trees.copy() if self._method_calling == 3 else _Trees()
+            counts, columns, starts = list(), list(), [0]
             for idx, x in enumerate(iter(X)):
                 is_iter = isinstance(x, Iterable)
                 if is_iter:
@@ -115,117 +124,52 @@ class OddSth(Kernel):
                         + "type object, labels for vertices and "
                         + "labels for edges."
                     )
-                out = big_dag_append(make_big_dag(x, self.h_), out, merge_features=False)
-                i += 1
+                frequencies = count_trees(x, self.h_, trees)
+                columns.extend(frequencies.keys())
+                counts.extend(frequencies.values())
+                starts.append(len(columns))
 
-            if i == 0:
+            if len(starts) == 1:
                 raise ValueError("parsed input is empty")
-            if self._method_calling == 1:
-                self._nx = i
-                # These features belong to the combined fit/transform DAG.
-                for attr in ("_phi_x", "_phi_y", "_C", "_ny"):
-                    self.__dict__.pop(attr, None)
-            elif self._method_calling == 3:
-                self._ny = i
-            return out
 
-    def fit_transform(self, X, y=None):
-        """Fit and transform, on the same dataset.
+            with np.errstate(over="ignore"):
+                weights = np.power(self.lamda_, np.array(trees.size)/2)
+                values = np.array(counts)*weights[columns]
+            phi = csr_matrix((values, columns, starts), shape=(len(starts) - 1, len(trees.size)))
+            phi.sort_indices()
+            if not np.all(np.isfinite(squared_norms(phi))):
+                raise ValueError("lamda=" + repr(self.lamda) + " is too large: the weight of a "
+                                 "tree with " + format(max(trees.size), ".4g") + " vertices is out "
+                                 "of range. Use a smaller lamda, or a smaller h.")
+            if self._method_calling != 3:
+                self._trees = trees
+            return phi
 
-        Parameters
-        ----------
-        X : iterable
-            Each element must be an iterable with at most three features and at
-            least one. The first that is obligatory is a valid graph structure
-            (adjacency matrix or edge_dictionary) while the second is
-            node_labels and the third edge_labels (that fitting the given graph
-            format). If None the kernel matrix is calculated upon fit data.
-            The test samples.
+    def _calculate_kernel_matrix(self, Y=None):
+        """Calculate the kernel matrix given a target_graph and a kernel.
 
-        y : Object, default=None
-            Ignored argument, added for the pipeline.
-
-        Returns
-        -------
-        K : numpy array, shape = [_nx, _nx]
-            corresponding to the kernel matrix, a calculation between
-            all pairs of graphs between target an features
-
-        """
-        self._method_calling = 2
-        self.fit(X)
-
-        # calculate feature matrices.
-        ref = dict(enumerate(self.X[0].keys()))
-
-        C = np.empty(shape=(len(ref), 1))
-        phi = np.empty(shape=(len(ref), self._nx))
-        for i, v in ref.items():
-            # number of identical subtrees
-            # equal the D element
-            C[i] = self.X[0][v][0]
-            for j in range(self._nx):
-                phi[i, j] = self.X[0][v][1][j]
-
-        km = np.dot(phi.T, np.multiply(phi, C))
-
-        self._X_diag = np.diagonal(km)
-        if self.normalize:
-            return np.divide(km, np.sqrt(np.outer(self._X_diag, self._X_diag)))
-        else:
-            return km
-        return km
-
-    def transform(self, X):
-        """Calculate the kernel matrix, between given and fitted dataset.
+        Each a matrix is calculated between all elements of Y on the rows and
+        all elements of X on the columns.
 
         Parameters
         ----------
-        X : iterable
-            Each element must be an iterable with at most three features and at
-            least one. The first that is obligatory is a valid graph structure
-            (adjacency matrix or edge_dictionary) while the second is
-            node_labels and the third edge_labels (that fitting the given graph
-            format). If None the kernel matrix is calculated upon fit data.
-            The test samples.
+        Y : csr_matrix, default=None
+            The output of `parse_input`. If None, the kernel is calculated
+            between X and itself.
 
         Returns
         -------
-        K : numpy array, shape = [n_targets, n_input_graphs]
-            corresponding to the kernel matrix, a calculation between
-            all pairs of graphs between target an features
+        K : numpy array, shape = [n_targets, n_inputs]
+            The kernel matrix: a calculation between all pairs of graphs
+            between targets and inputs. If Y is None targets and inputs
+            are the taken from self.X. Otherwise Y corresponds to targets
+            and self.X to inputs.
 
         """
-        self._method_calling = 3
-        # Check is fit had been called
-        check_is_fitted(self, ["X"])
-
-        # Input validation and parsing
-        if X is None:
-            raise ValueError("transform input cannot be None")
-        else:
-            full_dag = self.parse_input(X)
-
-        ref = dict(enumerate(full_dag[0].keys()))
-
-        C = np.empty(shape=(len(ref), 1))
-        phi_x = np.empty(shape=(len(ref), self._nx))
-        phi_y = np.empty(shape=(len(ref), self._ny))
-        for i, v in enumerate(ref.keys()):
-            # number of identical subtrees equal the D element
-            C[i] = full_dag[0][v][0]
-            for j in range(self._nx):
-                phi_x[i, j] = full_dag[0][v][1][j]
-            for j in range(self._ny):
-                phi_y[i, j] = full_dag[0][v][1][j + self._nx]
-
-        self._phi_x, self._phi_y, self._C = phi_x, phi_y, C
-        km = np.dot(phi_y.T, np.multiply(phi_x, C))
-        self._is_transformed = True
-        if self.normalize:
-            X_diag, Y_diag = self.diagonal()
-            km /= np.sqrt(np.outer(Y_diag, X_diag))
-        return km
+        if Y is None:
+            return self.X.dot(self.X.T).toarray()
+        # The trees that are not in the fitted graphs have no match
+        return Y[:, :self.X.shape[1]].dot(self.X.T).toarray()
 
     def diagonal(self):
         """Calculate the kernel matrix diagonals of fitted and transformed data.
@@ -242,368 +186,144 @@ class OddSth(Kernel):
         Y_diag : np.array
             Self-similarities of the most recently transformed graphs, if any.
         """
-        check_is_fitted(self, ["X", "_nx"])
+        check_is_fitted(self, ["X", "_trees"])
         try:
             check_is_fitted(self, ["_X_diag"])
         except NotFittedError:
-            # The training DAG is available even before the first transform.
-            X_diag = np.zeros(self._nx)
-            for weight, frequencies, _ in self.X[0].values():
-                X_diag += weight * np.square(np.asarray(frequencies, dtype=float))
-            self._X_diag = X_diag.reshape((self._nx, 1))
+            self._X_diag = squared_norms(self.X)
 
-        if self._is_transformed:
-            Y_diag = np.dot(np.square(self._phi_y).T, self._C).reshape((self._ny, 1))
-            return self._X_diag, Y_diag
-        return self._X_diag
+        try:
+            check_is_fitted(self, ["_Y"])
+            return self._X_diag, squared_norms(self._Y)
+        except NotFittedError:
+            return self._X_diag
 
 
-def make_big_dag(g, h):
-    """Compose a big dag out of all dags of a graph.
+class _Trees(object):
+    """The different trees that are found, numbered from 0.
+
+    These are the vertices of the *Big2DAG* of :cite:`Martino2012ATK`. A tree
+    is identified by the label of its root and by the numbers of the trees
+    below, sorted. So two trees have the same number if and only if they are
+    equal, however the vertices of the graphs are named or listed.
+
+    Attributes
+    ----------
+    number : dict
+        The number of each tree, given its label and the trees below its root.
+
+    size : list
+        The number of vertices of each tree. This can grow exponentially with
+        its height, so it is a float.
+
+    height : list
+        The number of edges between the root and the deepest vertex.
+
+    shorter : list
+        What is left of each tree without its deepest vertices: the number of
+        a tree with one level less, or None for a single vertex.
+
+    """
+
+    def __init__(self):
+        self.number, self.size, self.height, self.shorter = dict(), list(), list(), list()
+
+    def copy(self):
+        """Return a copy, to which trees can be added."""
+        new = _Trees()
+        new.number = self.number.copy()
+        new.size, new.height, new.shorter = self.size[:], self.height[:], self.shorter[:]
+        return new
+
+    def add(self, label, below):
+        """Return the number of a tree, which is a new one if needed.
+
+        Parameters
+        ----------
+        label : hashable
+            The label of its root.
+
+        below : tuple
+            The sorted numbers of the trees below its root.
+
+        Returns
+        -------
+        tree : int
+            The number of the tree.
+
+        """
+        tree = self.number.get((label, below))
+        # Remove one level after the other, until what is left is known
+        new = list()
+        while tree is None:
+            new.append(below)
+            if not below:
+                break
+            height = max(self.height[t] for t in below)
+            below = (self.shorter[t] if self.height[t] == height else t for t in below)
+            below = tuple(sorted(t for t in below if t is not None))
+            tree = self.number.get((label, below))
+
+        for below in reversed(new):
+            self.shorter.append(tree)
+            self.size.append(1. + sum(self.size[t] for t in below))
+            self.height.append(1 + max(self.height[t] for t in below) if below else 0)
+            tree = self.number[label, below] = len(self.number)
+        return tree
+
+
+def count_trees(g, h, trees):
+    """Count the trees that the searches from all vertices of a graph give.
 
     Parameters
     ----------
-    g : graph
-        A graph type object.
+    g : Graph
+        A graph with labels for its vertices.
 
-    h : int, default=None
-        Maximum (single) dag height.
-        If None there is no restriction.
+    h : int
+        The maximum depth of a search. If -1 there is no restriction.
 
-    Returns
-    -------
-    big_dag : tuple
-        The big dag tuple consisting of:
-            + A dictionary for vertices containing at each value the frequency
-              the depth and the ID
-            + A hash map from each ID to a list of vertices.
-            + A list of sorted vertices based on ordering
-            + A dictionary of edges.
-            + A dictionary of labels
-
-    """
-    big_dag = None
-    for v in g.get_vertices(purpose="any"):
-        dag_odd = make_dag_odd(v, g, h)
-        dag = tuple(hash_trees(dag_odd)) + tuple([]) + (dag_odd[1], dag_odd[3])
-        big_dag = big_dag_append(dag, big_dag)
-
-    _, D_edges, D_ordering, _ = odd(big_dag[0], big_dag[2], big_dag[3])
-
-    big_dag = (
-        big_dag[0],
-        big_dag[1],
-        sorted(list(big_dag[0].keys()), key=lambda x: (D_ordering[x], big_dag[3][x])),
-        D_edges,
-        big_dag[3],
-    )
-
-    return big_dag
-
-
-def make_dag_odd(v, g, h):
-    """Calculate the vertex rooted dag and apply inverse topological sorting.
-
-    Parameters
-    ----------
-    v : hashable
-        The dag vertex root.
-
-    g : graph
-        A graph type object from where v is coming from.
-
-    h : int, default=None
-        Maximum depth of the exploration.
+    trees : _Trees
+        The trees that are known so far. New ones are added.
 
     Returns
     -------
-    odd_dag : tuple
-        A a tuple representing the topologically sorted dag:
-            + A set of vertices
-            + A dictionary of sorted edges for each node based on ordering
-              and labels
-            + A dictionary of ordering for each node
-            + A dictionary of labels for each node
+    frequencies : dict
+        How often each tree is found, given its number.
 
     """
-    vertices, edges = dag(v, g, h)
-    return odd(vertices, edges, g.get_labels(purpose="any"))
+    labels = g.get_labels(purpose="any")
+    neighbors = {v: g.neighbors(v, purpose="any") for v in g.get_vertices(purpose="any")}
+
+    frequencies, whole = defaultdict(int), defaultdict(int)
+    for root in neighbors:
+        # The deepest search: each vertex leads to its neighbors one level below
+        level, queue, children = {root: 0}, [root], dict()
+        for v in queue:
+            children[v], next_level = list(), level[v] + 1
+            if level[v] != h:
+                for u in neighbors[v]:
+                    if u not in level:
+                        level[u] = next_level
+                        queue.append(u)
+                    if level[u] == next_level:
+                        children[v].append(u)
+
+        depth, tree = level[queue[-1]], dict()
+        for v in reversed(queue):
+            t = tree[v] = trees.add(labels[v], tuple(sorted([tree[u] for u in children[v]])))
+            whole[t] += 1
+            # Each search that goes deeper than this tree finds it again
+            frequencies[t] += depth - level[v] - trees.height[t]
+
+    # The searches that end within a tree find it without its deepest vertices
+    for t, times in whole.items():
+        while t is not None:
+            frequencies[t] += times
+            t = trees.shorter[t]
+    return frequencies
 
 
-def dag(v, g, h):
-    """BFS exploration that returns a dag.
-
-    Parameters
-    ----------
-    v : hashable
-        The dag vertex root.
-
-    g : graph
-        A graph type object from where v is coming from.
-
-    h : int, default=None
-        Maximum depth of the exploration.
-
-    Returns
-    -------
-    vertices : set
-        The dag vertices.
-
-    edges : dict
-        The dictionary of edges. For each node a list of vertices.
-
-    """
-    q = [(v, 0)]
-    vertices = dict()
-    edges = defaultdict(list)
-
-    vertices[v] = 0
-    while len(q) > 0:
-        u, level = q.pop(0)
-
-        if level == h:
-            break
-
-        for n in g.neighbors(u, purpose="any"):
-            if n not in vertices:
-                edges[u].append(n)
-                q.append((n, level + 1))
-                vertices[n] = level + 1
-            elif vertices[n] >= level + 1:
-                edges[u].append(n)
-
-    vertices = set(vertices.keys())
-    return vertices, edges
-
-
-def odd(vertices, edges, labels):
-    """Calculate the inverse topological order of a DAG and sorts it's edges.
-
-    Parameters
-    ----------
-    vertices : dict or set
-        A set of vertices.
-
-    edges : dict
-        Edges between vertices.
-
-    labels : dict
-        Labels for each vertex.
-
-    Returns
-    -------
-    vertices : dict or set
-        A dictionary or a set of vertices depending on the given input.
-
-    edges : dict
-        An edges dictionary, where for each edge the list of adjacent vertex
-        is sorted corresponding to the given ordering or labels.
-
-    ordering : dict
-        The inverse topological ordering for each vertex.
-
-    labels : dict
-        The labels dictionary for each vertex.
-
-    """
-    # Kahn's algorithm for topological sorting of dags
-
-    # Step-1: Compute in-degree (number of incoming edges)
-    # for each of the vertex present in the DAG and initialize
-    # the count of visited nodes as 0.
-    indegrees = dict()
-
-    if type(vertices) is set:
-        zero_indegrees = vertices.copy()
-        visited_nodes = len(vertices)
-    elif type(vertices) is dict:
-        zero_indegrees = set(vertices.keys())
-        visited_nodes = len(vertices.keys())
-    else:
-        raise TypeError("unsupported vertices type")
-
-    for k, e in edges.items():
-        for v in e:
-            if v not in indegrees:
-                indegrees[v] = 1
-            else:
-                indegrees[v] += 1
-            zero_indegrees.discard(v)
-
-    # Step-2: Pick all the vertices with in-degree as
-    # 0 and add them into a queue
-    q = list(zero_indegrees)
-    ordering = dict()
-    while len(q) > 0:
-        # Step-3: Remove a vertex from the queue and then
-        # Increment count of visited nodes by 1.
-        # Decrease in-degree by 1 for all its neighboring nodes.
-        # If in-degree of a neighboring nodes is reduced to zero,
-        # then add it to the queue.
-
-        q.sort(key=lambda x: labels[x])
-        e = q.pop(0)
-        ordering[e] = visited_nodes
-        for k in edges[e]:
-            if k in indegrees:
-                if indegrees[k] == 1:
-                    indegrees.pop(k)
-                    q.append(k)
-                else:
-                    indegrees[k] -= 1
-        visited_nodes -= 1
-
-    # apply the ordering
-    for k in edges.keys():
-        edges[k].sort(key=lambda x: (ordering[x], labels[x]))
-
-    return vertices, edges, ordering, labels
-
-
-def hash_trees(tree):
-    """Hashes trees and adds frequencies and a hash map.
-
-    Parameters
-    ----------
-    tree : tuple
-        A tuple of elements corresponding to a tree:
-            + A set of vertices
-            + A dictionary of edges
-            + A dictionary that corresponds to an ordering of vertices
-            + A dictionary of labels
-
-    Returns
-    -------
-    hash_tree : tuple
-        A hashed version of the tree:
-            + A dictionary from vertices to tuples containing the subtree size,
-              frequencies and node ID
-            + A dictionary between hashes and vertices
-              (representing a valid hash map)
-            + A list of ordered vertices, based on an the inverse
-              topological ordering
-
-    """
-    (vertex, edge, ordering, labels) = tree
-    v_ordered = sorted(list(vertex), key=lambda x: (ordering[x], labels[x]))
-    vertices_hash_map = dict()
-    vertices = dict()
-    for v in v_ordered:
-        if v not in edge or len(edge[v]) == 0:
-            if labels[v] not in vertices_hash_map:
-                vertices_hash_map[labels[v]] = list()
-            vertices_hash_map[labels[v]].append(v)
-            vertices[v] = [0, 1, str(labels[v])]
-        else:
-            neighbors_ids = []
-            d = 0
-            for n in edge[v]:
-                d += 1 + vertices[n][0]
-                neighbors_ids.append(vertices[n][2])
-
-            ID = str(labels[v]) + "(" + (",".join(neighbors_ids)) + ")"
-
-            vertices[v] = [d, 1, ID]
-            if ID not in vertices_hash_map:
-                vertices_hash_map[ID] = list()
-            vertices_hash_map[ID].append(v)
-
-    return (vertices, vertices_hash_map, v_ordered)
-
-
-def big_dag_append(dag, big_dag=None, merge_features=True):
-    """Calculate the *minimal DAG* or *BigDAG*.
-
-    See :cite:`Martino2006` and notated in :cite:`Martino2012ATK`.
-
-    Parameters
-    ----------
-    dag : tuple
-        A tuple representing a single dag containing:
-            + A dictionary from vertices to tuples containing the subtree size,
-              frequencies and node ID
-            + A dictionary between hashes and vertices
-              (representing a valid hash map)
-            + A list of ordered vertices, based on inverse topological ordering
-            + A dictionary corresponding to edges from vertex to a list of
-              adjacent vertices
-            + A dictionary of labels
-
-    big_dag : tuple, default=None
-        The dag on which the dag will be appended.
-        If None: builds it from dag, else the tuple is the same as the format
-        of this function output.
-
-    merge_features : bool, default=True
-        If True increments frequencies when a same element is found, else keeps
-        them as vectors.
-
-    Returns
-    -------
-    big_dag : tuple
-        A tuple representing Big_Dag:
-            + A dictionary from vertices to tuples containing the subtree size,
-              frequencies and node ID
-            + A dictionary between hashes and vertices
-              (representing a valid hash map)
-            + A dictionary corresponding to edges from vertex to a list of
-              adjacent vertices.
-            + A dictionary of labels.
-
-    """
-    if big_dag is None:
-        D_labels = dict()
-        D_hash_map = dict()
-        D_vertices = dict()
-        D_edges = dict()
-        nodes_idx = 0
-        nf = 1
-    else:
-        (D_vertices, D_hash_map, D_edges, D_labels) = big_dag
-        nodes_idx = len(D_vertices.keys())
-        if not merge_features:
-            f = True
-            for v in D_vertices.keys():
-                D_vertices[v][1].append(0)
-                if f:
-                    nf = len(D_vertices[v][1])
-                    f = False
-            if f:
-                nf = 1
-
-    (vertices, vertices_hash_map, v_ordered, edges, labels) = dag
-    for q in v_ordered:
-        key = vertices[q][2]
-        if key in D_hash_map:
-            node = D_hash_map[key][0]
-            # update frequency
-            if merge_features:
-                D_vertices[node][1] += vertices[q][1]
-            else:
-                D_vertices[node][1][-1] += vertices[q][1]
-        else:
-            D_labels[nodes_idx] = labels[q]
-            d_edges = list()
-            # in order to avoid collisions
-            v_nodes = set()
-            for c in edges[q]:
-                ck = vertices[c][2]
-                if ck in D_hash_map:
-                    node = D_hash_map[ck][0]
-                    # add edges with their new indexes
-                    if node not in v_nodes:
-                        d_edges.append(node)
-                        v_nodes.add(node)
-
-            D_edges[nodes_idx] = d_edges
-            D_hash_map[key] = [nodes_idx]
-
-            if merge_features:
-                freq = vertices[q][1]
-            else:
-                freq = (nf - 1) * [0] + [vertices[q][1]]
-
-            D_vertices[nodes_idx] = [vertices[q][1], freq, key]
-            nodes_idx += 1
-
-    return (D_vertices, D_hash_map, D_edges, D_labels)
+def squared_norms(phi):
+    """Return the squared norm of each row of a sparse matrix."""
+    return np.asarray(phi.multiply(phi).sum(axis=1)).ravel()
