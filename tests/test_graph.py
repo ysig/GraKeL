@@ -245,6 +245,18 @@ def test_graph_labels_with_default():
             Graph(edges, {'b': 'y'}, graph_format=graph_format)
 
 
+def test_graphs_share_labels_with_default():
+    """A vertex of one graph must not become a vertex of the next one."""
+    labels = defaultdict(lambda: 'x', a='y')
+    for graph_format in ('adjacency', 'dictionary', 'all'):
+        for b in ('b', 'c'):
+            g = Graph({('a', b), (b, 'a')}, labels, graph_format=graph_format)
+            # A defaultdict keeps the defaults that were looked up
+            vertices = sorted(g.get_vertices(purpose='any'))
+            assert [g.get_labels(purpose='any')[v] for v in vertices] == ['y', 'x']
+    assert labels == {'a': 'y'}
+
+
 def test_subgraph_edge_labels():
     """A subgraph keeps the labels of its edges in either format."""
     edge_labels = {(0, 1): 'p', (1, 0): 'p', (1, 2): 'q', (2, 1): 'q'}
@@ -265,4 +277,5 @@ if __name__ == '__main__':
     test_graph_both_formats()
     test_graph_sparse_matrix()
     test_graph_labels_with_default()
+    test_graphs_share_labels_with_default()
     test_subgraph_edge_labels()

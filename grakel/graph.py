@@ -186,6 +186,10 @@ class Graph:
         """
         self.shortest_path_mat = None
         self.label_group = None
+        if hasattr(node_labels, '__missing__'):
+            # Looking up a default adds its vertex to a defaultdict. Other graphs
+            # may share these labels, and there it would be one vertex too many.
+            node_labels = copy.copy(node_labels)
         case = 0
         if g is not None:
             if is_adjacency(g):

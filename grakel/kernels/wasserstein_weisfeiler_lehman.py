@@ -2,6 +2,7 @@
 
 from collections import Counter
 from collections.abc import Iterable
+from copy import copy
 from math import isfinite
 from numbers import Integral, Real
 
@@ -196,7 +197,8 @@ def _categorical_graph(sample):
     labels = sample[1] if len(sample) > 1 else None
     if labels:
         # In a dictionary graph, a label adds its vertex; in a matrix, it does not.
-        labels = dict(zip(edges, _values_of(edges, labels)))
+        # The copy is for a defaultdict, which keeps the defaults that are looked up.
+        labels = dict(zip(edges, _values_of(edges, copy(labels))))
     return Graph(edges, labels, graph_format="dictionary")
 
 

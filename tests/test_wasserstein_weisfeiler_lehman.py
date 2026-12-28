@@ -118,12 +118,13 @@ def test_labels_of_other_vertices_do_not_change_a_matrix(with_attributes):
 @pytest.mark.parametrize("with_attributes", [False, True])
 def test_labels_may_have_a_default(with_attributes):
     adjacency = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])
+    labels = defaultdict(lambda: 3, {1: 5})
     ways = [adjacency, csr_matrix(adjacency), {(0, 1), (1, 0), (1, 2), (2, 1)}]
-    graphs = [make(way, defaultdict(lambda: 3, {1: 5}))
-              for way in ways for make in (lambda *graph: graph, Graph)]
+    graphs = [make(way, labels) for way in ways for make in (lambda *graph: graph, Graph)]
     kernel = WassersteinWeisfeilerLehman(with_attributes=with_attributes)
     kernel.fit([(adjacency, {0: 3, 1: 5, 2: 3})])
     assert_allclose(kernel.transform(graphs), np.ones((6, 1)))
+    assert labels == {1: 5}
 
 
 def test_categorical_sparse_adjacency_stays_sparse():
