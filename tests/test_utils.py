@@ -309,6 +309,15 @@ def test_read_data_isolated_nodes(tmp_path, monkeypatch):
     assert [type(edges) for edges, _, _ in read_data('TINY').data] == [set, set, set]
 
 
+def test_dataset_links():
+    """The link of a dataset leads to a zip file with the name of the dataset."""
+    site = 'https://www.chrsmrrs.com/graphkerneldatasets/'
+    # Without regard to upper and lower case, because of FINGERPRINT
+    wrong = [info['link'] for name, info in dataset_metadata.items()
+             if info['link'].lower() != (site + name + '.zip').lower()]
+    assert wrong == []
+
+
 def test_torch_geometric():
     """Testing Graph object consistency for a torch geometric initialization object."""
     import numpy as np

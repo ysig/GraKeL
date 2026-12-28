@@ -52,13 +52,13 @@ dataset_metadata = {
     "FINGERPRINT": {"nl": False, "el": False, "na": True, "ea": True,
                     "link": "https://www.chrsmrrs.com/graphkerneldatasets/Fingerprint.zip"},
     "FIRSTMM_DB": {"nl": True, "el": False, "na": True, "ea": True,
-                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/graphkerneldatasets/FIRSTMM_DB.zip"},
+                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/FIRSTMM_DB.zip"},
     "FRANKENSTEIN": {"nl": False, "el": False, "na": True, "ea": False,
                      "link": "https://www.chrsmrrs.com/graphkerneldatasets/FRANKENSTEIN.zip"},
     "IMDB-BINARY": {"nl": False, "el": False, "na": False, "ea": False,
                     "link": "https://www.chrsmrrs.com/graphkerneldatasets/IMDB-BINARY.zip"},
     "IMDB-MULTI": {"nl": False, "el": False, "na": False, "ea": False,
-                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/graphkerneldatasets/IMDB-MULTI.zip"},
+                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/IMDB-MULTI.zip"},
     "Letter-high": {"nl": False, "el": False, "na": True, "ea": False,
                     "link": "https://www.chrsmrrs.com/graphkerneldatasets/Letter-high.zip"},
     "Letter-low": {"nl": False, "el": False, "na": True, "ea": False,
@@ -118,7 +118,7 @@ dataset_metadata = {
     "Tox21_ER": {"nl": True, "el": True, "na": False, "ea": False,
                  "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ER.zip"},
     "Tox21_ER_LBD": {"nl": True, "el": True, "na": False, "ea": False,
-                     "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ER_LBD.zipp"},
+                     "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ER_LBD.zip"},
     "Tox21_HSE": {"nl": True, "el": True, "na": False, "ea": False,
                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_HSE.zip"},
     "Tox21_MMP": {"nl": True, "el": True, "na": False, "ea": False,
@@ -126,7 +126,7 @@ dataset_metadata = {
     "Tox21_p53": {"nl": True, "el": True, "na": False, "ea": False,
                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_p53.zip"},
     "Tox21_PPAR-gamma": {"nl": True, "el": True, "na": False, "ea": False,
-                         "link": "https://www.chrsmrrs.com/graphkerneldatasets/ox21_PPAR-gamma.zip"}
+                         "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_PPAR-gamma.zip"}
 }
 
 symmetric_dataset = False
