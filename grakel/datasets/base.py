@@ -172,8 +172,10 @@ def read_data(
     Returns
     -------
     Gs : iterable
-        An iterable of graphs consisting of a dictionary, node
-        labels and edge labels for each graph.
+        An iterable of graphs consisting of a set of edges, node
+        labels and edge labels for each graph. If a graph has nodes with
+        neither edges nor a label, which a set of edges would not show, it
+        is a dictionary from each node to the list of its neighbors instead.
 
     classes : np.array, case_of_appearance=with_classes==True
         An one dimensional array of graph classes aligned with the lines
@@ -241,8 +243,11 @@ def read_data(
             for (i, line) in enumerate(f, 1):
                 node_labels[ngc[i]][i] = int(line[:-1])
     elif produce_labels_nodes:
+        # a node without edges has degree 0
+        for (i, g) in ngc.items():
+            node_labels[g][i] = 0
         for i in range(1, len(Graphs)+1):
-            node_labels[i] = dict(Counter(s for (s, d) in Graphs[i] if s != d))
+            node_labels[i].update(Counter(s for (s, d) in Graphs[i] if s != d))
 
     # Extract edge attributes
     if (prefer_attr_edges and
@@ -269,6 +274,19 @@ def read_data(
                 if is_symmetric:
                     edge_labels[ngc[elc[i][1]]][(elc[i][1], elc[i][0])] = \
                         int(line[:-1])
+
+    # A node that has neither edges nor a label would be lost in a set of edges
+    unlabeled = [i for (i, g) in ngc.items() if i not in node_labels[g]]
+    if len(unlabeled) > 0:
+        connected = {i for edges in Graphs.values() for edge in edges for i in edge}
+        neighbors = {ngc[i]: dict() for i in unlabeled if i not in connected}
+        for (i, g) in ngc.items():
+            if g in neighbors:
+                neighbors[g][i] = list()
+        for g in neighbors.keys():
+            for (s, d) in Graphs[g]:
+                neighbors[g][s].append(d)
+        Graphs.update(neighbors)
 
     Gs = list()
     if as_graphs:
