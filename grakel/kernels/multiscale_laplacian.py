@@ -28,6 +28,8 @@ positive_eigenvalue_limit = float("+1e-6")
 class MultiscaleLaplacian(Kernel):
     """Laplacian Graph Kernel as proposed in :cite:`kondor2016multiscale`.
 
+    It is only defined for undirected graphs.
+
     Parameters
     ----------
     random_state :  RandomState or int, default=None
@@ -176,6 +178,11 @@ class MultiscaleLaplacian(Kernel):
                                     'and at most 3 elements\n')
                 phi_d = x.get_labels()
                 A = x.get_adjacency_matrix()
+                # Only the Laplacian of an undirected graph is the inverse of a covariance matrix
+                if not np.allclose(A, A.T):
+                    raise ValueError('MultiscaleLaplacian is only defined for undirected graphs, but '
+                                     'the graph on index ' + str(idx) + ' is directed: every edge has '
+                                     'to be given in both directions, with the same weight.')
                 try:
                     phi = np.array([list(phi_d[i]) for i in range(A.shape[0])])
                 except TypeError:
