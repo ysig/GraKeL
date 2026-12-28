@@ -305,8 +305,20 @@ def test_read_data_isolated_nodes(tmp_path, monkeypatch):
 
     (path / 'TINY_node_labels.txt').write_text('7\n8\n9\n7\n8\n')
     assert nodes() == [{1, 2, 3}, {4}, {5}]
+    assert [labels for _, labels, _ in read_data('TINY').data] == [{1: 7, 2: 8, 3: 9}, {4: 7}, {5: 8}]
     # Graphs are sets of edges, unless that would hide a node
     assert [type(edges) for edges, _, _ in read_data('TINY').data] == [set, set, set]
+
+
+def test_read_data_two_labels(monkeypatch):
+    """The nodes of Cuneiform have two labels, and every combination of them is one label."""
+    monkeypatch.chdir(os.path.join(os.path.dirname(__file__), 'data'))
+    with open('Cuneiform/Cuneiform_node_labels.txt') as f:
+        pairs = [tuple(map(int, line.split(','))) for line in f]
+    graphs = read_data('Cuneiform', with_classes=False).data
+    labels = {i: label for _, node_labels, _ in graphs for i, label in node_labels.items()}
+    assert labels == {i: 3 * vertex + glyph for i, (vertex, glyph) in enumerate(pairs, 1)}
+    assert len(set(labels.values())) == len(set(pairs)) == 12
 
 
 def test_dataset_links():

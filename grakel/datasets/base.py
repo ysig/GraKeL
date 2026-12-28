@@ -176,6 +176,8 @@ def read_data(
         labels and edge labels for each graph. If a graph has nodes with
         neither edges nor a label, which a set of edges would not show, it
         is a dictionary from each node to the list of its neighbors instead.
+        If the nodes have several labels each, every combination of them gets
+        a number, in sorted order, which is the label of the node.
 
     classes : np.array, case_of_appearance=with_classes==True
         An one dimensional array of graph classes aligned with the lines
@@ -240,8 +242,12 @@ def read_data(
             os.path.exists(node_labels_path)
             ):
         with open(node_labels_path, "r") as f:
-            for (i, line) in enumerate(f, 1):
-                node_labels[ngc[i]][i] = int(line[:-1])
+            labels = [tuple(int(num) for num in line.split(",")) for line in f]
+        # Several labels of a node together count as one, so two nodes only
+        # match if all their labels do.
+        numbers = {label: n for (n, label) in enumerate(sorted(set(labels)))}
+        for (i, label) in enumerate(labels, 1):
+            node_labels[ngc[i]][i] = label[0] if len(label) == 1 else numbers[label]
     elif produce_labels_nodes:
         # a node without edges has degree 0
         for (i, g) in ngc.items():
@@ -396,7 +402,9 @@ def fetch_dataset(
     -------
     graphs : iterable
         Returns an iterable of the produced *valid-graph-format*
-        and labels for each node.
+        and labels for each node. The nodes of Cuneiform have two labels, a
+        vertex type and a glyph type. Together they count as one label:
+        ``3 * vertex type + glyph type``.
 
     classes : list
         Returns a list of all the classes corresponding to each graph by
