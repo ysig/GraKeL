@@ -197,8 +197,8 @@ def read_data(
 
     # node graph correspondence
     ngc = dict()
-    # edge line correspondence
-    elc = dict()
+    # edge line correspondence (there is no line 0)
+    elc = [None]
     # dictionary that keeps sets of edges
     Graphs = dict()
     # dictionary of labels for nodes
@@ -221,10 +221,10 @@ def read_data(
     with open(edges_path, "r") as f:
         for (i, line) in enumerate(f, 1):
             edge = line[:-1].replace(' ', '').split(",")
-            elc[i] = (int(edge[0]), int(edge[1]))
-            Graphs[ngc[int(edge[0])]].add((int(edge[0]), int(edge[1])))
+            elc.append((int(edge[0]), int(edge[1])))
+            Graphs[ngc[elc[i][0]]].add(elc[i])
             if is_symmetric:
-                Graphs[ngc[int(edge[1])]].add((int(edge[1]), int(edge[0])))
+                Graphs[ngc[elc[i][1]]].add((elc[i][1], elc[i][0]))
 
     # Extract node attributes
     if (prefer_attr_nodes and
