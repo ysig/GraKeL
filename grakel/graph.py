@@ -186,6 +186,10 @@ class Graph:
         """
         self.shortest_path_mat = None
         self.label_group = None
+        if hasattr(node_labels, '__missing__'):
+            # Looking up a default adds its vertex to a defaultdict. Other graphs
+            # may share these labels, and there it would be one vertex too many.
+            node_labels = copy.copy(node_labels)
         case = 0
         if g is not None:
             if is_adjacency(g):
@@ -390,9 +394,12 @@ class Graph:
                 if cond_labels_nodes or cond_labels_edges:
                     lov_sorted = sorted(list(self.vertices))
                     if cond_labels_nodes:
-                        self.index_node_labels = \
-                            {i: self.node_labels[k] for (i, k) in
-                             enumerate(lov_sorted)}
+                        try:
+                            self.index_node_labels = \
+                                {i: self.node_labels[k] for (i, k) in
+                                 enumerate(lov_sorted)}
+                        except KeyError as exc:
+                            raise ValueError("Provide a node label for every vertex.") from exc
                     if cond_labels_edges:
                         vi = {v: i for (i, v) in enumerate(lov_sorted)}
                         self.index_edge_labels = \

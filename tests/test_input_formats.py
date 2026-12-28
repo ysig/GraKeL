@@ -29,6 +29,7 @@ from grakel.kernels import ShortestPathAttr
 from grakel.kernels import SubgraphMatching
 from grakel.kernels import SvmTheta
 from grakel.kernels import VertexHistogram
+from grakel.kernels import WassersteinWeisfeilerLehman
 from grakel.kernels import WeisfeilerLehman
 from grakel.kernels import WeisfeilerLehmanOptimalAssignment
 
@@ -65,6 +66,7 @@ KERNELS = {
     'WeisfeilerLehman-EH': lambda: WeisfeilerLehman(n_iter=2, base_graph_kernel=EdgeHistogram),
     'WL-OA': lambda: WeisfeilerLehmanOptimalAssignment(n_iter=3),
     'WL-OA-sparse': lambda: WeisfeilerLehmanOptimalAssignment(n_iter=3, sparse=True),
+    'WWL': lambda: WassersteinWeisfeilerLehman(n_iter=3),
     'HadamardCode': lambda: HadamardCode(n_iter=2, base_graph_kernel=VertexHistogram),
     'HadamardCode-SP': lambda: HadamardCode(n_iter=2, base_graph_kernel=ShortestPath),
     'CoreFramework': lambda: CoreFramework(),
@@ -77,6 +79,7 @@ ATTRIBUTE_KERNELS = {
     'MultiscaleLaplacian': lambda: MultiscaleLaplacian(random_state=0, n_samples=20, L=1, P=5),
     'PropagationAttr': lambda: PropagationAttr(random_state=0),
     'ShortestPathAttr': lambda: ShortestPathAttr(),
+    'WWL-attributes': lambda: WassersteinWeisfeilerLehman(n_iter=3, with_attributes=True),
 }
 KERNELS.update(ATTRIBUTE_KERNELS)
 if cvxopt is not None:

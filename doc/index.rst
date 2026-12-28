@@ -18,6 +18,13 @@ What's New
 
 - Version **0.1.13**
 
+  + New kernel: :code:`WassersteinWeisfeilerLehman` (WWL), from
+    `Togninalli et al. (2019) <https://arxiv.org/abs/1906.01277>`_. It compares
+    the vertices of two graphs by optimal transport, for graphs with node
+    labels or with node attributes: see
+    :ref:`its page <wasserstein_weisfeiler_lehman>`. Contributed by
+    `@SneachChea <https://github.com/SneachChea>`__
+    (`#151 <https://github.com/ysig/GraKeL/pull/151>`_).
   + :code:`GraphletSampling` now handles directed graphs correctly, so its
     kernel values change for them. The same graphlet was often taken for a
     different one, depending on how its vertices were numbered. With the
