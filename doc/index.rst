@@ -80,11 +80,17 @@ What's New
     without edges in :code:`LovaszTheta` and in the kernels that need edge
     labels, graphs with one vertex in :code:`SvmTheta`, :code:`Graph` objects
     in :code:`HadamardCode`, and :code:`from grakel.kernels import *`.
-  + :code:`fetch_dataset` could not download :code:`IMDB-MULTI` and
-    :code:`FIRSTMM_DB`, and could not read :code:`Cuneiform` with its default
-    options. The nodes of :code:`Cuneiform` have two labels, a vertex type and
-    a glyph type. Together they count as one label:
-    :code:`3 * vertex type + glyph type`.
+  + :code:`fetch_dataset` can now load all of its datasets:
+
+    * :code:`IMDB-MULTI` and :code:`FIRSTMM_DB` could not be downloaded,
+      because their links were wrong.
+    * :code:`Cuneiform` could not be read with the default options. Its nodes
+      have two labels, a vertex type and a glyph type. Together they count as
+      one label: :code:`3 * vertex type + glyph type`.
+    * :code:`FINGERPRINT` could not be read at all. It is now called
+      :code:`Fingerprint`, like its files, and does not contain the 651 graphs
+      without nodes.
+    * Large datasets, such as :code:`COLLAB`, need about half the memory.
 
 - Version **0.1.12**
 
