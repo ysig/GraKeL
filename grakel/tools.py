@@ -6,9 +6,9 @@ import collections
 
 import numpy as np
 
-from scipy.special import binom as binomial
-
 from collections.abc import Hashable
+from itertools import combinations
+from math import comb
 
 
 class priority_dict(dict, object):
@@ -227,11 +227,12 @@ def matrix_to_dict(matrix, op='==', const_value=0, allow_diagonal=False):
 
 
 def distribute_samples(n, subsets_size_range, n_samples):
-    """Distribute samples evenly in a given range.
+    """Distribute samples in a given range.
 
-    A function that is used in order to distribute evenly, the amount of
-    samples that will be drawn from a range of subset's sizes, from an
-    original set of given size.
+    A function that is used in order to distribute the amount of samples that
+    will be drawn from a range of subset's sizes, from an original set of
+    given size. Sizes that have more subsets get more samples, as in
+    `mec_kernel.m` of the authors of Johansson et al. (2014).
 
     Parameters
     ----------
@@ -259,13 +260,122 @@ def distribute_samples(n, subsets_size_range, n_samples):
         # no subset is that small
         return dict()
 
-    w = np.array([binomial(n, k) for k in range(min_ss, maxd+1)], dtype=float)
+    # Sizes below the range take part in this as well, but their samples are not drawn
+    w = np.array([comb(n, k) for k in range(1, maxd+1)], dtype=float)
     w = w / np.sum(w)
 
     smpls = np.floor(w * n_samples).astype(int)
-    ss = smpls.shape[0]
 
+    # What is left over goes to the smallest sizes
     for r in range(int(n_samples - np.sum(smpls))):
-        smpls[(ss-r-1) % ss] += 1
+        smpls[r % maxd] += 1
 
-    return {i + min_ss: smpls[i] for i in range(ss) if smpls[i] > .0}
+    return {k: smpls[k-1] for k in range(min_ss, maxd+1) if smpls[k-1] > 0}
+
+
+def sample_subsets(n, subsets_size_range, n_samples, random_state):
+    """Sample subsets of {0, ..., n-1} of every size in a given range.
+
+    Parameters
+    ----------
+        n : int
+            The set size.
+
+        subsets_size_range : tuple
+            A tuple having the min and the max subset size.
+
+        n_samples : int
+            The number of samples, for all sizes together.
+
+        random_state : RandomState
+            The random number generator that draws the subsets.
+
+    Returns
+    -------
+        subsets : list
+            For each size in the range, an array with one subset in each row.
+            It has all the subsets of this size, once, if these are not more
+            than its samples.
+
+    """
+    # All sizes that the set has get the same number of samples. What is left
+    # over goes to the smallest sizes, because all sets have these.
+    n_sizes = max(min(subsets_size_range[1], n) - subsets_size_range[0] + 1, 0)
+
+    subsets = list()
+    for i, size in enumerate(range(subsets_size_range[0], subsets_size_range[1] + 1)):
+        s = n_samples//n_sizes + (i < n_samples % n_sizes) if i < n_sizes else 0
+        if comb(n, size) <= s:
+            drawn = list(combinations(range(n), size))
+        else:
+            drawn = [random_state.choice(n, size, replace=False) for _ in range(s)]
+        subsets.append(np.array(drawn, dtype=int).reshape(len(drawn), size))
+    return subsets
+
+
+def compare_samples(x, y, base_kernel):
+    """Compare the samples of two graphs, as in (5) of Johansson et al. (2014).
+
+    Parameters
+    ----------
+        x, y : list
+            The values of the sampled subsets of each graph: an array for each
+            size, in the same order.
+
+        base_kernel : function (number, number -> number)
+            Compares the values of two subsets.
+
+    Returns
+    -------
+        kernel : number
+            The mean of the base kernel over all pairs of subsets of the same
+            size, added up over the sizes that both graphs have.
+
+    """
+    base_kernel = np.vectorize(base_kernel, otypes=[float])
+    return sum(np.mean(base_kernel(a[:, None], b)) for a, b in zip(x, y) if len(a) and len(b))
+
+
+def one_class_svm(K):
+    """Find the a >= 0 that maximizes 2*sum(a) - a'Ka, as in (8) of Johansson et al. (2014).
+
+    At the maximum, a has two properties: Ka is 1 where a is positive, and at
+    least 1 where a is 0. Starting from a guess of which elements are positive,
+    this moves all elements that violate one of them to the other side and
+    solves again, usually less than 10 times. This is the block principal
+    pivoting of Portugal, Judice and Vicente (1994), "A comparison of block
+    pivoting and interior-point algorithms for linear least squares problems
+    with nonnegative variables", Mathematics of Computation 63, 625-643.
+
+    Parameters
+    ----------
+        K : np.array, ndim=2
+            A symmetric and positive definite matrix.
+
+    Returns
+    -------
+        a : np.array, ndim=1
+            The maximizer. The maximum is its sum.
+
+    """
+    n = K.shape[0]
+    positive = np.ones(n, dtype=bool)
+    fewest, tries, tolerance = n + 1, 3, 1e-9
+    while True:
+        a = np.zeros(n)
+        a[positive] = np.linalg.solve(K[np.ix_(positive, positive)], np.ones(np.count_nonzero(positive)))
+        wrong = np.where(positive, a < -tolerance, K.dot(a) < 1 - tolerance)
+        # It grows slowly, so that rounding errors cannot keep this going forever
+        tolerance *= 1.01
+
+        n_wrong = np.count_nonzero(wrong)
+        if n_wrong == 0:
+            return np.maximum(a, 0)
+        elif n_wrong < fewest:
+            fewest, tries = n_wrong, 3
+        elif tries > 0:
+            tries -= 1
+        else:
+            # Moving only the last one is slower, but cannot go in circles
+            wrong[:np.flatnonzero(wrong)[-1]] = False
+        positive ^= wrong

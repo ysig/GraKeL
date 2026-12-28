@@ -8,17 +8,17 @@ import numpy as np
 
 from grakel.kernels import Kernel
 from grakel.graph import Graph
+from grakel.tools import compare_samples
 from grakel.tools import distribute_samples
+from grakel.tools import one_class_svm
 
 from sklearn.utils import check_random_state
 
 from math import sqrt
 from numpy import pad
 from numpy.linalg import LinAlgError
-from numpy.linalg import norm
 from scipy.linalg import cholesky
 from scipy.linalg import eigvalsh
-from scipy.linalg import solve
 
 from collections.abc import Iterable
 
@@ -33,12 +33,14 @@ except ImportError:
     cvxopt_installed = False
 
 min_weight = float("1e-10")
-angle_precision = float("1e-6")
-tolerance = float("1e-1")
 
 
 class LovaszTheta(Kernel):
     """Lovasz theta kernel as proposed in :cite:`johansson2014global`.
+
+    The values and the samples of the subsets are those of the code of the
+    authors, which differs from the paper there. The direction and the weights
+    of edges are ignored.
 
     Parameters
     ----------
@@ -46,7 +48,7 @@ class LovaszTheta(Kernel):
         The pair of graphs on which the kernel is applied.
 
     n_samples : int, default=50
-        The number of samples.
+        The number of samples from each graph. Sizes that have more subsets get more of them.
 
     subsets_size_range : tuple, len=2, default=(2,8)
         (min, max) size of the vertex set of sampled subgraphs.
@@ -54,9 +56,9 @@ class LovaszTheta(Kernel):
     random_state :  RandomState or int, default=None
         A random number generator instance or an int to initialize a RandomState as a seed.
 
-    base_kernel : function (np.1darray, np.1darray -> number), default=None
-
-        The applied metric between the lovasz_theta numbers of subgraphs.
+    base_kernel : function (number, number -> number), default=None
+        The base kernel between the lovasz values of two subsets that have the same size.
+        The kernel adds up its mean over all pairs of subsets of each size.
         If None :math:`f(x,y) = x*y`
 
     max_dim : int, default=None
@@ -137,7 +139,7 @@ class LovaszTheta(Kernel):
                 raise TypeError('base_kernel between arguments ' +
                                 'must be a function')
             self._initialized["base_kernel"] = True
-            self.base_kernel_ = inner_product
+            self.base_kernel_ = self.base_kernel
 
         if not self._initialized["random_state"]:
             self.random_state_ = check_random_state(self.random_state)
@@ -227,8 +229,8 @@ class LovaszTheta(Kernel):
 
         Parameters
         ----------
-        x, y : dict
-            Subgraph samples metric dictionaries for all levels.
+        x, y : np.array or list
+            The metrics of two graphs for all levels.
 
         Returns
         -------
@@ -236,46 +238,45 @@ class LovaszTheta(Kernel):
             The kernel value.
 
         """
-        return self.base_kernel_(x, y)
+        if self.base_kernel_ is None:
+            return np.dot(x, y)
+        return compare_samples(x, y, self.base_kernel_)
 
     def _calculate_MEC_(self, U):
-        """Calculate the minimum enclosing cone for given U.
+        """Calculate the minimum enclosing cones for given U.
 
-        Calculates the minimum a graph metric as the lovasz theta kernel or the
-        svm-theta kernel, on a set of randomly sampled subgraphs, producing a
-        dictionary of subgraph levels and sets.
+        Calculates the lovasz values on a set of randomly sampled subsets.
 
         Parameters
         ----------
         U : np.array, ndim=2
-            The adjacency matrix.
+            The lovasz labelling: a unit vector in each column.
 
         Returns
         -------
-        level_values : np.array, shape=(num_of_levels, 1)
-            Returns for all levels the mean of lovasz_numbers for
-            sampled subsets.
+        level_values : np.array, shape=(num_of_levels,) or list
+            For the default base kernel, returns for all levels the mean over
+            the sampled subsets. For any other, returns for all levels an array
+            with the value of each sampled subset.
 
         """
         # Calculate subsets
         n = U.shape[1]
         samples_on_subsets = distribute_samples(n, self.subsets_size_range, self.n_samples)
 
-        # Calculate level dictionary with lovasz values
-        phi = np.zeros(shape=(self.subsets_size_range[1] - self.subsets_size_range[0]+1, 1))
-        for (i, level) in enumerate(range(self.subsets_size_range[0], self.subsets_size_range[1] + 1)):
-            v = samples_on_subsets.get(level, None)
-            if v is not None:
-                level_values = list()
-                for k in range(v):
-                    if level <= n:
-                        indexes = self.random_state_.choice(n, level, replace=False)
-                    else:
-                        indexes = range(n)
-                    # calculate the metrix value for that level
-                    level_values.append(_minimum_cone_(U[:, indexes], self.random_state_))
-                phi[i] = np.mean(level_values)
+        phi = list()
+        for level in range(self.subsets_size_range[0], self.subsets_size_range[1] + 1):
+            if level == n:
+                # The set of all vertices always counts, once
+                subsets = [np.arange(n)]
+            else:
+                subsets = [self.random_state_.choice(n, level, replace=False)
+                           for _ in range(samples_on_subsets.get(level, 0))]
+            phi.append(np.array([_minimum_cone_(U[:, indexes]) for indexes in subsets]))
 
+        if self.base_kernel_ is None:
+            # The mean of the products of all pairs is the product of the means
+            return np.array([np.mean(values) if len(values) else 0. for values in phi])
         return phi
 
 
@@ -289,27 +290,25 @@ def _calculate_lovasz_embeddings_(A):
 
     Returns
     -------
-    lovasz_theta : float
-        Returns the lovasz theta number.
-
     optimization_solution : np.array
         Returns the slack variable solution
         of the primal optimization program.
+        It is -1 for vertices that are not adjacent.
+
+    lovasz_theta : float
+        Returns the lovasz theta number.
 
     """
-    tf_adjm = (np.abs(A) <= min_weight)
-    np.fill_diagonal(tf_adjm, False)
-    i_list, j_list = np.nonzero(np.triu(tf_adjm.astype(int), k=1))
+    # The kernel is defined for undirected graphs, without weights and self loops
+    tf_adjm = np.abs(A) > min_weight
+    i_list, j_list = np.nonzero(np.triu(tf_adjm | tf_adjm.T, k=1))
 
     nv = A.shape[0]
     ne = len(i_list)
 
-    x_list = list()
-    e_list = list()
-    for (e, (i, j)) in enumerate(zip(i_list, j_list)):
-        e_list.append(int(e)), x_list.append(int(i*nv+j))
-        if tf_adjm[i, j]:
-            e_list.append(int(e)), x_list.append(int(i*nv+j))
+    # There is a variable for each edge, that is free to change its elements
+    e_list = list(range(ne))
+    x_list = [int(i*nv + j) for (i, j) in zip(i_list, j_list)]
 
     # Add on the last row, diagonal elements
     e_list = e_list+(nv*[ne])
@@ -345,12 +344,9 @@ def _calculate_lovasz_labelling_(X, t, d):
 
     Returns
     -------
-    lovasz_theta : float
-        Returns the lovasz theta number.
-
-    optimization_solution : np.array
-        Returns the slack variable solution
-        of the primal optimization program.
+    U : np.array, ndim=2
+        Returns a unit vector for each vertex, in its columns.
+        They are orthogonal for vertices that are not adjacent.
 
     """
     n = X.shape[0]
@@ -358,7 +354,7 @@ def _calculate_lovasz_labelling_(X, t, d):
     try:
         V = cholesky(X)
     except LinAlgError:
-        # X is zero for a graph without edges
+        # X is zero for a complete graph
         x = X.diagonal()
         x.setflags(write=True)
         x += 2*abs(eigvalsh(X, lower=False, subset_by_index=(0, 0))[0]) + np.finfo(float).eps
@@ -375,133 +371,26 @@ def _calculate_lovasz_labelling_(X, t, d):
     return U
 
 
-def _minimum_cone_(U, rs):
+def _minimum_cone_(U):
     """Calculate the minimum cone.
 
-    Computes the angle and center of the minimum cone, with its point
-    in the origin, enclosing the vectors in A.
+    Finds the cone with the smallest angle, with its point
+    in the origin, enclosing the vectors in U.
 
     Parameters
     ----------
     U : np.array, ndim=2
-        The vectors that will be enclosed.
-
-    rs : RandomState
-        A RandomState object handling all randomness of the class.
+        The unit vectors that will be enclosed, in its columns.
 
     Returns
     -------
     angle_cosine : float
-        Returns the cosine of the minimum angle.
+        Returns the cosine of the angle between the center of the
+        cone and the vectors that are the furthest from it.
 
     """
-    n = U.shape[1]
-
-    P = rs.permutation(n) - 1
-    R = np.array([], dtype=int)
-    c, _ = _b_minidisk_(U, P, R, rs)
-
-    with np.errstate(divide='ignore'):
-        c /= norm(c, 2)
-
-    t = min(np.dot(U.T, c))
-    if t > 1. and t < angle_precision:
-        t = 1.
-
-    elif t < -1. and t > -angle_precision:
-        t = -1.
-
-    return t
-
-
-def _b_minidisk_(A, P, R, rs):
-    """Calculate the minidisk.
-
-    Implements Welzl's algorithm (*move-to-front*)
-
-    Parameters
-    ----------
-    A : np.array, ndim=2
-        The vectors that will be enclosed.
-
-    P : np.array, ndim=1
-        A random permutation of indeces.
-
-    R : np.array, ndim=1
-        A subset of vectors that are enclosed.
-
-    rs : RandomState
-        A RandomState object handling all randomness of the class.
-
-    Returns
-    -------
-    c : np.array, ndim=1
-        The center vector C of the cone as it is being minimized.
-
-    r : int
-        The cone radius as it is beeing minimized.
-
-    """
-    d, nP, nR = A.shape[0], P.shape[0], R.shape[0]
-
-    # original algorithm
-    if nP == 0 or nR == d+1:
-        if nR == 0:
-            c, r = np.zeros(shape=(d,)), 0
-        else:
-            c, r = _fitball_(A[:, R])
-    else:
-        p = P[rs.randint(0, nP)]
-        P_prime = np.delete(P, np.where(P == p))
-        c, r = _b_minidisk_(A, P_prime, R, rs)
-        if norm(A[:, p] - c, 2) - r > tolerance:
-            # if not inside ball
-            if p not in R:
-                R_prime = pad(R, [(0, 1)], mode='constant', constant_values=p)
-                c, r = _b_minidisk_(A, P_prime, R_prime, rs)
-    return c, r
-
-
-def _fitball_(A):
-    """Fit the minimum ball.
-
-    Parameters
-    ----------
-    A : np.array, ndim=2
-        The vectors that will be enclosed inside the ball.
-
-    Returns
-    -------
-    c : np.array, ndim=1
-        The center vector C of the ball.
-
-    r : int
-        The ball radius.
-
-    """
-    d = A.shape[0]
-    n = A.shape[1]
-
-    if n == 1:
-        c, r = A[:, 0], 0
-    else:
-        Q = A-np.outer(A[:, 0], np.ones(shape=(n, 1)))
-        B = 2*np.dot(Q.T, Q)
-        b = B.diagonal()/2
-
-        L = solve(B[1:, :][:, 1:], b[1:])
-        L = pad(L, [(1, 0)], mode='constant', constant_values=0)
-
-        C = np.zeros(shape=(d,))
-
-        for i in range(1, n):
-            C = C + L[i]*Q[:, i]
-
-        r = np.sqrt(np.dot(C, C))
-        c = C + A[:, 1]
-
-    return c, r
-
-
-def inner_product(x, y):
-    return x.T.dot(y).item()
+    # The largest cos(t) is the distance between the origin and the convex hull
+    # of the vectors, and the maximum of the one-class SVM is 1 over its square.
+    # The small diagonal leaves only one solution if vectors are equal.
+    K = np.dot(U.T, U) + 1e-10*np.eye(U.shape[1])
+    return 1/sqrt(np.sum(one_class_svm(K)))
