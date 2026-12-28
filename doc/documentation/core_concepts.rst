@@ -228,7 +228,7 @@ The *GraKeL* package had also to be compatible with *scikit-learn*. From the dif
 - The :code:`transform` method calculates the kernel matrix between a new collection of graphs and the one given as input to :code:`fit` or to :code:`fit_transform`.
 
 .. note::
-    The :code:`fit` and :code:`fit_transform` methods usually extract some features from the set of graphs that is given as input. These features are stored into memory and are not modified by the applications of the :code:`transform` method. This (the need to copy and protect the extracted data) however adds some overhead to the computation of some kernels such as the ODD-STh kernel. In such cases, the user may prefer to use the :code:`fit_transform` method once and then manually retrieve the two kernel matrices.
+    The :code:`fit` and :code:`fit_transform` methods usually extract some features from the set of graphs that is given as input. These features are stored into memory and are not modified by the applications of the :code:`transform` method.
 
 The Figure below illustrates how the :class:`grakel.Kernel` class is organized.
 

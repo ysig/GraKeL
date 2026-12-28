@@ -45,6 +45,23 @@ What's New
       most of the values change.
     * Graphs without edges, or without vertices, no longer fail.
 
+  + The kernel values of :code:`OddSth` change. They now agree with the code of
+    its authors, and no longer depend on the order of the graphs or of their
+    vertices:
+
+    * The weight of a tree was the number of times that it is found in the first
+      graph that contains it. It is now :code:`lamda ** n` for a tree with n
+      vertices. The decay factor :code:`lamda` is a new parameter. It is 1 by
+      default, so all trees count the same.
+    * Only the breadth first searches up to the maximum depth :code:`h` were
+      used. The kernel also needs those that stop at every smaller depth,
+      starting from 0.
+    * Equal trees were taken for different ones if their edges were listed in
+      another order, and different labels could be mixed up, such as :code:`1`
+      and :code:`"1"`.
+    * It is faster, needs far less memory for large graphs, and no longer fails
+      in :code:`CoreFramework` with :code:`normalize=True`.
+
   + Vertices without edges now count in every kernel. If a graph is written as
     a set of edges, only its labels show these vertices, and most kernels
     ignored them. The kernel values of such graphs are now the same as for the
