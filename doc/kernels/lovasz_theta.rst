@@ -58,7 +58,12 @@ The second term corresponds to the worst-case complexity of computing the sum of
 And finally, the third term is the cost of computing the Lovász values of the sampled subsets of vertices.
 
 The implementation below computes :math:`\hat{k}_{Lo}` for the subsets whose size is in :code:`subsets_size_range`, by default from 2 to 8 vertices.
-The :code:`n_samples` subsets of each graph are divided evenly among these sizes. If a graph has no more subsets of a size than that, all of them are used.
+In two points, it follows the `code of the authors <https://github.com/oddrose/lovasz-theta-kernel>`_ (:code:`mec_kernel.m`), which differs from their paper:
+
+* The value of a subset is :math:`t = 1 / \sqrt{\vartheta_S(G)}`, the cosine of the angle of the smallest cone. The paper takes :math:`\vartheta_S(G) = 1 / t^2`.
+* Sizes that have more subsets get more of the :code:`n_samples` subsets of each graph. The paper draws the same number of every size.
+  With the default settings, a graph with 18 vertices gets 1, 1, 1, 4, 8, 14 and 20 subsets of the sizes 2 to 8. A size without samples adds nothing to the kernel.
+
 The base kernel :math:`k` is linear, unless another function of two numbers is given as :code:`base_kernel`.
 The direction and the weights of edges are ignored.
 

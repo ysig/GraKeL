@@ -99,16 +99,17 @@ What's New
       these. All their kernel values were 0, for example for 172 of the 188
       graphs of MUTAG. Now all sizes in :code:`subsets_size_range` count, and
       the values are exact.
+    * With another :code:`metric`, :code:`SvmTheta` draws the same number of
+      subsets of every size. Before, large graphs had none of the smaller sizes.
 
     In two points, the code of the authors defines the kernel in another way
-    than the paper. :code:`LovaszTheta` followed their code there, and now
-    follows the paper:
+    than the paper. :code:`LovaszTheta` follows their code there, as before:
 
-    * The value of a subset is :math:`1/t^2`, and not the cosine :math:`t` of
-      the angle of its cone.
-    * The samples are divided evenly among the sizes of the subsets, also in
-      :code:`SvmTheta`. Before, large graphs had none of the smaller sizes, and
-      these counted as 0.
+    * The value of a subset is the cosine :math:`t` of the angle of its cone.
+      The paper has :math:`1/t^2`.
+    * Sizes that have more subsets get more samples. The paper draws the same
+      number of every size. What is left over now goes to the smallest sizes, as
+      in the code of the authors, and not to the largest.
 
     Neither the paper nor the code mentions directed graphs. For these, the
     values of :code:`LovaszTheta` depended on how the vertices are numbered, and
@@ -116,12 +117,13 @@ What's New
     ignored, which is a choice of GraKeL.
 
     Accuracies change as well. On MUTAG, with the default settings, that of
-    :code:`LovaszTheta` rises from 68-74% to 80-82%, depending on the samples,
+    :code:`LovaszTheta` rises from 68-74% to 81-83%, depending on the samples,
     and that of :code:`SvmTheta` drops from 75% to 72%. The paper uses subsets of
-    all sizes. With these, :code:`subsets_size_range=(1, 28)` on MUTAG, and more
-    samples in :code:`LovaszTheta`, both reach 82%, and 87-88% if the best
-    :math:`C` is taken for each test fold. The paper seems to measure this way,
-    and reports 86% and 88%. The default is still 2 to 8.
+    all sizes. With these, :code:`subsets_size_range=(1, 28)` on MUTAG,
+    :code:`SvmTheta` reaches 82%. The paper reports 86% and 88%, but seems to
+    take the best :math:`C` for each test fold. Measured this way,
+    :code:`LovaszTheta` gets 82-83% and :code:`SvmTheta` with all sizes 87-88%.
+    The default is still 2 to 8.
 
   + These no longer fail: vertices without edges in :code:`GraphHopper`, graphs
     without edges in :code:`LovaszTheta` and in the kernels that need edge
