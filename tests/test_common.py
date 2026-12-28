@@ -8,6 +8,8 @@ import warnings
 import numpy as np
 import pickle
 
+import grakel
+
 from grakel.datasets import generate_dataset
 
 from grakel import GraphKernel
@@ -51,11 +53,15 @@ except ImportError:
 
 
 def is_picklable(obj):
-    try:
-        pickle.dumps(obj)
-    except Exception as ex:
-        return False, ex
+    pickle.dumps(obj)
     return True
+
+
+def test_public_names():
+    """Every name that a module offers has to exist, or "import *" fails."""
+    for module in (grakel, grakel.kernels, grakel.datasets):
+        for name in getattr(module, '__all__', []):
+            assert hasattr(module, name)
 
 
 def test_random_walk():
@@ -127,12 +133,14 @@ def test_graphlet_sampling():
                                 random_state=rs,
                                 features=('nl', 3))
 
-    gs_kernel = GraphletSampling(verbose=verbose, normalize=normalize, sampling=dict(n_samples=50))
     gk = GraphKernel(kernel={"name": "graphlet_sampling",
                              "sampling": {"n_samples": 50}},
                      verbose=verbose, normalize=normalize)
-    gs_kernel.fit(train)
-    assert is_picklable(gs_kernel)
+    for params in [dict(sampling=dict(n_samples=50)), dict(k=3),
+                   dict(k=3, connected_only=False)]:
+        gs_kernel = GraphletSampling(verbose=verbose, normalize=normalize, **params)
+        gs_kernel.fit(train)
+        assert is_picklable(gs_kernel)
     gk.fit(train)
     assert is_picklable(gk)
 
@@ -493,6 +501,7 @@ if __name__ == "__main__":
     warnings.filterwarnings("once")
     verbose = True
 
+    test_public_names()
     test_random_walk()
     test_random_walk_labels()
     test_shortest_path()

@@ -5,11 +5,17 @@ import os
 import sys
 import numpy as np
 
+from inspect import signature
+from itertools import combinations, permutations, product
+from math import comb
 from time import time
 from warnings import warn
 
 import numpy.testing as npt
 from numpy.testing import assert_array_less
+
+from scipy.sparse.csgraph import connected_components
+from scipy.sparse.linalg import eigs
 
 from sklearn.model_selection import train_test_split
 
@@ -39,6 +45,8 @@ from grakel.kernels import VertexHistogram
 from grakel.kernels import EdgeHistogram
 from grakel.kernels import GraphHopper
 from grakel.kernels import CoreFramework
+from grakel.kernels._c_functions import ConSubg
+from grakel.kernels._isomorphism import Graph as bGraph
 
 import pytest
 
@@ -268,6 +276,43 @@ def test_random_walk():
         positive_eig(rw_kernel_lab, dataset)
 
 
+def test_random_walk_fast_matches_baseline():
+    """The spectral ("fast") method agrees with the baseline for the
+    exponential kernel and for a finite number of steps."""
+    graphs = [
+        [{0: [1, 2], 1: [0, 2], 2: [0, 1, 3], 3: [2]}],
+        [{0: [1], 1: [0, 2], 2: [1, 3], 3: [2, 4], 4: [3]}],
+        [{0: [1, 2, 3], 1: [0], 2: [0], 3: [0]}],
+    ]
+    for params in [{"kernel_type": "exponential"},
+                   {"kernel_type": "geometric", "p": 3},
+                   {"kernel_type": "exponential", "p": 3}]:
+        fast = RandomWalk(lamda=0.1, method_type="fast",
+                          **params).fit_transform(graphs)
+        baseline = RandomWalk(lamda=0.1, method_type="baseline",
+                              **params).fit_transform(graphs)
+        npt.assert_allclose(fast, baseline, rtol=1e-10)
+
+
+def test_random_walk_labeled_values():
+    """Two walks only match if their vertices have the same labels, in the same order."""
+    # A star with the labels x and y on its leaves, and x on its center. In the
+    # product with itself, walks can follow a path of 3 pairs of vertices, and an
+    # edge between 2 other pairs. The remaining 4 pairs are walks without a step.
+    star = [{0: [1, 2], 1: [0], 2: [0]}, {0: 'x', 1: 'x', 2: 'y'}]
+    lamda = 0.1
+    path_3 = (3 + 4*lamda) / (1 - 2*lamda**2)
+    edge = 2 / (1 - lamda)
+    for method_type in ('fast', 'baseline'):
+        rw_kernel = RandomWalkLabeled(lamda=lamda, method_type=method_type)
+        npt.assert_allclose(rw_kernel.fit_transform([star]), path_3 + edge + 4)
+
+    # Both methods agree on graphs with several labels
+    K = [RandomWalkLabeled(lamda=0.01, method_type=method_type).fit_transform(dataset[:20])
+         for method_type in ('fast', 'baseline')]
+    npt.assert_allclose(*K, rtol=1e-5)
+
+
 def test_shortest_path():
     """Eigenvalue test for the Shortest Path kernel."""
     sp_kernel = ShortestPath(verbose=verbose, normalize=normalize)
@@ -292,6 +337,129 @@ def test_graphlet_sampling():
         positive_eig(gs_kernel, dataset)
 
 
+def test_graphlet_sampling_counts():
+    """Graphlet counts do not depend on the position of a graph in the input."""
+    # 2 and 3 connected subgraphs on 3 nodes, all of them paths
+    path = [{0: [1], 1: [0, 2], 2: [1, 3], 3: [2]}]
+    star = [{0: [1, 2, 3], 1: [0], 2: [0], 3: [0]}]
+
+    gs_kernel = GraphletSampling(k=3)
+    K = gs_kernel.fit_transform([path, star, path])
+    npt.assert_array_equal(K, [[4, 6, 4], [6, 9, 6], [4, 6, 4]])
+    npt.assert_array_equal(gs_kernel.transform([star, path]),
+                           [[6, 9, 6], [4, 6, 4]])
+
+
+def test_graphlet_sampling_bound():
+    """The number of samples follows the bound of Shervashidze et al. (2009)."""
+    def n_samples(k, **sampling):
+        gs_kernel = GraphletSampling(k=k, sampling=sampling)
+        gs_kernel.initialize()
+        return gs_kernel.n_samples_
+
+    # the sample sizes given in the paper, for (k, a)
+    for (k, a), sizes in {(3, 4): (1016, 1154, 4061, 4615),
+                          (4, 11): (1986, 2125, 7942, 8497),
+                          (5, 34): (5174, 5313, 20696, 21251)}.items():
+        assert sizes == tuple(n_samples(k, a=a, epsilon=e, delta=d)
+                              for e in (.1, .05) for d in (.1, .05))
+
+    # by default, a counts the graphs on 3 to k nodes: 4, 4 + 11, 4 + 11 + 34
+    for k, a in [(3, 4), (4, 15), (5, 49)]:
+        assert n_samples(k, epsilon=.1, delta=.1) == n_samples(
+            k, a=a, epsilon=.1, delta=.1)
+
+
+def test_graphlet_sampling_disconnected():
+    """connected_only=False counts the disconnected graphlets as well."""
+    # on 3 nodes, the path has 2 paths and 2 times an edge and a single node,
+    # the star has 3 paths and once 3 single nodes
+    path = [{0: [1], 1: [0, 2], 2: [1, 3], 3: [2]}]
+    star = [{0: [1, 2, 3], 1: [0], 2: [0], 3: [0]}]
+
+    gs_kernel = GraphletSampling(k=3, connected_only=False)
+    npt.assert_array_equal(gs_kernel.fit_transform([path, star]),
+                           [[8, 6], [6, 10]])
+    npt.assert_array_equal(gs_kernel.transform([star, path]),
+                           [[6, 10], [8, 6]])
+
+    # every subset of k nodes is counted once, in one of the 4, 11 or 34 types
+    rs = np.random.RandomState(0)
+    A = [np.triu(rs.rand(9, 9) < p, 1).astype(int) for p in np.linspace(0, 1, 40)]
+    for k, n_types in [(3, 4), (4, 11), (5, 34)]:
+        gs_kernel = GraphletSampling(k=k, connected_only=False)
+        gs_kernel.fit_transform([[a + a.T] for a in A])
+        assert gs_kernel._phi_X.shape[1] == n_types
+        npt.assert_array_equal(gs_kernel._phi_X.sum(axis=1), comb(9, k))
+
+
+def test_graphlet_sampling_set_params():
+    """New parameters apply to a kernel that has already been fitted."""
+    # on a complete graph, every subset of k nodes is a connected graphlet
+    A = np.ones((6, 6), dtype=int) - np.eye(6, dtype=int)
+    gs_kernel = GraphletSampling(k=3)
+    for params, n in [({}, 20), ({"k": 4}, 15), ({"connected_only": False}, 15),
+                      ({"k": 5}, 6), ({"sampling": {"n_samples": 7}}, 7)]:
+        gs_kernel.set_params(**params)
+        gs_kernel.fit_transform([[A]])
+        assert gs_kernel._phi_X.sum() == n
+
+
+def test_graphlet_sampling_directed():
+    """On directed graphs, graphlets differ by the direction of their edges."""
+    # stars with 4 edges that all go out of the center, or all into it
+    star = np.zeros((5, 5), dtype=int)
+    star[0, 1:] = 1
+    for params in [{}, {"connected_only": False}]:
+        K = GraphletSampling(k=3, **params).fit_transform([[star], [star.T]])
+        # both have 6 graphlets with 2 edges, but not of the same type. The
+        # other 4 are 3 vertices without edges, which are not connected
+        other = 0 if params == {} else 16
+        npt.assert_array_equal(K, [[36 + other, other], [other, 36 + other]])
+
+    # the numbering of the vertices does not matter
+    rs = np.random.RandomState(0)
+    X = [(rs.rand(7, 7) < p) * (1 - np.eye(7, dtype=int)) for p in (.1, .2, .3, .5)]
+    p = rs.permutation(7)
+    for params in [{}, {"connected_only": False}]:
+        for k in (3, 4):
+            gs_kernel = GraphletSampling(k=k, **params)
+            K = gs_kernel.fit_transform([[x] for x in X])
+            npt.assert_array_equal(
+                gs_kernel.transform([[x[p, :][:, p]] for x in X]), K)
+
+
+def test_graph_isomorphism():
+    """Isomorphic graphs, and only they, have the same canonical form."""
+    def n_forms(edges):
+        forms = set()
+        for chosen in product([False, True], repeat=len(edges)):
+            g = bGraph(4, [e for es, c in zip(edges, chosen) if c for e in es])
+            forms.add(str(g.relabel(g.canonical_labeling())))
+        return len(forms)
+
+    # there are 11 graphs with 4 vertices, and 218 directed graphs
+    assert n_forms([[(u, v), (v, u)] for u, v in combinations(range(4), 2)]) == 11
+    assert n_forms([[e] for e in permutations(range(4), 2)]) == 218
+
+
+def test_consubg_finds_all_connected():
+    """ConSubg returns every connected subgraph on k nodes."""
+    rs = np.random.RandomState(0)
+    for n, k in [(4, 3), (6, 3), (7, 4), (8, 5)]:
+        for p in [.3, .5, .8]:
+            A = np.triu(rs.rand(n, n) < p, 1)
+            A = (A | A.T).astype(int)
+            G = {i: set(np.where(A[i])[0]) for i in range(n)}
+            connected = {frozenset(c) for c in combinations(range(n), k)
+                         if connected_components(A[np.ix_(c, c)])[0] == 1}
+            assert ConSubg(G, k, True) == connected
+
+    # on directed graphs, all nodes have to be reachable from one of them
+    assert ConSubg({0: set(), 1: {0, 2}, 2: set()}, 3, False) == {
+        frozenset([0, 1, 2])}
+
+
 def test_weisfeiler_lehman():
     """Eigenvalue test for the Weisfeiler Lehman kernel."""
     wl_st_kernel = WeisfeilerLehman(verbose=verbose, normalize=normalize,
@@ -312,6 +480,16 @@ def test_weisfeiler_lehman_optimal_assignment():
         positive_eig(wl_oa_kernel, dataset)
 
 
+def test_weisfeiler_lehman_optimal_assignment_sparse():
+    """Sparse and dense features give the same values, for any number of graphs."""
+    X = dataset[:20]
+    for transformed in (X[:3], X):
+        K = [WeisfeilerLehmanOptimalAssignment(sparse=sparse).fit(X).transform(transformed)
+             for sparse in (False, True)]
+        assert K[0].shape == (len(transformed), 20)
+        npt.assert_array_equal(*K)
+
+
 def test_pyramid_match():
     """Eigenvalue test for the Pyramid Match kernel."""
     pm_kernel = PyramidMatch(verbose=verbose, normalize=normalize)
@@ -319,6 +497,88 @@ def test_pyramid_match():
         print_kernel("Pyramid Match", pm_kernel, dataset_tr, dataset_te)
     else:
         positive_eig(pm_kernel, dataset)
+
+
+def test_pyramid_match_values():
+    """The matches of each level must be weighted once."""
+    edge = [[0, 1], [1, 0]]
+    path = [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]]
+
+    # Identical graphs match at the finest level: vertices x dimensions.
+    # The edge and the path share 4 points up to the 4 cells of the third
+    # level and none in the 8 cells of the last one: 0 + (4 - 0)/2.
+    K = PyramidMatch(with_labels=False).fit_transform([[edge], [path]])
+    npt.assert_allclose(K, [[4, 2], [2, 16]])
+
+
+def test_pyramid_match_no_vertices():
+    """A graph without vertices is allowed, and matches nothing."""
+    edge = [{0: [1], 1: [0]}, {0: 'a', 1: 'b'}]
+    for empty in ([set(), {}], [np.zeros((0, 0)), {}]):
+        for with_labels in (True, False):
+            K = PyramidMatch(with_labels=with_labels).fit_transform([empty, edge])
+            npt.assert_allclose(K, [[0, 0], [0, 4]])
+
+
+def test_pyramid_match_largest_eigenvalues():
+    """The eigenvalues that are kept are the largest in magnitude."""
+    path_3 = [[0, 1, 0], [1, 0, 1], [0, 1, 0]]
+    path_4 = [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]]
+
+    # A path of 3 vertices has the eigenvalues 1.41, 0 and -1.41. Those of 1.41
+    # and -1.41 place its vertices at (.5, .5), (.71, .71) and (.5, .5), so all
+    # are in the upper of 2 cells. A path of 4 vertices has 2 in either cell.
+    # Matches in 1 cell: 3 x 2, in 2 cells: 2 x 2. In total 4 + (6 - 4)/2.
+    K = PyramidMatch(with_labels=False, L=2, d=2).fit_transform([[path_3], [path_4]])
+    npt.assert_allclose(K, [[6, 5], [5, 8]])
+
+    # Large graphs use another solver
+    rng = np.random.RandomState(0)
+    A = np.triu(rng.rand(410, 410) < 0.02, 1).astype(float)
+    A += A.T
+    values, vectors = np.linalg.eigh(A)
+    kept = np.sort(np.abs(values).argsort()[-6:])[::-1]
+    npt.assert_allclose(PyramidMatch()._embed(A), np.abs(vectors[:, kept]), atol=1e-8)
+
+
+def test_pyramid_match_repeatable():
+    """Neither a second run nor the numbering of the vertices changes the values."""
+    def path(n):
+        return np.eye(n, k=1) + np.eye(n, k=-1)
+
+    # All but two eigenvalues of a star are 0, so their eigenvectors are not unique
+    stars = [np.zeros((n, n)) for n in (12, 70)]
+    for A in stars:
+        A[0, 1:] = A[1:, 0] = 1.
+    graphs = [[A] for A in stars + [path(12)]]
+    K = PyramidMatch(with_labels=False).fit_transform(graphs)
+    for _ in range(3):
+        npt.assert_array_equal(PyramidMatch(with_labels=False).fit_transform(graphs), K)
+
+    # Some coordinates of these paths are 1/2, the boundary of two cells
+    for n in (3, 5):
+        orders = list(permutations(range(n)))
+        K = PyramidMatch(with_labels=False).fit_transform([[path(n)[np.ix_(p, p)]] for p in orders])
+        npt.assert_allclose(K, K[0, 0])
+
+    rng = np.random.RandomState(0)
+    graphs = [path(n) for n in (3, 4, 5, 7, 9, 11)]
+    K = PyramidMatch(with_labels=False).fit_transform([[A] for A in graphs])
+    for _ in range(5):
+        orders = [rng.permutation(len(A)) for A in graphs]
+        renumbered = [[A[np.ix_(p, p)]] for A, p in zip(graphs, orders)]
+        npt.assert_allclose(PyramidMatch(with_labels=False).fit_transform(renumbered), K)
+
+
+@pytest.mark.skipif('rng' not in signature(eigs).parameters,
+                    reason='the restarts of eigs cannot be repeated before SciPy 1.17')
+def test_pyramid_match_repeatable_large():
+    """Large graphs use another solver, which starts from random vectors."""
+    star = np.zeros((410, 410))
+    star[0, 1:] = star[1:, 0] = 1.
+    U = PyramidMatch()._embed(star)
+    for _ in range(3):
+        npt.assert_array_equal(PyramidMatch()._embed(star), U)
 
 
 def test_neighborhood_hash():
@@ -454,6 +714,14 @@ def test_core_framework():
         print_kernel("Core Framework", core_framework, dataset_tr, dataset_te)
     else:
         positive_eig(core_framework, dataset)
+
+
+def test_core_framework_min_core():
+    """Only the cores above min_core are used."""
+    # the 0-core, that min_core=0 leaves out, is the whole graph
+    K_all, K = (CoreFramework(min_core=min_core, base_graph_kernel=VertexHistogram)
+                .fit_transform(dataset) for min_core in (-1, 0))
+    npt.assert_allclose(K_all - K, VertexHistogram().fit_transform(dataset))
 
 
 def print_kernel(name, kernel, X, Y):

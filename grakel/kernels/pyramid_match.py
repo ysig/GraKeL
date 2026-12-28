@@ -5,6 +5,7 @@ import warnings
 
 import numpy as np
 
+from inspect import signature
 from itertools import chain
 
 from scipy.sparse import csr_matrix
@@ -14,6 +15,10 @@ from grakel.graph import Graph
 from grakel.kernels import Kernel
 
 from collections.abc import Iterable
+
+# From SciPy 1.17 on, eigs takes a seed for the random vectors of its restarts
+_eigs_seed = {"rng": 0} if "rng" in signature(eigs).parameters else {}
+
 
 class PyramidMatch(Kernel):
     """Pyramid match kernel class.
@@ -26,7 +31,8 @@ class PyramidMatch(Kernel):
         A flag that determines if the kernel computation will consider labels.
 
     L : int, default=4
-        Pyramid histogram level.
+        Number of pyramid levels. They are indexed from 0 to L-1 here, while the
+        paper indexes them from 0 to L.
 
     d : int, default=6
         The dimension of the hypercube.
@@ -116,7 +122,8 @@ class PyramidMatch(Kernel):
                         warnings.warn('Ignoring empty element on index: ' + str(idx))
                         continue
                     elif not self.with_labels:
-                        x = Graph(x[0], {}, {}, self._graph_format)
+                        # the labels only tell which vertices have no edges
+                        x = Graph(*x[:2])
                     else:
                         x = Graph(x[0], x[1], {}, self._graph_format)
                 elif not type(x) is Graph:
@@ -124,28 +131,10 @@ class PyramidMatch(Kernel):
                                     'at least a graph like object and node labels dict \n')
                 A = x.get_adjacency_matrix()
                 if self.with_labels:
-                    L = x.get_labels(purpose="adjacency")
+                    # a graph without vertices is not missing their labels
+                    L = x.get_labels(purpose="adjacency") if len(A) > 0 else dict()
                 i += 1
-                if A.shape[0] == 0:
-                    Us.append(np.zeros((1, self.d)))
-                else:
-                    # Perform eigenvalue decomposition.
-                    # Rows of matrix U correspond to vertex representations
-                    # Embed vertices into the d-dimensional space
-                    if A.shape[0] > self.d+1:
-                        # If size of graph smaller than d, pad with zeros
-                        Lambda, U = eigs(csr_matrix(A, dtype=float),
-                                         k=self.d, ncv=10*self.d)
-                        idx = Lambda.argsort()[::-1]
-                        U = U[:, idx]
-                    else:
-                        Lambda, U = np.linalg.eig(A)
-                        idx = Lambda.argsort()[::-1]
-                        U = U[:, idx]
-                        U = U[:, :self.d]
-                    # Replace all components by their absolute values
-                    U = np.absolute(U)
-                    Us.append((A.shape[0], U))
+                Us.append((A.shape[0], self._embed(A)))
                 if self.with_labels:
                     Ls.append(L)
 
@@ -174,6 +163,36 @@ class PyramidMatch(Kernel):
                 return self._histogram_calculation(Us, Ls, nouveau_labels)
         else:
             return self._histogram_calculation(Us)
+
+    def _embed(self, A):
+        """Embed the vertices of a graph into the d-dimensional unit hypercube.
+
+        Parameters
+        ----------
+        A : np.array, ndim=2
+            The adjacency matrix of the graph.
+
+        Returns
+        -------
+        U : np.array, shape=(n, min(n, d))
+            A row for each of the n vertices. The columns are the absolute
+            values of the eigenvectors of the d eigenvalues that are largest
+            in magnitude, sorted by eigenvalue.
+
+        """
+        n, ncv = A.shape[0], 10*self.d
+        if n > max(ncv, 400) and A.any():
+            # Faster for large graphs. The eigenvectors of a repeated eigenvalue
+            # depend on random vectors, so these have to be the same every time.
+            v0 = np.random.RandomState(0).rand(n)
+            Lambda, U = eigs(csr_matrix(A, dtype=float), k=self.d, ncv=ncv, v0=v0,
+                             **_eigs_seed)
+        else:
+            undirected = (A == A.T).all()
+            Lambda, U = np.linalg.eigh(A) if undirected else np.linalg.eig(A)
+            largest = np.abs(Lambda).argsort()[::-1][:self.d]
+            Lambda, U = Lambda[largest], U[:, largest]
+        return np.absolute(U[:, Lambda.argsort()[::-1]])
 
     def _histogram_calculation(self, Us, *args):
         """Calculate histograms.
@@ -210,8 +229,7 @@ class PyramidMatch(Kernel):
                         # along each dimension since nodes lie in the unit
                         # hypercube in R^d
                         D = np.zeros((self.d, k))
-                        T = np.floor(u*k)
-                        T[np.where(T == k)] = k-1
+                        T = self._cells(u, k)
                         for p in range(u.shape[0]):
                             if p >= n:
                                 break
@@ -236,8 +254,7 @@ class PyramidMatch(Kernel):
                         # a specific label and lie in each of the 2^j cells
                         # of each dimension at level j
                         D = np.zeros((self.d*num_labels, k))
-                        T = np.floor(u*k)
-                        T[np.where(T == k)] = k-1
+                        T = self._cells(u, k)
                         for p in range(u.shape[0]):
                             if p >= n:
                                 break
@@ -248,6 +265,15 @@ class PyramidMatch(Kernel):
                         du.append(D)
                 Hs.append(du)
         return Hs
+
+    @staticmethod
+    def _cells(u, k):
+        """Find the cell of each coordinate, among k cells of equal size."""
+        # A coordinate on the boundary of two cells, such as 0.5, belongs to the
+        # upper one. Without rounding, numerical errors would decide.
+        T = np.floor(np.round(u*k, 10))
+        T[T == k] = k-1
+        return T
 
     def pairwise_operation(self, x, y):
         """Calculate a pairwise kernel between two elements.
@@ -276,10 +302,10 @@ class PyramidMatch(Kernel):
                 else:
                     xpp, ypp = xp, yp
                 intersec[p] = np.sum(np.minimum(xpp, ypp))
-                k += intersec[self.L-1]
-                for p in range(self.L-1):
-                    # Computes the new matches that occur at level p.
-                    # These matches weight less than those that occur at
-                    # higher levels (e.g. p+1 level)
-                    k += (1.0/(2**(self.L-p-1)))*(intersec[p]-intersec[p+1])
+            k += intersec[self.L-1]
+            for p in range(self.L-1):
+                # Computes the new matches that occur at level p.
+                # These matches weight less than those that occur at
+                # higher levels (e.g. p+1 level)
+                k += (1.0/(2**(self.L-p-1)))*(intersec[p]-intersec[p+1])
         return k

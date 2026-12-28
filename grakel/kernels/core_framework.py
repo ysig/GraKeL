@@ -45,7 +45,7 @@ class CoreFramework(Kernel):
         super(CoreFramework, self).__init__(
             n_jobs=n_jobs, verbose=verbose, normalize=normalize)
 
-        self.min_core = -1
+        self.min_core = min_core
         self.base_graph_kernel = base_graph_kernel
         self._initialized.update({"min_core": False, "base_graph_kernel": False})
 

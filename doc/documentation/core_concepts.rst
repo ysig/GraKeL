@@ -171,7 +171,7 @@ The :class:`grakel.GraphKernel` class is a *generic wrapper class*. This class p
                             'sampling': {'n_samples': 5}})
 
         >>> gk.transform([H3O])
-        array([[20.]])
+        array([[15.]])
 
     As you can see, the new kernel value is not equal to the previous one. If we re-run the above code, we will obtain the same kernel value since the algorithm will sample exactly the same graphlets from both graphs. As shown below, we can also obtain the same kernel value if :code:`random_state` is initialized as an attribute of :code:`GraphKernel` instead of the graphlet kernel itself.
 
@@ -183,7 +183,7 @@ The :class:`grakel.GraphKernel` class is a *generic wrapper class*. This class p
                     random_state=20)
     
         >>> gk.transform([H3O])
-        array([[20.]])
+        array([[15.]])
 
     If we provide a :code:`random_state` value to both :code:`GraphKernel` and :code:`kernel`, then each one will have an effect only on the corresponding instances.
 
@@ -196,7 +196,7 @@ The :class:`grakel.GraphKernel` class is a *generic wrapper class*. This class p
                     random_state=20)
     
         >>> gk.transform([H3O])
-        array([[20.]])
+        array([[15.]])
 
     while
 
@@ -204,7 +204,7 @@ The :class:`grakel.GraphKernel` class is a *generic wrapper class*. This class p
 
         >>> gk = GraphKernel(kernel=dict(name="graphlet_sampling", sampling=dict(n_samples=5)), random_state=0)
         >>> gk.fit([H2O]).transform([H3O])
-        array([[10.]])
+        array([[5.]])
 
 
 * :code:`verbose` : Currently not supported.
@@ -348,13 +348,6 @@ We test if the adjacency matrices of the two objects are equal to each other.
     >>> array_equal(adj_graph.get_adjacency_matrix(), edge_dict_graph.get_adjacency_matrix())
     True
 
-and
-
-.. code-block:: python
-
-    >>> adj_graph.get_edge_dictionary() == edge_dict_graph.get_edge_dictionary()
-    True
-
 Finally, we also compare the labels of the nodes and the edges of the two objects.
 
 .. code-block:: python
@@ -363,6 +356,11 @@ Finally, we also compare the labels of the nodes and the edges of the two object
     True
 
 Above, we showed that the adjacency matrices of the two objects are equal to each other. The same does not hold for their edge dictionaries (i.e., :code:`edge_dictionary`) since the adjacency matrix contains no information about the names of the nodes. Note that these names have to be instances of some **sortable** datatype such that indexing can be performed.
+
+.. code-block:: python
+
+    >>> adj_graph.get_edge_dictionary() == edge_dict_graph.get_edge_dictionary()
+    False
 
 .. note::
     The fourth attribute of the constructor of the :code:`grakel.Graph` class (i.e., :code:`graph_format`) corresponds to the format into which the graph object will be stored. The default value of this attribute is :code:`"auto"` which maintains the format that is passed on to the constructor. This attribute can also take the values :code:`"adjacency"`, :code:`"dictionary"`, and :code:`all`. The last value ensures that the :code:`grakel.Graph` instance will contain both representations and their corresponding node and edge labels. Note that the :code:`get_adjacency_matrix` and :code:`get_edge_dictionary` methods create and return the corresponding graph representation if it does not exist. On the other hand, the :code:`get_labels` method will modify the graph format if the labels are not in the proper format and a warning will also be issued. Note that the user can set the :code:`graph_format` attribute to some value later on as follows.

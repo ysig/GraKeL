@@ -131,6 +131,8 @@ class GraphKernel(BaseEstimator, TransformerMixin):
 
                     + (**o**) "sampling" : [dict] or **None**
 
+                    + (**o**) "connected_only" : [bool]
+
                 - "multiscale_laplacian" or "ML"
                     + (**o**) "L" : [int] > 0
 
@@ -579,4 +581,4 @@ class GraphKernel(BaseEstimator, TransformerMixin):
                 self._initialized[key] = False
 
         # Set parameters
-        super(GraphKernel, self).set_params(**params)
+        return super(GraphKernel, self).set_params(**params)

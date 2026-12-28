@@ -255,6 +255,10 @@ def distribute_samples(n, subsets_size_range, n_samples):
 
     # Distribute samples to subset groups
     maxd = min(max_ss, n)
+    if maxd < min_ss:
+        # no subset is that small
+        return dict()
+
     w = np.array([binomial(n, k) for k in range(min_ss, maxd+1)], dtype=float)
     w = w / np.sum(w)
 

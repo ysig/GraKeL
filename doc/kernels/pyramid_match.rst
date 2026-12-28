@@ -9,6 +9,7 @@ The kernel can handle both unlabeled graphs and graphs that contains discrete no
 
 The pyramid match graph kernel first embedds the vertices of each graph into a low-dimensional vector space using the eigenvectors of the :math:`d` largest in magnitude eigenvalues of the adjacency matrix of the graph.
 Since the signs of these eigenvectors are arbitrary, it replaces all their components by their absolute values.
+If one of these eigenvalues is repeated, its eigenvectors are not unique, and the embedding also depends on the order of the vertices.
 Each vertex is thus a point in the :math:`d`-dimensional unit hypercube.
 To find an approximate correspondence between the sets of vertices of two graphs, the kernel maps these points to multi-resolution histograms, and compares the emerging histograms with a weighted histogram intersection function.
 

@@ -16,10 +16,82 @@ Overview
 What's New
 ==========
 
+- Version **0.1.13**
+
+  + :code:`GraphletSampling` now handles directed graphs correctly, so its
+    kernel values change for them. The same graphlet was often taken for a
+    different one, depending on how its vertices were numbered. With the
+    default settings, it was also skipped unless one of its vertices could
+    reach all the others. Results for undirected graphs do not change.
+  + :code:`set_params` now returns the kernel, as in scikit-learn, and changes
+    apply to a fitted kernel as they do to a new one. Before, a new :code:`M`
+    was ignored by :code:`Propagation`, and :code:`RandomWalk` and
+    :code:`SubgraphMatching` could fail after a change.
+  + :code:`CoreFramework` ignored the :code:`min_core` given to its
+    constructor and always used all the cores. It now has an effect.
+  + The kernel values of :code:`PyramidMatch` change:
+
+    * The matches were added up once for every level of the pyramid, and not
+      once in total. Found and fixed by
+      `@Egbertjing <https://github.com/Egbertjing>`__
+      (`#149 <https://github.com/ysig/GraKeL/pull/149>`_).
+    * Graphs with one vertex more than the dimension :code:`d`, so 7 vertices
+      by default, were embedded with the wrong eigenvectors: the most negative
+      eigenvalue was dropped, and not the one that is smallest in magnitude.
+    * Some values were different in every run (about 8% of them on MUTAG),
+      because the eigenvectors depended on random numbers.
+    * Rounding errors decided the cell of a vertex on the boundary of two
+      cells. This is common in small graphs: for graphs with 5 or 6 vertices,
+      most of the values change.
+    * Graphs without edges, or without vertices, no longer fail.
+
+  + Vertices without edges now count in every kernel. If a graph is written as
+    a set of edges, only its labels show these vertices, and most kernels
+    ignored them. The kernel values of such graphs are now the same as for the
+    adjacency matrix. They change in most kernels, but not in
+    :code:`VertexHistogram`, :code:`EdgeHistogram`, :code:`ShortestPath`,
+    :code:`ShortestPathAttr`, :code:`GraphletSampling` with its default
+    settings, and :code:`WeisfeilerLehman` with one of these.
+
+    * A label now always adds its vertex to the graph, so the labels of
+      vertices that do not belong to it have to be left out.
+    * In a dataset without node labels, :code:`fetch_dataset` returns these
+      graphs as dictionaries from each node to its neighbors, because a set of
+      edges would not show all the nodes.
+
+  + The default method of :code:`RandomWalkLabeled` compared the two labels of
+    an edge in the wrong order, so the values were wrong for graphs with more
+    than one label (by up to 1.6% on MUTAG). For undirected graphs, they are
+    now the same as with :code:`method_type="baseline"`.
+  + A kernel no longer depends on the kernels that used the same :code:`Graph`
+    objects before. After :code:`ShortestPath`, for example,
+    :code:`WeisfeilerLehman` gave wrong values or failed, unless the vertices
+    were named 0, 1, 2 and so on: :code:`Graph.get_edge_dictionary` returned
+    positions instead of names if the graph also had an adjacency matrix.
+  + SciPy sparse matrices gave wrong values in :code:`GraphHopper`,
+    :code:`GraphletSampling`, :code:`MultiscaleLaplacian` and
+    :code:`RandomWalkLabeled`, and could fail in :code:`HadamardCode`,
+    :code:`Propagation`, :code:`RandomWalk` and :code:`SvmTheta`. They now give
+    the same values as arrays.
+  + :code:`WeisfeilerLehmanOptimalAssignment` with :code:`sparse=True` failed
+    when it transformed fewer graphs than it was fitted on, and gave wrong
+    values for as many or more.
+  + These no longer fail: vertices without edges in :code:`GraphHopper`, graphs
+    without edges in :code:`LovaszTheta` and in the kernels that need edge
+    labels, graphs with one vertex in :code:`SvmTheta`, :code:`Graph` objects
+    in :code:`HadamardCode`, and :code:`from grakel.kernels import *`.
+
 - Version **0.1.12**
 
+  .. note::
+
+     Python support is now **3.10 to 3.14**: wheels are built for 3.13 and
+     3.14 as well, and Python 3.9 is dropped. On 3.9, pip keeps installing
+     0.1.11. Building from source needs Cython 3.2 or newer.
+
   + A fixed-corpus numerical regression suite under :code:`tests/regression/`
-    freezes the kernel matrices of six kernels, captured from GraKeL 0.1.10.
+    freezes the kernel matrices of seven kernels, captured from GraKeL 0.1.10
+    (for :code:`GraphletSampling`, after the fixes below).
     :code:`RandomWalk` and :code:`RandomWalkLabeled` are deliberately absent:
     their behaviour differs between versions, so no single reference matrix
     represents them. In 0.1.10 the initialisation of :code:`self.mu_` in the
@@ -40,6 +112,48 @@ What's New
   + Fixed a label-conversion bug in :code:`Graph` that silently dropped edge
     labels when converting an adjacency-format graph with edge-only labels to
     the dictionary format.
+  + Refitting an estimator no longer reuses state from its previous fit
+    (`#138 <https://github.com/ysig/GraKeL/pull/138>`_). With
+    :code:`normalize=True`, :code:`transform` after a second :code:`fit`
+    normalized against the diagonal of the first training set: a shape error
+    when the two training sets differ in size, and silently wrong values when
+    they have the same size. :code:`ShortestPath`, :code:`GraphletSampling`
+    and :code:`NeighborhoodSubgraphPairwiseDistance` carried their own
+    feature caches across a refit in the same way, and :code:`OddSth` crashed
+    in a normalized :code:`transform` that followed :code:`fit` rather than
+    :code:`fit_transform`.
+  + :code:`RandomWalk` with the default :code:`method_type="fast"` no longer
+    fails for the exponential kernel or for a finite :code:`p` (`#140
+    <https://github.com/ysig/GraKeL/pull/140>`_). It returned a 1x1 array
+    instead of a number, which recent numpy refuses to store in the kernel
+    matrix (:code:`ValueError: setting an array element with a sequence`).
+  + :code:`GraphletSampling` was checked against the original paper,
+    `Shervashidze et al. (2009)
+    <https://proceedings.mlr.press/v5/shervashidze09a.html>`_, and corrected,
+    so **its kernel values change**:
+
+    * Graphlets were counted wrongly. Every graphlet type already seen in an
+      earlier graph was counted once too often, and with the default
+      :code:`sampling=None` some connected subgraphs were skipped, depending
+      on how the vertices were numbered. Both errors were spotted by
+      `@Egbertjing <https://github.com/Egbertjing>`__, who also fixed the
+      first one (`#143 <https://github.com/ysig/GraKeL/pull/143>`_). Accuracies
+      can change as well: on MUTAG, with normalized kernels and :code:`k=4`,
+      the errors had raised the accuracy from 67% to 76%, where the paper
+      reports 69%.
+    * With :code:`epsilon` and :code:`delta`, it drew 2 to 5 times fewer
+      samples than the bound in the paper requires for :code:`k` up to 5, and
+      fewer still for larger :code:`k`. It now draws as many as required, which
+      is slower by the same factor. Set :code:`n_samples` to choose the number
+      yourself.
+    * The new option :code:`connected_only=False` counts all graphlets of size
+      :code:`k`, as in the paper, and not only the connected ones. The default
+      still counts only the connected ones.
+    * With :code:`sampling=None`, a fitted kernel can now be pickled. Changing
+      :code:`k` with :code:`set_params` after a fit is no longer ignored.
+
+  + The test suite moved from :code:`grakel/tests` to :code:`tests/` at the
+    root of the repository, so it no longer ships inside the package.
 
 - Version **0.1.11**
 
@@ -47,7 +161,7 @@ What's New
 
      From this release onwards **GraKeL is Python 3 only**. The last release
      that carried any Python 2 support was 0.1.10; if you are still on Python
-     2, pin ``grakel<=0.1.10``. Supported versions are 3.10 to 3.14.
+     2, pin ``grakel<=0.1.10``. Supported versions are 3.9 to 3.12.
 
   + The Python 2 compatibility layer is gone: :code:`six` and :code:`future`
     are no longer dependencies, the :code:`__future__` imports and the
@@ -61,7 +175,7 @@ What's New
     and shortest-path kernels on an empty queue.
   + :code:`setup.py` no longer imports :code:`distutils`, which was dropped
     from the standard library in 3.12.
-  + Python support is now **3.10 to 3.14**; wheels are built for all of them on
+  + Python support is now **3.9 to 3.12**; wheels are built for all of them on
     Linux, macOS and Windows. Python 2 is gone from CI, the docs and the conda
     recipe.
   + Dependency minimums raised to the first versions supporting 3.9: numpy
@@ -188,6 +302,8 @@ A collection of all classes and functions important for the use and understandin
 ================
 Acknowledgements
 ================
+
+We would like to thank `@Egbertjing <https://github.com/Egbertjing>`__ for spotting the errors in the graphlet counts of :code:`GraphletSampling`, and for contributing a fix.
 
 We would like to thank `@SneachChea <https://github.com/SneachChea>`_ for a round of tooling, CI, and docs modernization.
 

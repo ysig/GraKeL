@@ -1,10 +1,16 @@
 """Tests for the Graph class."""
 # Author: Ioannis Siglidis <y.siglidis@gmail.com>
 # License: BSD 3 clause
+import pickle
+
 import numpy as np
 import numpy.testing as npt
 
+from scipy.sparse import csr_matrix
+
 from grakel.graph import Graph
+
+import pytest
 
 global verbose
 
@@ -154,7 +160,95 @@ def test_graph_repr():
                      sorted(map(str, gd.get_edges('dictionary'))))
 
 
+def test_graph_isolated_vertices():
+    """A labelled vertex without edges is a vertex, however the edges are written."""
+    labels = {'b': 1, 'd': 2, 'a': 3, 'c': 4}
+    neighbors = {'b': {'d': 1.}, 'd': {'b': 1.}}
+
+    for edges in ({('b', 'd'), ('d', 'b')},
+                  [('b', 'd'), ('d', 'b')],
+                  {('b', 'd'): 1., ('d', 'b'): 1.},
+                  {'b': ['d'], 'd': ['b']},
+                  neighbors):
+        for graph_format in ('auto', 'dictionary', 'adjacency', 'all'):
+            g = Graph(edges, labels, graph_format=graph_format)
+            assert g.nv() == 4
+
+            # vertices are sorted: a, b, c, d
+            A = np.zeros((4, 4))
+            A[1, 3] = A[3, 1] = 1.
+            npt.assert_array_equal(g.get_adjacency_matrix(), A)
+            assert g.get_labels(purpose='adjacency') == {0: 3, 1: 1, 2: 4, 3: 2}
+
+        g = Graph(edges, labels)
+        assert g.get_vertices(purpose='dictionary') == set(labels)
+        assert g.get_edge_dictionary() == {'a': {}, 'b': {'d': 1.}, 'c': {}, 'd': {'b': 1.}}
+
+    # The dictionary of the user stays as it was
+    assert neighbors == {'b': {'d': 1.}, 'd': {'b': 1.}}
+
+    # A vertex may also be listed without a label
+    assert Graph({'b': ['d'], 'd': ['b'], 'a': []}).nv() == 3
+
+
+def test_graph_no_edges():
+    """A graph without edges is only missing the labels of its vertices, if any."""
+    for edges in (set(), list(), dict(), {0: [], 1: []}, {0: {}, 1: {}}, np.zeros((2, 2))):
+        g = Graph(edges, {0: 'a', 1: 'b'})
+        for purpose in ('adjacency', 'dictionary'):
+            assert g.get_labels(purpose=purpose) == {0: 'a', 1: 'b'}
+            assert g.get_labels(purpose=purpose, label_type='edge') == {}
+        npt.assert_array_equal(g.get_adjacency_matrix(), np.zeros((2, 2)))
+
+    # The labels of existing edges can be missing
+    g = Graph({(0, 1), (1, 0)}, {0: 'a', 1: 'b'})
+    for purpose in ('adjacency', 'dictionary'):
+        assert g.get_labels(purpose=purpose, label_type='edge', return_none=True) is None
+        with pytest.raises(ValueError):
+            g.get_labels(purpose=purpose, label_type='edge')
+
+
+def test_graph_both_formats():
+    """In both formats, the edge dictionary has the vertices that the labels have."""
+    edges, labels = {('b', 'd'): 1., ('d', 'b'): 2.}, {'b': 1, 'd': 2, 'a': 3}
+
+    for g in (Graph(edges, labels, graph_format='all'), Graph(edges, labels)):
+        g.desired_format('adjacency')
+        assert g.get_edge_dictionary() == {'a': {}, 'b': {'d': 1.}, 'd': {'b': 2.}}
+        assert g.get_labels(purpose='dictionary') == labels
+
+        # A graph from a pickle has both formats as well
+        g = pickle.loads(pickle.dumps(g))
+        g.desired_format('all')
+        assert g.get_edge_dictionary() == {'a': {}, 'b': {'d': 1.}, 'd': {'b': 2.}}
+        npt.assert_array_equal(g.get_adjacency_matrix(), [[0, 0, 0], [0, 0, 1], [0, 2, 0]])
+
+
+def test_graph_sparse_matrix():
+    """A sparse matrix has to become an array: products of a np.matrix are different."""
+    A = np.array([[0, 1, 1], [1, 0, 0], [1, 0, 0]])
+    B = Graph(csr_matrix(A)).get_adjacency_matrix()
+    assert type(B) is np.ndarray
+    npt.assert_array_equal(B, A)
+
+
+def test_subgraph_edge_labels():
+    """A subgraph keeps the labels of its edges in either format."""
+    edge_labels = {(0, 1): 'p', (1, 0): 'p', (1, 2): 'q', (2, 1): 'q'}
+    A = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])
+
+    for g, purpose in ((Graph(set(edge_labels), {0: 'a', 1: 'b', 2: 'c'}, edge_labels), 'dictionary'),
+                       (Graph(A, {0: 'a', 1: 'b', 2: 'c'}, edge_labels), 'adjacency')):
+        labels = g.get_subgraph([1, 2]).get_labels(purpose=purpose, label_type='edge')
+        assert sorted(labels.values()) == ['q', 'q']
+
+
 if __name__ == '__main__':
     test_graph_adjacency()
     test_graph_edge_dictionary()
     test_graph_repr()
+    test_graph_isolated_vertices()
+    test_graph_no_edges()
+    test_graph_both_formats()
+    test_graph_sparse_matrix()
+    test_subgraph_edge_labels()

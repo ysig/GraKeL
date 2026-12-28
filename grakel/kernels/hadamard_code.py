@@ -160,7 +160,7 @@ class HadamardCode(Kernel):
                             x = Graph(x[0], x[1], {}, graph_format=self._graph_format)
                             extra = tuple()
                 elif type(x) is Graph:
-                    el = x.get_labels(purpose=self._graph_format, label_type="edge", return_none=True)
+                    el = x.get_labels(purpose='any', label_type="edge", return_none=True)
                     if el is None:
                         extra = tuple()
                     else:
@@ -173,7 +173,8 @@ class HadamardCode(Kernel):
 
                 label = x.get_labels(purpose='any')
                 inp.append((x.get_graph_object(), extra))
-                neighbors.append(x.get_edge_dictionary())
+                neighbors.append({v: x.neighbors(v, purpose='any')
+                                  for v in x.get_vertices(purpose='any')})
                 labels.append(label)
                 for v in set(label.values()):
                     if v not in labels_enum:

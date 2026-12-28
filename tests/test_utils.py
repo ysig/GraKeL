@@ -7,6 +7,7 @@ import os
 from warnings import warn
 from numpy import arange
 from numpy.random import RandomState
+from grakel import Graph
 from grakel import graph_from_pandas
 from grakel import graph_from_networkx
 from grakel import networkx_from_graph
@@ -17,6 +18,7 @@ from grakel import ShortestPath
 from grakel import WeisfeilerLehman
 from grakel import VertexHistogram
 from grakel.datasets import fetch_dataset
+from grakel.datasets.base import dataset_metadata
 from grakel.datasets.base import read_data
 
 global verbose
@@ -274,6 +276,37 @@ def test_KM_Kfold():
     cross_validate_Kfold_SVM(K, y,
                              n_iter=n_iter, n_splits=n_splits, C_grid=C_grid,
                              random_state=rs, scoring=scoring, fold_reduce=None)
+
+
+def test_read_data_isolated_nodes(tmp_path, monkeypatch):
+    """The nodes of a dataset are those of its indicator file, with or without edges."""
+    # Node 3 has no edges, node 4 is all there is of the second graph, and the
+    # only edge of node 5 leads to itself.
+    path = tmp_path / 'TINY'
+    path.mkdir()
+    (path / 'TINY_graph_indicator.txt').write_text('1\n1\n1\n2\n3\n')
+    (path / 'TINY_A.txt').write_text('1, 2\n2, 1\n5, 5\n')
+    (path / 'TINY_graph_labels.txt').write_text('1\n-1\n1\n')
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setitem(dataset_metadata, 'TINY', {})
+
+    def nodes(**kwargs):
+        lists = [Graph(*g) for g in read_data('TINY', **kwargs).data]
+        graphs = read_data('TINY', as_graphs=True, **kwargs).data
+        found, same = ([g.get_vertices(purpose='dictionary') for g in gs] for gs in (lists, graphs))
+        assert found == same
+        assert [len(g.get_adjacency_matrix()) for g in graphs] == [len(v) for v in found]
+        return found
+
+    assert nodes() == [{1, 2, 3}, {4}, {5}]
+    assert nodes(produce_labels_nodes=True) == [{1, 2, 3}, {4}, {5}]
+    labels = [labels for _, labels, _ in read_data('TINY', produce_labels_nodes=True).data]
+    assert labels == [{1: 1, 2: 1, 3: 0}, {4: 0}, {5: 0}]
+
+    (path / 'TINY_node_labels.txt').write_text('7\n8\n9\n7\n8\n')
+    assert nodes() == [{1, 2, 3}, {4}, {5}]
+    # Graphs are sets of edges, unless that would hide a node
+    assert [type(edges) for edges, _, _ in read_data('TINY').data] == [set, set, set]
 
 
 def test_torch_geometric():

@@ -228,8 +228,8 @@ class RandomWalk(Kernel):
                                       ' on index: '+str(idx))
                         continue
                     else:
-                        A = Graph(x[0], {}, {},
-                                  self._graph_format).get_adjacency_matrix()
+                        # the labels only tell which vertices have no edges
+                        A = Graph(*x[:2]).get_adjacency_matrix()
                 elif type(x) is Graph:
                     A = x.get_adjacency_matrix()
                 else:
@@ -319,7 +319,7 @@ class RandomWalk(Kernel):
             else:
                 # Exponential
                 S = np.diagflat(np.exp(self._lamda*Dij))
-            return ff.dot(S).dot(ff.T)
+            return ff.dot(S).dot(ff.T).item()
         else:
             # Random Walk
             # Conjugate Gradient Method as presented in
@@ -528,7 +528,9 @@ class RandomWalkLabeled(RandomWalk):
                     y = 0
                     xm = x.reshape((xs, ys), order='F')
                     for Ax, Ay in AxAy:
-                        y += np.reshape(multi_dot((Ax, xm, Ay)), (mn,), order='F')
+                        # (Ay kron Ax) vec(xm) = vec(Ax xm Ay^T). Between two
+                        # different labels, Ay is not symmetric.
+                        y += np.reshape(multi_dot((Ax, xm, Ay.T)), (mn,), order='F')
                     return x - self._lamda * y
             else:
                 def lsf(x, lamda):

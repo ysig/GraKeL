@@ -134,7 +134,8 @@ class SvmTheta(Kernel):
                                       'on index: '+str(idx))
                         continue
                     else:
-                        x = Graph(x[0], {}, {}, self._graph_format)
+                        # the labels only tell which vertices have no edges
+                        x = Graph(*x[:2])
                 elif type(x) is not Graph:
                     raise TypeError('each element of X must be either a ' +
                                     'graph or an iterable with at least 1 ' +

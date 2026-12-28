@@ -29,7 +29,6 @@ from grakel.kernels.weisfeiler_lehman_optimal_assignment import WeisfeilerLehman
 from grakel.kernels.wasserstein_weisfeiler_lehman import WassersteinWeisfeilerLehman
 
 __all__ = [
-    "default_executor",
     "Kernel",
     "GraphletSampling",
     "RandomWalk",

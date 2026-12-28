@@ -19,7 +19,8 @@ def _report(perm, args):
     if reporter_func:
         p = {}
         for (index,image) in enumerate(perm):
-            p[bliss_map_inv[index]] = bliss_map_inv[image]
+            if index in bliss_map_inv:
+                p[bliss_map_inv[index]] = bliss_map_inv[image]
         reporter_func(p, reporter_args)
 
 
@@ -45,7 +46,7 @@ class Graph:
             return str(self.name) < str(other.name)
 
     """
-    The class for undirected graphs.
+    The class for graphs. An edge added in one direction only is directed.
     """
     def __init__(self, *args):
         """
@@ -207,11 +208,20 @@ class Graph:
         for v,vertex in self._vertices.items():
             bliss_map[v] = intpybliss.add_vertex(g, vertex.color)
             bliss_map_inv[bliss_map[v]] = v
+        # Bliss ignores the direction of edges, so go from the tail to the head
+        # of a one-way edge through two extra vertices, with their own colors.
+        # Those colors come last, and so do the extra vertices in a labeling.
+        color = 1 + max([v.color for v in self._vertices.values()], default=0)
         for name,vertex in self._vertices.items():
             for neighbour in vertex.edges:
-                intpybliss.add_edge(g,
-                                    bliss_map[name],
-                                    bliss_map[neighbour.name])
+                tail, head = bliss_map[name], bliss_map[neighbour.name]
+                if vertex not in neighbour.edges:
+                    v1 = intpybliss.add_vertex(g, color)
+                    v2 = intpybliss.add_vertex(g, color + 1)
+                    intpybliss.add_edge(g, tail, v1)
+                    intpybliss.add_edge(g, v1, v2)
+                    tail = v2
+                intpybliss.add_edge(g, tail, head)
         return (g,bliss_map,bliss_map_inv)
 
     def find_automorphisms(self,
@@ -253,7 +263,8 @@ class Graph:
         assert type(cl) is list
         canlab = {}
         for (index,image) in enumerate(cl):
-            canlab[bliss_map_inv[index]] = image
+            if index in bliss_map_inv:
+                canlab[bliss_map_inv[index]] = image
         return canlab
 
     def relabel(self, lab):

@@ -108,6 +108,15 @@ class Kernel(BaseEstimator, TransformerMixin):
         self._is_transformed = False
         self._method_calling = 1
 
+        # Drop caches left by a previous fit: with normalize=True,
+        # transform() would otherwise normalize a new dataset against the
+        # diagonal of the old one, which either crashes on a shape mismatch
+        # or silently produces wrong values when the sizes happen to match.
+        if hasattr(self, "_X_diag"):
+            del self._X_diag
+        if hasattr(self, "_Y"):
+            del self._Y
+
         # Parameter initialization
         self.initialize()
 
@@ -416,21 +425,15 @@ class Kernel(BaseEstimator, TransformerMixin):
 
     def set_params(self, **params):
         """Call the parent method."""
-        if len(self._initialized):
+        if len(params):
             # Copy the parameters
             params = copy.deepcopy(params)
 
-            # Iterate over the parameters
-            for key, value in params.items():
-                key, delim, sub_key = key.partition('__')
-                if delim:
-                    if sub_key in self._initialized:
-                        self._initialized[sub_key] = False
-                elif key in self._initialized:
-                    self._initialized[key] = False
+            # Parameters depend on each other: initialize all of them again
+            self._initialized = dict.fromkeys(self._initialized, False)
 
         # Set parameters
-        super(Kernel, self).set_params(**params)
+        return super(Kernel, self).set_params(**params)
 
 
 def indexes(n_jobs, nsamples):
