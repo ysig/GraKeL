@@ -1,7 +1,7 @@
 """The base file for loading default datasets."""
 
 import os
-import shutil
+import tempfile
 import zipfile
 import ssl
 
@@ -139,7 +139,8 @@ def read_data(
         prefer_attr_edges=False,
         produce_labels_nodes=False,
         as_graphs=False,
-        is_symmetric=symmetric_dataset):
+        is_symmetric=symmetric_dataset,
+        folder="."):
     """Create a dataset iterable for GraphKernel.
 
     Parameters
@@ -169,6 +170,10 @@ def read_data(
     is_symmetric : bool, default=False
         Defines if the graph data describe a symmetric graph.
 
+    folder : str, default="."
+        Where to find the folder of the dataset, which has the same name as
+        the dataset. By default, this is the working directory.
+
     Returns
     -------
     Gs : iterable
@@ -182,15 +187,14 @@ def read_data(
         of the `Gs` iterable. Useful for classification.
 
     """
-    indicator_path = "./"+str(name)+"/"+str(name)+"_graph_indicator.txt"
-    edges_path = "./" + str(name) + "/" + str(name) + "_A.txt"
-    node_labels_path = "./" + str(name) + "/" + str(name) + "_node_labels.txt"
-    node_attributes_path = "./"+str(name)+"/"+str(name)+"_node_attributes.txt"
-    edge_labels_path = "./" + str(name) + "/" + str(name) + "_edge_labels.txt"
-    edge_attributes_path = \
-        "./" + str(name) + "/" + str(name) + "_edge_attributes.txt"
-    graph_classes_path = \
-        "./" + str(name) + "/" + str(name) + "_graph_labels.txt"
+    path = os.path.join(folder, str(name), str(name))
+    indicator_path = path + "_graph_indicator.txt"
+    edges_path = path + "_A.txt"
+    node_labels_path = path + "_node_labels.txt"
+    node_attributes_path = path + "_node_attributes.txt"
+    edge_labels_path = path + "_edge_labels.txt"
+    edge_attributes_path = path + "_edge_attributes.txt"
+    graph_classes_path = path + "_graph_labels.txt"
 
     # node graph correspondence
     ngc = dict()
@@ -308,7 +312,7 @@ def read_data(
         return Bunch(data=Gs)
 
 
-def _download_zip(url, output_name):
+def _download_zip(url, output_name, folder):
     """Download a file from a requested url and store locally.
 
     Parameters
@@ -317,15 +321,19 @@ def _download_zip(url, output_name):
         The url from where the file will be downloaded.
 
     output_name : str
-        The name of the file in the local directory.
+        The name of the file in the local directory, without its extension.
+
+    folder : str
+        The local directory.
 
     Returns
     -------
-    None.
+    filename : str
+        The path of the file.
 
     """
     ctx = ssl.create_default_context(ssl.Purpose.SERVER_AUTH)
-    filename = output_name + ".zip"
+    filename = os.path.join(folder, output_name + ".zip")
     try:
         data_url = urlopen(url, context=ctx)
     except HTTPError as e:
@@ -334,13 +342,9 @@ def _download_zip(url, output_name):
         raise
 
     # Store Zip File
-    try:
-        with open(filename, 'w+b') as zip_file:
-            copyfileobj(data_url, zip_file)
-    except Exception:
-        os.remove(filename)
-        raise
-    data_url.close()
+    with data_url, open(filename, 'wb') as zip_file:
+        copyfileobj(data_url, zip_file)
+    return filename
 
 
 def fetch_dataset(
@@ -356,6 +360,9 @@ def fetch_dataset(
     """Access a large collection of benchmark datasets from TU Dortmund :cite:`KKMMN2016`.
 
     For more info visit: :xref:`gd`
+
+    Several processes can load the same dataset at the same time. If it is not
+    stored yet, each of them downloads it.
 
     Parameters
     ----------
@@ -408,52 +415,54 @@ def fetch_dataset(
         if data_home is None:
             data_home = os.path.join(os.path.expanduser("~"), 'grakel_data')
 
-        exists = os.path.isdir(data_home)
-        missing = not os.path.exists(os.path.join(data_home, name + ".zip"))
-        cwd = os.getcwd()
+        stored = os.path.join(data_home, name + ".zip")
+        missing = not os.path.exists(stored)
 
         if missing:
-            if download_if_missing:
-                if not exists:
-                    if verbose:
-                        print("Initializing folder at", str(data_home))
-                    os.makedirs(data_home)
-                os.chdir(data_home)
-                if verbose:
-                    print("Downloading dataset for", name + "..")
-                _download_zip(dataset_metadata[name]["link"], name)
-            else:
+            if not download_if_missing:
                 raise IOError('Dataset ' + name +
                               ' was not found on ' + str(data_home))
-        else:
-            # move to the general data directory
-            os.chdir(data_home)
+            if verbose and not os.path.isdir(data_home):
+                print("Initializing folder at", str(data_home))
+            os.makedirs(data_home, exist_ok=True)
 
-        with zipfile.ZipFile(str(name) + '.zip', "r") as zip_ref:
+        # Another process may load the same dataset at the same time, so this
+        # call downloads and extracts the files in a folder of its own.
+        with tempfile.TemporaryDirectory(prefix=name + "-", dir=data_home) as folder:
+            zip_path = stored
+            if missing:
+                if verbose:
+                    print("Downloading dataset for", name + "..")
+                zip_path = _download_zip(dataset_metadata[name]["link"], name, folder)
+
+            with zipfile.ZipFile(zip_path, "r") as zip_ref:
+                if verbose:
+                    print("Extracting dataset ", str(name) + "..")
+                zip_ref.extractall(folder)
+
+            if missing:
+                # The download is complete: from now on, others can use it.
+                try:
+                    os.rename(zip_path, stored)
+                except FileExistsError:
+                    # Only on Windows: another process was faster, and its
+                    # file is the same dataset.
+                    pass
+
             if verbose:
-                print("Extracting dataset ", str(name) + "..")
-            zip_ref.extractall()
+                print("Parsing dataset ", str(name) + "..")
 
-        if verbose:
-            print("Parsing dataset ", str(name) + "..")
-
-        data = read_data(name,
-                         with_classes=with_classes,
-                         prefer_attr_nodes=prefer_attr_nodes,
-                         prefer_attr_edges=prefer_attr_edges,
-                         produce_labels_nodes=produce_labels_nodes,
-                         is_symmetric=symmetric_dataset,
-                         as_graphs=as_graphs)
-        if verbose:
-            print("Parse was succesful..")
-
-        if verbose:
-            print("Deleting unzipped dataset files..")
-        shutil.rmtree(str(name))
-
-        if verbose:
-            print("Going back to the original directory..")
-        os.chdir(cwd)
+            data = read_data(name,
+                             with_classes=with_classes,
+                             prefer_attr_nodes=prefer_attr_nodes,
+                             prefer_attr_edges=prefer_attr_edges,
+                             produce_labels_nodes=produce_labels_nodes,
+                             is_symmetric=symmetric_dataset,
+                             as_graphs=as_graphs,
+                             folder=folder)
+            if verbose:
+                print("Parse was succesful..")
+                print("Deleting unzipped dataset files..")
 
         return data
     else:
