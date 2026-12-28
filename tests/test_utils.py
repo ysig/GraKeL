@@ -305,8 +305,75 @@ def test_read_data_isolated_nodes(tmp_path, monkeypatch):
 
     (path / 'TINY_node_labels.txt').write_text('7\n8\n9\n7\n8\n')
     assert nodes() == [{1, 2, 3}, {4}, {5}]
+    assert [labels for _, labels, _ in read_data('TINY').data] == [{1: 7, 2: 8, 3: 9}, {4: 7}, {5: 8}]
     # Graphs are sets of edges, unless that would hide a node
     assert [type(edges) for edges, _, _ in read_data('TINY').data] == [set, set, set]
+
+
+def test_read_data_two_labels(monkeypatch):
+    """The nodes of Cuneiform have two labels, and every combination of them is one label."""
+    monkeypatch.chdir(os.path.join(os.path.dirname(__file__), 'data'))
+    with open('Cuneiform/Cuneiform_node_labels.txt') as f:
+        pairs = [tuple(map(int, line.split(','))) for line in f]
+    graphs = read_data('Cuneiform', with_classes=False).data
+    labels = {i: label for _, node_labels, _ in graphs for i, label in node_labels.items()}
+    assert labels == {i: 3 * vertex + glyph for i, (vertex, glyph) in enumerate(pairs, 1)}
+    assert len(set(labels.values())) == len(set(pairs)) == 12
+
+
+def test_read_data_no_final_newline(tmp_path, monkeypatch):
+    """The last line of a file counts in full, even if it does not end with a new line."""
+    # Ten graphs with two nodes and one edge each
+    nodes = range(1, 21)
+    lines = {
+        'graph_indicator': [(n + 1) // 2 for n in nodes],
+        'A': ['%d, %d' % (n, n + 1 if n % 2 else n - 1) for n in nodes],
+        'graph_labels': range(11, 21),
+        'node_labels': [100 + n for n in nodes],
+        'edge_labels': [200 + n for n in nodes],
+        'node_attributes': ['%d.25, %d.75' % (n, n) for n in nodes],
+        'edge_attributes': ['%d.25, %d.75' % (n, n) for n in nodes],
+    }
+    path = tmp_path / 'TINY'
+    path.mkdir()
+    for name, values in lines.items():
+        (path / ('TINY_%s.txt' % name)).write_text('\n'.join(map(str, values)))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setitem(dataset_metadata, 'TINY', {})
+
+    labels = read_data('TINY')
+    assert [len(labels.data), list(labels.target)] == [10, list(range(11, 21))]
+    edges = {(19, 20), (20, 19)}
+    assert labels.data[-1] == [edges, {19: 119, 20: 120}, {(19, 20): 219, (20, 19): 220}]
+    attributes = read_data('TINY', prefer_attr_nodes=True, prefer_attr_edges=True)
+    first, last = [19.25, 19.75], [20.25, 20.75]
+    assert attributes.data[-1] == [edges, {19: first, 20: last}, {(19, 20): first, (20, 19): last}]
+
+
+def test_read_data_graphs_without_nodes(tmp_path, monkeypatch):
+    """Graphs without nodes are left out together with their classes, as many of them in Fingerprint."""
+    # Graphs 1, 3 and 5 are only in the file of the classes
+    path = tmp_path / 'TINY'
+    path.mkdir()
+    (path / 'TINY_graph_indicator.txt').write_text('2\n4\n4\n')
+    (path / 'TINY_A.txt').write_text('2, 3\n3, 2\n')
+    (path / 'TINY_graph_labels.txt').write_text('6\n7\n8\n9\n10\n')
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setitem(dataset_metadata, 'TINY', {})
+
+    graphs = read_data('TINY')
+    assert graphs.data == [[{1: []}, {}, {}], [{(2, 3), (3, 2)}, {}, {}]]
+    assert list(graphs.target) == [7, 9]
+    degrees = read_data('TINY', produce_labels_nodes=True, as_graphs=True)
+    assert [g.get_labels(purpose='any') for g in degrees.data] == [{1: 0}, {2: 1, 3: 1}]
+    assert list(degrees.target) == [7, 9]
+
+
+def test_dataset_links():
+    """The link of a dataset leads to a zip file with exactly the name of the dataset."""
+    site = 'https://www.chrsmrrs.com/graphkerneldatasets/'
+    links = {name: info['link'] for name, info in dataset_metadata.items()}
+    assert links == {name: site + name + '.zip' for name in dataset_metadata}
 
 
 def test_torch_geometric():
