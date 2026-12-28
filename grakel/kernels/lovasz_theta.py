@@ -188,7 +188,8 @@ class LovaszTheta(Kernel):
                                       'on index: '+str(idx))
                         continue
                     else:
-                        x = Graph(x[0], {}, {}, self._graph_format)
+                        # the labels only tell which vertices have no edges
+                        x = Graph(*x[:2])
                 elif type(x) is not Graph:
                     raise TypeError('each element of X must be either a ' +
                                     'graph or an iterable with at least 1 ' +
@@ -296,22 +297,19 @@ def _calculate_lovasz_embeddings_(A):
         of the primal optimization program.
 
     """
-    if A.shape[0] == 1:
-        return 1.0
-    else:
-        tf_adjm = (np.abs(A) <= min_weight)
-        np.fill_diagonal(tf_adjm, False)
-        i_list, j_list = np.nonzero(np.triu(tf_adjm.astype(int), k=1))
+    tf_adjm = (np.abs(A) <= min_weight)
+    np.fill_diagonal(tf_adjm, False)
+    i_list, j_list = np.nonzero(np.triu(tf_adjm.astype(int), k=1))
 
-        nv = A.shape[0]
-        ne = len(i_list)
+    nv = A.shape[0]
+    ne = len(i_list)
 
-        x_list = list()
-        e_list = list()
-        for (e, (i, j)) in enumerate(zip(i_list, j_list)):
+    x_list = list()
+    e_list = list()
+    for (e, (i, j)) in enumerate(zip(i_list, j_list)):
+        e_list.append(int(e)), x_list.append(int(i*nv+j))
+        if tf_adjm[i, j]:
             e_list.append(int(e)), x_list.append(int(i*nv+j))
-            if tf_adjm[i, j]:
-                e_list.append(int(e)), x_list.append(int(i*nv+j))
 
     # Add on the last row, diagonal elements
     e_list = e_list+(nv*[ne])
@@ -360,9 +358,10 @@ def _calculate_lovasz_labelling_(X, t, d):
     try:
         V = cholesky(X)
     except LinAlgError:
+        # X is zero for a graph without edges
         x = X.diagonal()
         x.setflags(write=True)
-        x += 2*abs(eigvalsh(X, lower=False, subset_by_index=(0, 0))[0])
+        x += 2*abs(eigvalsh(X, lower=False, subset_by_index=(0, 0))[0]) + np.finfo(float).eps
         V = cholesky(X)
 
     V = pad(V, [(0, d-n), (0, 0)], mode='constant', constant_values=0)
