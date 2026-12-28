@@ -2,6 +2,11 @@
 
 ODD-STh Kernel
 ==============
+
+.. important::
+    The paper that defines this kernel and the program that its authors published do not count in the same way.
+    GraKeL does what the program does. See `The paper and the program of its authors`_ for the difference, an example and links to both.
+
 The ODD-STh kernel is a kernel between labeled graphs. Its approach derives from the idea of utilizing tree-based kernels, i.e. kernels that take as input graphs that are trees. Such kernels are in general more computationally efficient as trees are constrained to interesting properties.  
 The idea behind the ODD-STh kernel proposed in :cite:`Martino2012ATK`, has to do with decomposition of two graph to ordered DAGs and adding the kernel values between all pairs of DAGs of the original graphs as:
 
@@ -100,6 +105,63 @@ The Ordered Dag Decomposition - Sub-Tree :math:`h` (ODD-STh) kernel can be found
 .. autosummary::
 
    OddSth
+
+The paper and the program of its authors
+----------------------------------------
+
+**These two do not count in the same way, and GraKeL does what the program does.**
+
+* The paper: `Da San Martino, Navarin and Sperduti (SDM 2012) <https://doi.org/10.1137/1.9781611972825.84>`__, sections 5.5 and 7
+  (`free copy <https://www.math.unipd.it/~dasan/papers/a-tree-based-kernel-for-graphs-proceedings-SDM-2012.pdf>`__).
+* The program: `ODDSTGraphKernel.py <https://github.com/nickgentoo/scikit-learn-graph/blob/b2d3455513bdf7653efa535342d5d1bdf39a31a6/skgraph/kernel/ODDSTGraphKernel.py>`__
+  in `scikit-learn-graph <https://github.com/nickgentoo/scikit-learn-graph>`__, published by one of the authors.
+
+Both start a search from every vertex, once for every depth from 0 to :code:`h`.
+At some depth, a search has reached the whole graph, and a deeper one only finds the same trees again.
+The paper counts them again, for every depth up to :code:`h`.
+The program stops at the vertex that is farthest away, so it counts them only once.
+
+The smallest example is a graph with two connected vertices A and B, and :code:`h=3`. These are the searches that start at A:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Depth
+     - Finds
+     - The paper
+     - The program and GraKeL
+   * - 0
+     - A
+     - counts it
+     - count it
+   * - 1
+     - A--B
+     - counts it
+     - count it
+   * - 2
+     - A--B again
+     - counts it again
+     - have stopped
+   * - 3
+     - A--B again
+     - counts it again
+     - have stopped
+
+So the tree A--B counts three times in the paper, and once in the program and in GraKeL.
+The kernel value of this graph with itself is 50 with the paper's way of counting, and 10 in GraKeL.
+
+The two ways only differ if a search reaches the end of its graph before the depth :code:`h`.
+On MUTAG, for example, all values are the same up to :code:`h=3`.
+
+GraKeL follows the program for two reasons:
+
+* By default, :code:`h` has no limit. The paper's way of counting would then never end.
+* The values can be compared with those of the program. They are the same, up to rounding errors.
+
+The choice hardly changes the accuracy: it is 85.2% on MUTAG and 51.8% on ENZYMES, and 85.4% and 50.0% with the paper's way of counting.
+
+.. versionchanged:: 0.2.1
+   The kernel was corrected, so its values differ from those of earlier versions (see :doc:`What's New </index>`).
 
 Bibliography
 ------------

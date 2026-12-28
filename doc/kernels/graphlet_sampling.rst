@@ -46,7 +46,7 @@ The implementation below can compute the feature vectors in three ways:
   either given as :code:`n_samples`, or computed such that the estimated distribution is within
   :code:`epsilon` of the actual one with probability at least 1 - :code:`delta`.
 
-.. versionchanged:: 0.1.13
+.. versionchanged:: 0.2.1
    Directed graphs are handled correctly, so kernel values differ from those of earlier versions for them.
 
 .. versionchanged:: 0.1.12
@@ -58,6 +58,21 @@ The implementation below can compute the feature vectors in three ways:
 .. autosummary::
 
    GraphletSampling
+
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Shervashidze, Vishwanathan, Petri, Mehlhorn and Borgwardt (AISTATS 2009) <https://proceedings.mlr.press/v5/shervashidze09a.html>`__.
+* The program: the folder :code:`unlabeled` in the `MATLAB code of the authors <https://web.archive.org/web/20220929194452/https://ethz.ch/content/dam/ethz/special-interest/bsse/borgwardt-lab/Projects/GraphKernels/graph_kernels.zip>`__ (archived copy).
+
+GraKeL differs from both in two points:
+
+* **Directed graphs.** The paper and the program only treat undirected graphs. For directed ones, GraKeL follows the literature on directed graphlets.
+  Two of them are only the same if the directions of their edges agree as well, and a graphlet counts as connected if it is connected without the directions
+  (`Trpevski et al., 2016 <https://arxiv.org/abs/1603.05843>`__).
+  This gives 13 connected graphlets with 3 vertices and 199 with 4 (`Aparício et al., 2015 <https://arxiv.org/abs/1511.01964>`__), and GraKeL finds exactly these.
+* **Scale.** The paper and the program divide the counts of a graph by their sum (equation 2 of the paper). GraKeL uses the counts themselves (equation 1).
+  With :code:`normalize=True` this makes no difference.
 
 Bibliography
 ------------

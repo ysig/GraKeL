@@ -1,4 +1,4 @@
-.. _weisfeiler_lehman:
+.. _weisfeiler_lehman_optimal_assignment:
 
 Weisfeiler-Lehman Optimal Assignment
 ====================================
@@ -121,6 +121,18 @@ The above kernel is implemented below
 .. autosummary::
 
    WeisfeilerLehmanOptimalAssignment
+
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Kriege, Giscard and Wilson (NIPS 2016) <https://arxiv.org/abs/1606.01141>`__, equation 2 and theorem 2.
+* The program: `optimal_assignment_kernels <https://github.com/nlskrg/optimal_assignment_kernels>`__ in Java.
+
+They define the same kernel, and GraKeL computes this kernel too.
+The program can also use the labels of the edges. GraKeL ignores them, as the authors did in their experiments.
+
+.. versionchanged:: 0.2.1
+   With :code:`sparse=True`, :code:`transform` failed or gave wrong values in earlier versions.
 
 Bibliography
 ------------

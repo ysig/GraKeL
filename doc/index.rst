@@ -16,30 +16,41 @@ Overview
 What's New
 ==========
 
-- Version **0.1.13**
+- Version **0.2.1**
 
-  + New kernel: :code:`WassersteinWeisfeilerLehman` (WWL), from
+  .. important::
+
+     **Many kernel values change in this version, because errors were
+     corrected.** Do not compare them with those of earlier versions.
+     :ref:`upgrading` shows for every change what was wrong, what the paper
+     says, what the program of its authors does, where these two differ, and
+     which one GraKeL follows, with links to both.
+
+  .. note::
+
+     **How GraKeL is developed from now on.** We expect more of the library to
+     be optimized and maintained with AI. We will try to keep its quality as
+     high as we can, measured by the papers and the existing literature. We
+     will give less priority to readability than before, although the code
+     should stay readable. Our aim is a library that is fast and close to the
+     existing implementations.
+
+  **New kernel**
+
+  + :code:`WassersteinWeisfeilerLehman` (WWL), from
     `Togninalli et al. (2019) <https://arxiv.org/abs/1906.01277>`_. It compares
     the vertices of two graphs by optimal transport, for graphs with node
     labels or with node attributes: see
     :ref:`its page <wasserstein_weisfeiler_lehman>`. Contributed by
     `@SneachChea <https://github.com/SneachChea>`__
     (`#151 <https://github.com/ysig/GraKeL/pull/151>`_).
-  + :code:`GraphletSampling` now handles directed graphs correctly, so its
-    kernel values change for them. The same graphlet was often taken for a
-    different one, depending on how its vertices were numbered. With the
-    default settings, it was also skipped unless one of its vertices could
-    reach all the others. Results for undirected graphs do not change.
-  + :code:`set_params` now returns the kernel, as in scikit-learn, and changes
-    apply to a fitted kernel as they do to a new one. Before, a new :code:`M`
-    was ignored by :code:`Propagation`, and :code:`RandomWalk` and
-    :code:`SubgraphMatching` could fail after a change.
-  + :code:`CoreFramework` ignored the :code:`min_core` given to its
-    constructor and always used all the cores. It now has an effect.
-  + Several processes can now load the same dataset with :code:`fetch_dataset`
-    at the same time. Before, they deleted each other's files, and could read
-    a download that was not complete yet. A download that stops early is no
-    longer kept either, and the working directory no longer changes.
+
+    The function :code:`wwl` of the authors' program differs from their paper in
+    the last step. GraKeL follows the paper: see :ref:`the comparison
+    <wasserstein_weisfeiler_lehman>`.
+
+  **Corrected kernel values**
+
   + The kernel values of :code:`PyramidMatch` change:
 
     * The matches were added up once for every level of the pyramid, and not
@@ -55,6 +66,10 @@ What's New
       cells. This is common in small graphs: for graphs with 5 or 6 vertices,
       most of the values change.
     * Graphs without edges, or without vertices, no longer fail.
+
+    The paper and the program of its authors count the levels differently.
+    GraKeL follows the program, as before: see :ref:`the comparison
+    <pyramid_match>`.
 
   + The kernel values of :code:`OddSth` change. They now agree with the code of
     its authors, and no longer depend on the order of the graphs or of their
@@ -73,61 +88,9 @@ What's New
     * It is faster, needs far less memory for large graphs, and no longer fails
       in :code:`CoreFramework` with :code:`normalize=True`.
 
-  + Vertices without edges now count in every kernel. If a graph is written as
-    a set of edges, only its labels show these vertices, and most kernels
-    ignored them. The kernel values of such graphs are now the same as for the
-    adjacency matrix. They change in most kernels, but not in
-    :code:`VertexHistogram`, :code:`EdgeHistogram`, :code:`ShortestPath`,
-    :code:`ShortestPathAttr`, :code:`GraphletSampling` with its default
-    settings, and :code:`WeisfeilerLehman` with one of these.
+    **The paper and the program of its authors do not count in the same way.**
+    GraKeL does what the program does: see :ref:`the comparison <odd_sth>`.
 
-    * A label now always adds its vertex to the graph, so the labels of
-      vertices that do not belong to it have to be left out.
-    * In a dataset without node labels, :code:`fetch_dataset` returns these
-      graphs as dictionaries from each node to its neighbors, because a set of
-      edges would not show all the nodes.
-
-  + The default method of :code:`RandomWalkLabeled` compared the two labels of
-    an edge in the wrong order, so the values were wrong for graphs with more
-    than one label (by up to 1.6% on MUTAG). For undirected graphs, they are
-    now the same as with :code:`method_type="baseline"`.
-  + The kernel values of :code:`RandomWalk` and :code:`RandomWalkLabeled`
-    change for directed graphs, and in some cases also for undirected ones. The
-    default parameters stay the same, and all changes come from these errors:
-
-    * The methods of both kernels were only right for undirected graphs. With
-      the default settings, the values of directed ones were wrong unless
-      :code:`lamda` was small. With :code:`p` or
-      :code:`kernel_type="exponential"`, nearly all values of
-      :code:`RandomWalk` were wrong.
-    * With :code:`p` or :code:`kernel_type="exponential"`, :code:`RandomWalk`
-      was also wrong for undirected graphs whose adjacency matrix has repeated
-      eigenvalues (35% of the values on MUTAG, by up to 3.8%).
-    * The default method stopped after 20 steps, as in the program of the
-      authors. This is not always enough if :code:`lamda` is close to the limit
-      that the graphs allow. For random trees with 100 to 200 vertices, the
-      values were too small by up to 0.2% at 99% of the limit, and by up to 15%
-      at 99.9%. The paper only stops at a tolerance, and so does GraKeL now.
-    * If :code:`lamda` was exactly at this limit, the values could be NaN. It is
-      now lowered, as it is beyond the limit.
-    * If :code:`fit` had to lower :code:`lamda`, the same object also used the
-      lower value for all graphs that it was fitted to later.
-
-    :code:`CoreFramework` and :code:`MultiscaleLaplacian` are only defined for
-    undirected graphs. For directed ones, they now raise an error that says so.
-  + A kernel no longer depends on the kernels that used the same :code:`Graph`
-    objects before. After :code:`ShortestPath`, for example,
-    :code:`WeisfeilerLehman` gave wrong values or failed, unless the vertices
-    were named 0, 1, 2 and so on: :code:`Graph.get_edge_dictionary` returned
-    positions instead of names if the graph also had an adjacency matrix.
-  + SciPy sparse matrices gave wrong values in :code:`GraphHopper`,
-    :code:`GraphletSampling`, :code:`MultiscaleLaplacian` and
-    :code:`RandomWalkLabeled`, and could fail in :code:`HadamardCode`,
-    :code:`Propagation`, :code:`RandomWalk` and :code:`SvmTheta`. They now give
-    the same values as arrays.
-  + :code:`WeisfeilerLehmanOptimalAssignment` with :code:`sparse=True` failed
-    when it transformed fewer graphs than it was fitted on, and gave wrong
-    values for as many or more.
   + :code:`LovaszTheta` and :code:`SvmTheta` were checked against the original
     paper, `Johansson et al. (2014)
     <https://proceedings.mlr.press/v32/johansson14.html>`_, and the `code of the
@@ -170,17 +133,96 @@ What's New
 
     Accuracies change as well. On MUTAG, with the default settings, that of
     :code:`LovaszTheta` rises from 68-74% to 81-83%, depending on the samples,
-    and that of :code:`SvmTheta` drops from 75% to 72%. The paper uses subsets of
-    all sizes. With these, :code:`subsets_size_range=(1, 28)` on MUTAG,
-    :code:`SvmTheta` reaches 82%. The paper reports 86% and 88%, but seems to
-    take the best :math:`C` for each test fold. Measured this way,
-    :code:`LovaszTheta` gets 82-83% and :code:`SvmTheta` with all sizes 87-88%.
-    The default is still 2 to 8.
+    and that of :code:`SvmTheta` drops from 75% to 72%. With the subsets of all
+    sizes, as in the paper, :code:`SvmTheta` reaches 82%: this is
+    :code:`subsets_size_range=(1, 28)` on MUTAG. The default is still 2 to 8.
 
-  + These no longer fail: vertices without edges in :code:`GraphHopper`, graphs
-    without edges in :code:`LovaszTheta` and in the kernels that need edge
-    labels, graphs with one vertex in :code:`SvmTheta`, :code:`Graph` objects
-    in :code:`HadamardCode`, and :code:`from grakel.kernels import *`.
+    See :ref:`the comparison for LovaszTheta <lovasz_theta>` and :ref:`the one
+    for SvmTheta <svm_theta>`.
+
+  + The default method of :code:`RandomWalkLabeled` compared the two labels of
+    an edge in the wrong order, so the values were wrong for graphs with more
+    than one label (by up to 1.6% on MUTAG). For undirected graphs, they are
+    now the same as with :code:`method_type="baseline"`.
+
+  + The kernel values of :code:`RandomWalk` and :code:`RandomWalkLabeled`
+    change for directed graphs, and in some cases also for undirected ones. The
+    default parameters stay the same, and all changes come from these errors:
+
+    * The methods of both kernels were only right for undirected graphs. With
+      the default settings, the values of directed ones were wrong unless
+      :code:`lamda` was small. With :code:`p` or
+      :code:`kernel_type="exponential"`, nearly all values of
+      :code:`RandomWalk` were wrong.
+    * With :code:`p` or :code:`kernel_type="exponential"`, :code:`RandomWalk`
+      was also wrong for undirected graphs whose adjacency matrix has repeated
+      eigenvalues (35% of the values on MUTAG, by up to 3.8%).
+    * The default method stopped after 20 steps, as in the program of the
+      authors. This is not always enough if :code:`lamda` is close to the limit
+      that the graphs allow. For random trees with 100 to 200 vertices, the
+      values were too small by up to 0.2% at 99% of the limit, and by up to 15%
+      at 99.9%. The paper only stops at a tolerance, and so does GraKeL now.
+    * If :code:`lamda` was exactly at this limit, the values could be NaN. It is
+      now lowered, as it is beyond the limit.
+    * If :code:`fit` had to lower :code:`lamda`, the same object also used the
+      lower value for all graphs that it was fitted to later.
+
+    :code:`CoreFramework` and :code:`MultiscaleLaplacian` are only defined for
+    undirected graphs. For directed ones, they now raise an error that says so.
+
+    The program of the authors compares the labels in the wrong order too, and
+    its method is only right for undirected graphs. GraKeL follows the paper:
+    see :ref:`the comparison <random_walk>`.
+
+  + :code:`GraphletSampling` now handles directed graphs correctly, so its
+    kernel values change for them. The same graphlet was often taken for a
+    different one, depending on how its vertices were numbered. With the
+    default settings, it was also skipped unless one of its vertices could
+    reach all the others. Results for undirected graphs do not change.
+
+    The paper only treats undirected graphs, so GraKeL follows the literature on
+    directed graphlets: see :ref:`the comparison <graphlet_sampling>`.
+
+  + Vertices without edges now count in every kernel. If a graph is written as
+    a set of edges, only its labels show these vertices, and most kernels
+    ignored them. The kernel values of such graphs are now the same as for the
+    adjacency matrix. They change in most kernels, but not in
+    :code:`VertexHistogram`, :code:`EdgeHistogram`, :code:`ShortestPath`,
+    :code:`ShortestPathAttr`, :code:`GraphletSampling` with its default
+    settings, and :code:`WeisfeilerLehman` with one of these.
+
+    * A label now always adds its vertex to the graph, so the labels of
+      vertices that do not belong to it have to be left out.
+    * In a dataset without node labels, :code:`fetch_dataset` returns these
+      graphs as dictionaries from each node to its neighbors, because a set of
+      edges would not show all the nodes.
+
+  + SciPy sparse matrices gave wrong values in :code:`GraphHopper`,
+    :code:`GraphletSampling`, :code:`MultiscaleLaplacian` and
+    :code:`RandomWalkLabeled`, and could fail in :code:`HadamardCode`,
+    :code:`Propagation`, :code:`RandomWalk` and :code:`SvmTheta`. They now give
+    the same values as arrays.
+
+  + :code:`WeisfeilerLehmanOptimalAssignment` with :code:`sparse=True` failed
+    when it transformed fewer graphs than it was fitted on, and gave wrong
+    values for as many or more.
+
+  + A kernel no longer depends on the kernels that used the same :code:`Graph`
+    objects before. After :code:`ShortestPath`, for example,
+    :code:`WeisfeilerLehman` gave wrong values or failed, unless the vertices
+    were named 0, 1, 2 and so on: :code:`Graph.get_edge_dictionary` returned
+    positions instead of names if the graph also had an adjacency matrix.
+
+  + :code:`CoreFramework` ignored the :code:`min_core` given to its
+    constructor and always used all the cores. It now has an effect.
+
+  **Datasets**
+
+  + Several processes can now load the same dataset with :code:`fetch_dataset`
+    at the same time. Before, they deleted each other's files, and could read
+    a download that was not complete yet. A download that stops early is no
+    longer kept either, and the working directory no longer changes.
+
   + :code:`fetch_dataset` can now load all of its datasets:
 
     * :code:`IMDB-MULTI` and :code:`FIRSTMM_DB` could not be downloaded,
@@ -192,6 +234,18 @@ What's New
       :code:`Fingerprint`, like its files, and does not contain the 651 graphs
       without nodes.
     * Large datasets, such as :code:`COLLAB`, need about half the memory.
+
+  **Other corrections**
+
+  + :code:`set_params` now returns the kernel, as in scikit-learn, and changes
+    apply to a fitted kernel as they do to a new one. Before, a new :code:`M`
+    was ignored by :code:`Propagation`, and :code:`RandomWalk` and
+    :code:`SubgraphMatching` could fail after a change.
+
+  + These no longer fail: vertices without edges in :code:`GraphHopper`, graphs
+    without edges in :code:`LovaszTheta` and in the kernels that need edge
+    labels, graphs with one vertex in :code:`SvmTheta`, :code:`Graph` objects
+    in :code:`HadamardCode`, and :code:`from grakel.kernels import *`.
 
 - Version **0.1.12**
 

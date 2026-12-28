@@ -81,14 +81,29 @@ The base kernel :math:`k` is given as :code:`metric`, a function of two numbers:
   where :math:`d` takes the sizes that both graphs have. Graphs that have all the sizes only differ by the number :math:`\omega(\mathbf{K}_{LS}) / n`, and with :code:`normalize=True` their values are all 1. A range up to the size of the largest graph, as in :cite:`johansson2014global`, tells more graphs apart.
 * For any other function, such as a gaussian kernel, the kernel computes :math:`\hat{k}_{SVM}`. The :code:`n_samples` subsets of each graph are divided evenly among the sizes. If a graph has no more subsets of a size than that, all of them are used.
 
-.. versionchanged:: 0.1.13
-   The kernel was corrected, so its values differ from those of earlier versions (see :doc:`What's New </index>`).
-
 .. currentmodule:: grakel
 
 .. autosummary::
 
    SvmTheta
+
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Johansson, Jethava, Dubhashi and Bhattacharyya (ICML 2014) <https://proceedings.mlr.press/v32/johansson14.html>`__, definitions 4 and 5.
+* The program: `svm_theta_kernel_subgraph.m <https://github.com/oddrose/lovasz-theta-kernel/blob/master/kernels/svm_theta/svm_theta_kernel_subgraph.m>`__
+  in the `MATLAB code of the authors <https://github.com/oddrose/lovasz-theta-kernel>`__.
+
+They define the same kernel, and **GraKeL computes this kernel too**, with these differences:
+
+* **The sizes of the subsets.** The paper and the program use all sizes. The default in GraKeL is still 2 to 8, as in earlier versions.
+  With :code:`subsets_size_range=(1, n)`, where :code:`n` is the number of vertices of the largest graph, GraKeL uses all sizes too.
+* **The samples.** The paper and the program draw subsets at random, and the program stops when their mean hardly changes any more.
+  With the default :code:`metric`, GraKeL does not need samples: it uses the exact mean, which the samples only approximate.
+* **The value of** :math:`\rho`. The paper allows all values from :math:`-\lambda_n` on. GraKeL takes the one of the program, :math:`-\lambda_n + 10^{-5}`.
+
+.. versionchanged:: 0.2.1
+   The kernel was corrected, so its values differ from those of earlier versions (see :doc:`What's New </index>`).
 
 Bibliography
 ------------

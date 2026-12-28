@@ -72,3 +72,18 @@ See Togninalli et al., `Wasserstein Weisfeiler–Lehman Graph Kernels
 .. autosummary::
 
    WassersteinWeisfeilerLehman
+
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Togninalli, Ghisu, Llinares-López, Rieck and Borgwardt (NeurIPS 2019) <https://arxiv.org/abs/1906.01277>`__, equations 4 to 10.
+* The program: `wwl.py <https://github.com/BorgwardtLab/WWL/blob/master/src/wwl/wwl.py>`__
+  in the `code of the authors <https://github.com/BorgwardtLab/WWL>`__.
+
+They differ in one point, and the program also does something that the paper leaves to the user:
+
+* **The last step.** The paper takes :math:`\exp(-\gamma W_1)` of each distance, and so does the authors' script for its experiments.
+  The function :code:`wwl` of the program compares the rows of the distance matrix instead, which gives a different kernel. **GraKeL does what the paper says.**
+* **Attributes.** The program always standardizes the attributes over all graphs. GraKeL uses them as they are, so scale them first if they need it.
+
+.. versionadded:: 0.2.1

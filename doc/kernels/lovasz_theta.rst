@@ -58,23 +58,37 @@ The second term corresponds to the worst-case complexity of computing the sum of
 And finally, the third term is the cost of computing the Lovász values of the sampled subsets of vertices.
 
 The implementation below computes :math:`\hat{k}_{Lo}` for the subsets whose size is in :code:`subsets_size_range`, by default from 2 to 8 vertices.
-In two points, it follows the `code of the authors <https://github.com/oddrose/lovasz-theta-kernel>`_ (:code:`mec_kernel.m`), which differs from their paper:
-
-* The value of a subset is :math:`t = 1 / \sqrt{\vartheta_S(G)}`, the cosine of the angle of the smallest cone. The paper takes :math:`\vartheta_S(G) = 1 / t^2`.
-* Sizes that have more subsets get more of the :code:`n_samples` subsets of each graph. The paper draws the same number of every size.
-  With the default settings, a graph with 18 vertices gets 1, 1, 1, 4, 8, 14 and 20 subsets of the sizes 2 to 8. A size without samples adds nothing to the kernel.
-
+Sizes that have more subsets get more of the :code:`n_samples` subsets of each graph, and a size without samples adds nothing to the kernel.
 The base kernel :math:`k` is linear, unless another function of two numbers is given as :code:`base_kernel`.
 The direction and the weights of edges are ignored.
-
-.. versionchanged:: 0.1.13
-   The kernel was corrected, so its values differ from those of earlier versions (see :doc:`What's New </index>`).
 
 .. currentmodule:: grakel
 
 .. autosummary::
 
    LovaszTheta
+
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Johansson, Jethava, Dubhashi and Bhattacharyya (ICML 2014) <https://proceedings.mlr.press/v32/johansson14.html>`__, definitions 1 to 3 and section 3.2.
+* The program: `mec_kernel.m <https://github.com/oddrose/lovasz-theta-kernel/blob/master/kernels/general/mec_kernel.m>`__
+  in the `MATLAB code of the authors <https://github.com/oddrose/lovasz-theta-kernel>`__.
+
+They differ in two points. **GraKeL does what the program does** in both, as in earlier versions:
+
+* **The value of a subset.** The paper takes :math:`\vartheta_S(G) = 1/t^2`, where :math:`t` is the cosine of the angle of the smallest cone. The program takes :math:`t` itself.
+* **The samples.** The paper draws the same number of subsets of every size. The program draws more subsets of those sizes that have more of them.
+  With the default settings, a graph with 18 vertices gets 1, 1, 1, 4, 8, 14 and 20 subsets of the sizes 2 to 8.
+
+The program looks for the smallest cone with a tolerance of 0.1, so it sometimes finds a larger one, and not always the same. GraKeL uses the smallest one, as the paper defines it, so its values differ from those of the program.
+
+The default values of :code:`n_samples` and :code:`subsets_size_range` are close to those of the program: 50 samples for each graph, and subsets of 2 to 8 vertices.
+The program also takes the set of all vertices. The paper uses all sizes, and far more samples: about :math:`n \log n` for every size.
+The base kernel is linear by default in GraKeL, and gaussian in the program. The paper uses both.
+
+.. versionchanged:: 0.2.1
+   The kernel was corrected, so its values differ from those of earlier versions (see :doc:`What's New </index>`).
 
 Bibliography
 ------------

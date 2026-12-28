@@ -65,6 +65,18 @@ The implementation of the neighborhood hash kernel can be found below
 
    GraphHopper
 
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Feragen, Kasenburg, Petersen, de Bruijne and Borgwardt (NIPS 2013) <https://papers.nips.cc/paper/2013/hash/a2557a7b2e94197ff767970b67041697-Abstract.html>`__, equations 4 and 5.
+* The program: `GraphHopper_dataset.m <https://github.com/BorgwardtLab/graphhopper-kernels/blob/master/CodeAndData/GraphHopper_dataset.m>`__
+  in the `MATLAB code of the authors <https://github.com/BorgwardtLab/graphhopper-kernels>`__.
+
+They define the same kernel, and GraKeL computes this kernel too. As in the program, a vertex without edges is a path with one vertex.
+
+.. versionchanged:: 0.2.1
+   Graphs with such vertices no longer fail.
+
 Bibliography
 ------------
 .. bibliography:: graph_kernels.bib
