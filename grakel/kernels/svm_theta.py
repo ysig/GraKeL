@@ -6,27 +6,27 @@ import warnings
 import numpy as np
 
 from scipy.linalg import eigvalsh
-from sklearn.svm import OneClassSVM
 from sklearn.utils import check_random_state
 
 from grakel.kernels import Kernel
 from grakel.graph import Graph
-from grakel.tools import distribute_samples
+from grakel.tools import compare_samples
+from grakel.tools import one_class_svm
+from grakel.tools import sample_subsets
 
 from collections.abc import Iterable
 
-positive_eigenvalue_limit = float("+1e-6")
 min_weight = float("1e-10")
 
 
 def _inner(x, y):
-    return np.inner(x, y)[0, 0]
+    return x*y
 
 
 class SvmTheta(Kernel):
     """Calculate the SVM theta kernel.
 
-    See :cite:`johansson2014global`.
+    See :cite:`johansson2014global`. The direction and the weights of edges are ignored.
 
     Parameters
     ----------
@@ -34,13 +34,15 @@ class SvmTheta(Kernel):
         The pair of graphs on which the kernel is applied.
 
     n_samples : int, default=50
-        Number of samples.
+        Number of samples from each graph, divided evenly among the sizes of the subsets.
+        The default metric needs no samples: its values are exact.
 
     subsets_size_range : tuple, len=2, default=(2,8)
         (min, max) size of the vertex set of sampled subgraphs.
 
     metric : function (number, number -> number), default=:math:`f(x,y)=x*y`
-        The applied metric between the svm_theta numbers of the two graphs.
+        The base kernel between the values of two subsets that have the same size.
+        The kernel adds up its mean over all pairs of subsets of each size.
 
     random_state :  RandomState or int, default=None
         A random number generator instance or an int to initialize a RandomState as a seed.
@@ -57,7 +59,7 @@ class SvmTheta(Kernel):
     def __init__(self, n_jobs=None, normalize=False,
                  verbose=False, random_state=None, n_samples=50,
                  subsets_size_range=(2, 8), metric=_inner):
-        """Initialise a lovasz_theta kernel."""
+        """Initialise a svm_theta kernel."""
         # setup valid parameters and initialise from parent
         super(SvmTheta, self).__init__(n_jobs=n_jobs,
                                        normalize=normalize,
@@ -94,6 +96,7 @@ class SvmTheta(Kernel):
             if not callable(self.metric):
                 raise TypeError('metric between arguments' +
                                 'must be a function')
+            self.metric_ = self.metric
             self._initialized["metric"] = True
 
         if not self._initialized["random_state"]:
@@ -116,7 +119,7 @@ class SvmTheta(Kernel):
         Returns
         -------
         out : list
-            The lovasz metrics for the given input.
+            The svm theta metrics for the given input.
 
         """
         if not isinstance(X, Iterable):
@@ -141,9 +144,8 @@ class SvmTheta(Kernel):
                                     'graph or an iterable with at least 1 ' +
                                     'and at most 3 elements\n')
                 i += 1
-                A = x.get_adjacency_matrix()
-                dual_coeffs = _calculate_svm_theta_(A)
-                out.append(self._calculate_svm_theta_levels_(A, dual_coeffs))
+                dual_coefs = _calculate_svm_theta_(x.get_adjacency_matrix())
+                out.append(self._calculate_svm_theta_levels_(dual_coefs))
 
             if i == 0:
                 raise ValueError('parsed input is empty')
@@ -151,12 +153,12 @@ class SvmTheta(Kernel):
             return out
 
     def pairwise_operation(self, x, y):
-        """Lovasz theta kernel as proposed in :cite:`johansson2014global`.
+        """Svm theta kernel as proposed in :cite:`johansson2014global`.
 
         Parameters
         ----------
-        x, y : dict
-            Subgraph samples metric dictionaries for all levels.
+        x, y : np.array or list
+            The metrics of two graphs for all levels.
 
         Returns
         -------
@@ -164,45 +166,34 @@ class SvmTheta(Kernel):
             The kernel value.
 
         """
-        return self.metric(x, y)
+        if self.metric_ is _inner:
+            return np.dot(x, y)
+        return compare_samples(x, y, self.metric_)
 
-    def _calculate_svm_theta_levels_(self, A, dual_coefs):
-        """Calculate the svm_theta by levels for amaximum number of samples.
+    def _calculate_svm_theta_levels_(self, dual_coefs):
+        """Calculate the svm_theta by levels for a maximum number of samples.
 
         Parameters
         ----------
-        A : np.array, ndim=2
-            The adjacency matrix.
+        dual_coefs : np.array, ndim=1
+            The dual coefficient of each vertex.
 
         Returns
         -------
-        level_values : np.array, shape=(num_of_levels, 1)
-            Returns for all levels the mean of lovasz_numbers for
-            sampled subsets.
+        level_values : np.array, shape=(num_of_levels,) or list
+            For the default metric, returns for all levels the mean over all
+            subsets. For any other, returns for all levels an array with the
+            value of each sampled subset.
 
         """
-        # Calculate subsets
-        n = A.shape[0]
-        samples_on_subsets = distribute_samples(n, self.subsets_size_range, self.n_samples)
+        n = len(dual_coefs)
+        if self.metric_ is _inner:
+            # Each vertex is in a fraction level/n of the subsets, so there is no need to sample
+            levels = np.arange(self.subsets_size_range[0], self.subsets_size_range[1] + 1)
+            return np.where(levels <= n, levels * np.sum(dual_coefs) / max(n, 1), 0.)
 
-        # Calculate level dictionary with lovasz values
-        phi = np.zeros(shape=(self.subsets_size_range[1] -
-                              self.subsets_size_range[0]+1, 1))
-        for (i, level) in enumerate(range(self.subsets_size_range[0],
-                                          self.subsets_size_range[1]+1)):
-            v = samples_on_subsets.get(level, None)
-            if v is not None:
-                level_values = list()
-                for k in range(v):
-                    if level <= n:
-                        indexes = self.random_state_.choice(n, level, replace=False)
-                    else:
-                        indexes = range(n)
-                    # calculate the metrix value for that level
-                    level_values.append(np.sum(dual_coefs[indexes]))
-                phi[i] = np.mean(level_values)
-
-        return phi
+        subsets = sample_subsets(n, self.subsets_size_range, self.n_samples, self.random_state_)
+        return [np.sum(dual_coefs[level], axis=1) for level in subsets]
 
 
 def _calculate_svm_theta_(A):
@@ -215,22 +206,19 @@ def _calculate_svm_theta_(A):
 
     Returns
     -------
-    svm_theta: float
-        Returns the svm theta number.
+    dual_coefs: np.array, ndim=1
+        Returns the dual coefficient of each vertex. Their sum is the svm theta number.
 
     """
-    K = (A > min_weight).astype(float)
-    np.fill_diagonal(K, .0)
-    min_eigv = eigvalsh(K, lower=False, subset_by_index=(0, 0))[0]
-    if min_eigv < 0 and abs(min_eigv) > positive_eigenvalue_limit:
-        K /= -min_eigv
-        d = K.diagonal()
-        d.setflags(write=True)
-        d += 1.
+    # The kernel is defined for undirected graphs, without weights and self loops
+    A = np.abs(A) > min_weight
+    A = (A | A.T).astype(float)
+    np.fill_diagonal(A, .0)
 
-    svm = OneClassSVM(kernel="precomputed")
-    svm.fit(K)
-
-    alphas = np.zeros(shape=(A.shape[0],))
-    np.put(alphas, svm.support_, svm._dual_coef_[0])
-    return alphas
+    # K is positive semidefinite if rho is at least the absolute value of the
+    # lowest eigenvalue. The authors take a rho that is higher by 1e-5: this
+    # leaves only one solution, which does not depend on the order of vertices.
+    rho = 1e-5
+    if len(A):
+        rho -= eigvalsh(A, subset_by_index=(0, 0))[0]
+    return one_class_svm(A/rho + np.eye(len(A)))
