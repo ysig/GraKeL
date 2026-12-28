@@ -29,6 +29,10 @@ What's New
     :code:`SubgraphMatching` could fail after a change.
   + :code:`CoreFramework` ignored the :code:`min_core` given to its
     constructor and always used all the cores. It now has an effect.
+  + Several processes can now load the same dataset with :code:`fetch_dataset`
+    at the same time. Before, they deleted each other's files, and could read
+    a download that was not complete yet. A download that stops early is no
+    longer kept either, and the working directory no longer changes.
   + The kernel values of :code:`PyramidMatch` change:
 
     * The matches were added up once for every level of the pyramid, and not
