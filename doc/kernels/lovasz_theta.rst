@@ -31,7 +31,7 @@ Then, the Lovász value of the set of vertices :math:`S` is defined as
 where :math:`\mathbf{c} \in \mathbb{R}^d` is a unit vector and :math:`\mathbf{u}_i` is the representation of vertex :math:`i` obtained by computing the Lovász number :math:`\vartheta(G)` of :math:`G`.
 The Lovász value of a set of vertices :math:`S` represents the angle of the smallest cone enclosing the set of orthonormal representations of these vertices (\ie subset of :math:`U_G` defined as :math:`\{ \mathbf{u}_i : \mathbf{u}_i \in U_G, i \in S \}`).
 
-The Lovász :math:`vartheta` kernel between two graphs :math:`G, G'` is then defined as follows:
+The Lovász :math:`\vartheta` kernel between two graphs :math:`G, G'` is then defined as follows:
 
 .. math::
 
@@ -43,12 +43,12 @@ The Lovász :math:`\vartheta` kernel consists of two main steps: (:math:`1`) com
 Exact computation of the Lovász :math:`\vartheta` kernel is in most real settings infeasible since it requires computing the minimum enclosing cones of :math:`2^n` sets of vertices.
 
 When dealing with large graphs, it is thus necessary to resort to sampling.
-Given a graph :math:`G`, instead of evaluating the Lovász value on all :math:`2^n` sets of vertices, the algorithm evaluates it in on a smaller number of subgraphs :math:`\mathfrak{S} \in 2^V`.
+Given a graph :math:`G`, instead of evaluating the Lovász value on all :math:`2^n` sets of vertices, the algorithm evaluates it on a smaller number of subgraphs :math:`\mathfrak{S} \subset 2^V`.
 Then, the Lovász :math:`\vartheta` kernel is defined as follows
 
 .. math::
 
-    \hat{k}_{Lo}(G, G') = \sum_{S \subseteq \mathfrak{S}} \sum_{S' \subseteq \mathfrak{S}'} \delta(|S|, |S'|) \frac{1}{\hat{Z}_{|S|}} k(\vartheta_S(G), \vartheta_{S'}(G'))
+    \hat{k}_{Lo}(G, G') = \sum_{S \in \mathfrak{S}} \sum_{S' \in \mathfrak{S}'} \delta(|S|, |S'|) \frac{1}{\hat{Z}_{|S|}} k(\vartheta_S(G), \vartheta_{S'}(G'))
 
 where :math:`\hat{Z}_{|S|} = |\mathfrak{S}_{|S|}| |\mathfrak{S}'_{|S|}|` and :math:`\mathfrak{S}_{|S|}` denotes the subset of :math:`\mathfrak{S}` consisting of all sets of cardinality :math:`|S|`, that is :math:`\mathfrak{S}_{|S|} = \{ B \in \mathfrak{S} : |B| = |S| \}`.
 
@@ -57,7 +57,13 @@ The first term represents the cost of solving the semi-definite program that com
 The second term corresponds to the worst-case complexity of computing the sum of the Lovász values.
 And finally, the third term is the cost of computing the Lovász values of the sampled subsets of vertices.
 
-The implementation of the Lovász :math:`\vartheta` kernel can be found below
+The implementation below computes :math:`\hat{k}_{Lo}` for the subsets whose size is in :code:`subsets_size_range`, by default from 2 to 8 vertices.
+The :code:`n_samples` subsets of each graph are divided evenly among these sizes. If a graph has no more subsets of a size than that, all of them are used.
+The base kernel :math:`k` is linear, unless another function of two numbers is given as :code:`base_kernel`.
+The direction and the weights of edges are ignored.
+
+.. versionchanged:: 0.1.13
+   The kernel was corrected, so its values differ from those of earlier versions (see :doc:`What's New </index>`).
 
 .. currentmodule:: grakel
 

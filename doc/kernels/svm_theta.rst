@@ -15,7 +15,7 @@ Given a graph :math:`G=(V,E)` such that :math:`|V| = n`, the Lovász number of :
 
 where :math:`\omega(\mathbf{K})` is the one-class SVM given by
 
-.. math:: \omega(\mathbf{K}) = \max_{\alpha_i > 0} 2\sum_{i=1}^{n} \alpha_i - \sum_{i=1}^{n} \sum_{j=1}^{n} \alpha_i \alpha_j \mathbf{K}_{ij}
+.. math:: \omega(\mathbf{K}) = \max_{\alpha_i \geq 0} 2\sum_{i=1}^{n} \alpha_i - \sum_{i=1}^{n} \sum_{j=1}^{n} \alpha_i \alpha_j \mathbf{K}_{ij}
    :label: oneclass_svm
 
 
@@ -55,12 +55,12 @@ The SVM-:math:`\vartheta` kernel consists of three main steps: (:math:`1`) const
 Computing the above quantity for all :math:`2^n` sets of vertices is not feasible in real-world scenarios.
 
 To address the above issue, the SVM-:math:`\vartheta` kernel employs sampling schemes.
-Given a graph :math:`G`, the kernel samples a specific number of subgraphs :math:`\mathfrak{S} \in 2^V`.
+Given a graph :math:`G`, the kernel samples a specific number of subgraphs :math:`\mathfrak{S} \subset 2^V`.
 Then, the SVM-:math:`\vartheta` kernel is defined as follows
 
 .. math::
 
-    \hat{k}_{SVM}(G, G') = \sum_{S \subseteq \mathfrak{S}} \sum_{S' \subseteq \mathfrak{S}'} \delta(|S|, |S'|) \frac{1}{\hat{Z}_{|S|}} \Big(\sum_{i \in S} \alpha_i, \sum_{j \in S'} \alpha_j \Big)
+    \hat{k}_{SVM}(G, G') = \sum_{S \in \mathfrak{S}} \sum_{S' \in \mathfrak{S}'} \delta(|S|, |S'|) \frac{1}{\hat{Z}_{|S|}} k \Big(\sum_{i \in S} \alpha_i, \sum_{j \in S'} \alpha_j \Big)
 
 where :math:`\hat{Z}_{|S|} = |\mathfrak{S}_{|S|}| |\mathfrak{S}'_{|S|}|` and :math:`\mathfrak{S}_{|S|}` denotes the subset of :math:`\mathfrak{S}` consisting of all sets of cardinality :math:`|S|`, that is :math:`\mathfrak{S}_{|S|} = \{ B \in \mathfrak{S} : |B| = |S| \}`.
 
@@ -69,7 +69,20 @@ The first term represents the cost of computing :math:`\mathbf{K}_{LS}` (dominat
 The second term corresponds to the worst-case complexity of comparing the sums of the :math:`\alpha_i` values.
 And finally, the third term is the cost of computing the sum of the :math:`\alpha_i` values for the sampled subsets of vertices.
 
-The implementation of the SVM-:math:`\vartheta` kernel can be found below
+The implementation below uses the subsets whose size is in :code:`subsets_size_range`, by default from 2 to 8 vertices. The direction and the weights of edges are ignored.
+The base kernel :math:`k` is given as :code:`metric`, a function of two numbers:
+
+* By default it is linear, and no samples are needed. The mean of :math:`\sum_{i \in S} \alpha_i` over all subsets of size :math:`d` is :math:`\frac{d}{n} \omega(\mathbf{K}_{LS})`, so the exact value of :math:`k_{SVM}` is
+
+  .. math::
+
+      k_{SVM}(G, G') = \frac{\omega(\mathbf{K}_{LS})}{n} \frac{\omega(\mathbf{K}'_{LS})}{n'} \sum_d d^2
+
+  where :math:`d` takes the sizes that both graphs have. Graphs that have all the sizes only differ by the number :math:`\omega(\mathbf{K}_{LS}) / n`, and with :code:`normalize=True` their values are all 1. A range up to the size of the largest graph, as in :cite:`johansson2014global`, tells more graphs apart.
+* For any other function, such as a gaussian kernel, the kernel computes :math:`\hat{k}_{SVM}`. The :code:`n_samples` subsets of each graph are divided evenly among the sizes. If a graph has no more subsets of a size than that, all of them are used.
+
+.. versionchanged:: 0.1.13
+   The kernel was corrected, so its values differ from those of earlier versions (see :doc:`What's New </index>`).
 
 .. currentmodule:: grakel
 

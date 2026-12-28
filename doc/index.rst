@@ -76,6 +76,38 @@ What's New
   + :code:`WeisfeilerLehmanOptimalAssignment` with :code:`sparse=True` failed
     when it transformed fewer graphs than it was fitted on, and gave wrong
     values for as many or more.
+  + :code:`LovaszTheta` and :code:`SvmTheta` were checked against the original
+    paper, `Johansson et al. (2014)
+    <https://proceedings.mlr.press/v32/johansson14.html>`_, and the `code of the
+    authors <https://github.com/oddrose/lovasz-theta-kernel>`_, and corrected,
+    so **their kernel values change**. The default parameters stay the same, and
+    all changes come from these errors:
+
+    * :code:`LovaszTheta` used the complement of each graph. Its cones were
+      often not the smallest ones, and it compared the cosine :math:`t` of their
+      angle, not :math:`1/t^2`.
+    * :code:`SvmTheta` did not solve the optimization problem of the paper: the
+      values of the vertices added up to half their number in every graph.
+    * With the default :code:`metric`, only the subsets of 2 vertices counted in
+      :code:`SvmTheta`, and graphs with 12 vertices or more had no samples of
+      these. All their kernel values were 0, for example for 172 of the 188
+      graphs of MUTAG. Now all sizes in :code:`subsets_size_range` count, and
+      the values are exact.
+    * The samples are divided evenly among the sizes of the subsets, as in the
+      paper. Before, large graphs had none of the smaller sizes, and these
+      counted as 0.
+    * :code:`LovaszTheta` ignored its :code:`base_kernel`. This function and the
+      :code:`metric` of :code:`SvmTheta` now get the values of two subsets, so
+      two numbers, as documented. Before, :code:`metric` got two arrays.
+    * The direction of edges is ignored. Before, it changed the values, and
+      :code:`SvmTheta` never returned for some directed graphs.
+    * Accuracies change as well. On MUTAG, with the default settings, that of
+      :code:`LovaszTheta` rises from 68-74% to 80-82%, depending on the samples,
+      where the paper reports 86%. That of :code:`SvmTheta` drops from 75% to
+      72%. The paper uses subsets of all sizes and reports 88%. With these,
+      :code:`subsets_size_range=(1, 28)` on MUTAG, it is 82%. The default is
+      still 2 to 8.
+
   + These no longer fail: vertices without edges in :code:`GraphHopper`, graphs
     without edges in :code:`LovaszTheta` and in the kernels that need edge
     labels, graphs with one vertex in :code:`SvmTheta`, :code:`Graph` objects
