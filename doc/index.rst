@@ -81,10 +81,14 @@ What's New
     <https://proceedings.mlr.press/v32/johansson14.html>`_, and the `code of the
     authors <https://github.com/oddrose/lovasz-theta-kernel>`_, and corrected,
     so **their kernel values change**. The default parameters stay the same.
-    These were errors, which neither the paper nor the code of the authors has:
+    These were errors. Neither the paper nor the code of the authors has them,
+    except for the tolerance of the cones:
 
-    * :code:`LovaszTheta` used the complement of each graph, and the centers of
-      its cones were wrong.
+    * :code:`LovaszTheta` used the complement of each graph.
+    * The cones of :code:`LovaszTheta` were often not the smallest ones: their
+      centers were wrong, and vectors could be outside by 0.1. The code of the
+      authors has the same tolerance, although it describes its cones as the
+      smallest.
     * :code:`LovaszTheta` ignored its :code:`base_kernel`. This function and the
       :code:`metric` of :code:`SvmTheta` now get the values of two subsets, so
       two numbers, as documented. Before, :code:`metric` got two arrays.
@@ -96,12 +100,12 @@ What's New
       graphs of MUTAG. Now all sizes in :code:`subsets_size_range` count, and
       the values are exact.
 
-    In three points, the code of the authors differs from the paper.
-    :code:`LovaszTheta` followed their code there, and now follows the paper:
+    In two points, the code of the authors defines the kernel in another way
+    than the paper. :code:`LovaszTheta` followed their code there, and now
+    follows the paper:
 
     * The value of a subset is :math:`1/t^2`, and not the cosine :math:`t` of
       the angle of its cone.
-    * The cones are the smallest ones. Before, vectors could be outside by 0.1.
     * The samples are divided evenly among the sizes of the subsets, also in
       :code:`SvmTheta`. Before, large graphs had none of the smaller sizes, and
       these counted as 0.
