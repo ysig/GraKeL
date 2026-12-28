@@ -12,7 +12,7 @@ if np.__version__ < '2.0.0':
 else:
     from numpy.exceptions import ComplexWarning
 from numpy.linalg import inv
-from numpy.linalg import eig
+from numpy.linalg import eigh
 from numpy.linalg import multi_dot
 from numpy.linalg import eigvals
 from scipy.linalg import expm
@@ -693,9 +693,13 @@ def solve(A, b, symmetric):
     return x
 
 
-def invert(w, v):
-    return (np.real(np.sum(v, axis=0)), np.real(w))
+def sd(A):
+    """Spectral decomposition of the adjacency matrix of an undirected graph.
 
+    Returns the sum of each eigenvector and the eigenvalues. The kernel takes
+    the transpose of the eigenvectors for their inverse. So they have to be
+    orthonormal, which eig does not ensure if an eigenvalue is repeated.
 
-def sd(x):
-    return invert(*eig(x))
+    """
+    w, v = eigh(A)
+    return np.sum(v, axis=0), w

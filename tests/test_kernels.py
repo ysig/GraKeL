@@ -375,6 +375,27 @@ def test_random_walk_directed(kernel_type, p, labeled):
                                 rtol=1e-10)
 
 
+@pytest.mark.parametrize('kernel_type, p', [('geometric', 3), ('exponential', None), ('exponential', 3)])
+def test_random_walk_repeated_eigenvalues(kernel_type, p):
+    """The spectral method is right for graphs with many symmetries."""
+    # 3 cycles with 5 vertices, and 3 stars with 4 leaves
+    cycle = np.roll(np.eye(5), 1, axis=1)
+    star = np.zeros((5, 5))
+    star[0, 1:] = 1
+    rs = np.random.RandomState(0)
+    graphs = []
+    for A in (np.kron(np.eye(3), cycle + cycle.T), np.kron(np.eye(3), star + star.T)):
+        # the numbering of the vertices does not matter
+        for order in (rs.permutation(15) for _ in range(5)):
+            graphs.append([A[order][:, order], {}])
+
+    lamda = 0.1
+    mu = [lamda**k / (factorial(k) if kernel_type == 'exponential' else 1)
+          for k in range(100 if p is None else p + 1)]
+    K = RandomWalk(lamda=lamda, kernel_type=kernel_type, p=p).fit_transform(graphs)
+    npt.assert_allclose(K, [[sum_over_walks(g, h, False, mu) for h in graphs] for g in graphs], rtol=1e-10)
+
+
 @pytest.mark.parametrize('kernel', [RandomWalk, RandomWalkLabeled])
 def test_random_walk_directed_lamda(kernel):
     """Directed graphs for which lamda is large."""
