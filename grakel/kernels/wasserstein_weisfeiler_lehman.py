@@ -1,15 +1,16 @@
 """Wasserstein Weisfeiler-Lehman graph kernel."""
 
 from collections import Counter
+from collections.abc import Iterable
 from math import isfinite
 from numbers import Integral, Real
 
 import numpy as np
-from scipy.optimize import linprog
-from scipy.sparse import coo_array
-from scipy.spatial.distance import cdist
+from scipy.optimize import linear_sum_assignment, linprog
+from scipy.sparse import coo_array, issparse
 from sklearn.exceptions import NotFittedError
 
+from grakel.graph import Graph
 from grakel.kernels.kernel import Kernel
 
 
@@ -64,6 +65,8 @@ class WassersteinWeisfeilerLehman(Kernel):
         transforming = self._method_calling == 3
         if transforming and self.X is None:
             raise NotFittedError("Call fit before transforming graphs with WWL.")
+        if not self.with_attributes and isinstance(X, Iterable):
+            X = (_categorical_graph(sample) for sample in X)
         graphs = super().parse_input(X)
         if self.with_attributes:
             width = self.X[0].shape[1] if transforming else None
@@ -74,14 +77,31 @@ class WassersteinWeisfeilerLehman(Kernel):
 
         embeddings = []
         for graph in graphs:
-            adjacency = np.asarray(graph.get_adjacency_matrix())
-            if not len(adjacency):
+            vertices = list(graph.get_vertices(purpose="any"))
+            if not vertices:
                 raise ValueError("WWL requires non-empty graphs.")
-            if not np.isfinite(adjacency).all():
-                raise ValueError("WWL requires finite adjacency weights.")
-            degrees = np.count_nonzero(adjacency, axis=1)
+            if not self.with_attributes and graph._format == "dictionary":
+                edges = graph.get_edge_dictionary()
+                indices = {vertex: i for i, vertex in enumerate(vertices)}
+                neighbors = []
+                for vertex in vertices:
+                    row = edges[vertex]
+                    weights = np.fromiter(row.values(), dtype=float, count=len(row))
+                    if not np.isfinite(weights).all():
+                        raise ValueError("WWL requires finite adjacency weights.")
+                    neighbors.append([indices[target] for target, weight in zip(row, weights) if weight])
+                degrees = [len(row) for row in neighbors]
+            else:
+                adjacency = np.asarray(graph.get_adjacency_matrix())
+                if not np.isfinite(adjacency).all():
+                    raise ValueError("WWL requires finite adjacency weights.")
+                if self.with_attributes:
+                    vertices.sort()  # Dictionary graphs use sorted vertex IDs for adjacency.
+                    degrees = np.count_nonzero(adjacency, axis=1)
+                else:
+                    neighbors = [np.flatnonzero(row) for row in adjacency]
+                    degrees = [len(row) for row in neighbors]
             labels = graph.get_labels(purpose="any", return_none=True)
-            vertices = sorted(graph.get_vertices(purpose="any"))
             if labels is not None and not all(vertex in labels for vertex in vertices):
                 raise ValueError("WWL requires a node value for every vertex.")
             values = degrees if labels is None else [labels[vertex] for vertex in vertices]
@@ -92,15 +112,14 @@ class WassersteinWeisfeilerLehman(Kernel):
                     raise ValueError("Node attributes must have the same dimension across graphs.")
                 width = embedding.shape[1]
             else:
-                embedding = self._categorical_histograms(adjacency, values, colors)
+                embedding = self._categorical_histograms(neighbors, values, colors)
             embeddings.append(embedding)
 
         if not self.with_attributes and not transforming:
             self._colors = colors
         return embeddings
 
-    def _categorical_histograms(self, adjacency, labels, colors):
-        neighbors = [np.flatnonzero(row) for row in adjacency]
+    def _categorical_histograms(self, neighbors, labels, colors):
         histograms = []
         for step, vocabulary in enumerate(colors):
             if step:
@@ -156,20 +175,54 @@ class WassersteinWeisfeilerLehman(Kernel):
         return train
 
 
+def _categorical_graph(sample):
+    if not isinstance(sample, Iterable):
+        return sample
+    sample = list(sample)
+    if not (1 <= len(sample) <= 3 and issparse(sample[0])):
+        return sample
+
+    adjacency = sample[0]
+    if adjacency.ndim != 2 or adjacency.shape[0] != adjacency.shape[1]:
+        raise ValueError("input matrix must be squared")
+    if not adjacency.shape[0]:
+        raise ValueError("WWL requires non-empty graphs.")
+    adjacency = adjacency.tocsr(copy=True)
+    adjacency.sum_duplicates()
+    adjacency.eliminate_zeros()
+    if not np.isfinite(adjacency.data).all():
+        raise ValueError("WWL requires finite adjacency weights.")
+    edges = {}
+    for i, (start, end) in enumerate(zip(adjacency.indptr, adjacency.indptr[1:])):
+        edges[i] = dict.fromkeys(adjacency.indices[start:end], 1)
+    labels = sample[1] if len(sample) > 1 else None
+    return Graph(edges, labels, graph_format="dictionary")
+
+
 def _wasserstein_distance(x, y):
-    costs = cdist(x, y)
+    costs = np.zeros((len(x), len(y)))
+    for left, right in zip(x.T, y.T):
+        np.hypot(costs, left[:, None] - right, out=costs)
     scale = costs.max()
     if scale == 0:
         return 0.0
+    n, m = costs.shape
+    if n == m:
+        # Uniform masses on equal-sized graphs admit a one-to-one optimal plan.
+        rows, columns = linear_sum_assignment(costs)
+        matched = costs[rows, columns]
+        scale = matched.max()
+        return (matched / scale).mean() * scale if scale else 0.0
+
     # Keep uniformly small costs above the solver's absolute tolerance.
     costs /= scale
-    n, m = costs.shape
     # Each transport variable contributes to one source and one target sum.
     rows = np.concatenate((np.repeat(np.arange(n), m), n + np.tile(np.arange(m), n)))
     columns = np.tile(np.arange(n * m), 2)
     constraints = coo_array((np.ones(2 * n * m), (rows, columns)))
     marginals = np.concatenate((np.full(n, 1 / n), np.full(m, 1 / m)))
-    result = linprog(costs.ravel(), A_eq=constraints, b_eq=marginals, method="highs")
+    result = linprog(costs.ravel(), A_eq=constraints, b_eq=marginals, method="highs",
+                     options={"dual_feasibility_tolerance": 1e-10})
     if not result.success:
         raise RuntimeError("WWL optimal transport failed: " + result.message)
     return result.fun * scale

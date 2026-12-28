@@ -20,14 +20,18 @@ included in the embedding, even when ``n_iter=0``.
   colors. The ground cost is the fraction of steps at which two nodes have
   different colors. The color classes are nested, so the exact transport
   distance is the average, over steps, of one minus the overlap of the two
-  normalized color histograms.
+  normalized color histograms. A sparse adjacency matrix supplied in a graph
+  tuple is processed without converting it to a dense matrix.
 * **Continuous attributes (``with_attributes=True``).** Each step averages
   a node's current vector with the sum of its neighbors' vectors weighted
   by edge weights and divided by the number of neighbors. An isolated node
   has a zero neighbor contribution. WWL concatenates the vectors from all
   steps, uses Euclidean ground costs, and solves the exact transport problem
-  with SciPy's linear programming solver. This mode can be costly for large
-  graphs and is not guaranteed to give a positive semidefinite Gram matrix.
+  using SciPy: a one-to-one assignment for graphs of the same size, or a
+  linear program for different sizes. The linear program uses floating-point
+  tolerances, so costs on very different scales can reduce accuracy. This mode
+  can be costly for large graphs and is not guaranteed to give a positive
+  semidefinite Gram matrix.
 
 Supply node values as the second item of a GraKeL graph tuple or as a
 ``Graph`` object's node labels. Values must cover every node if supplied;

@@ -1,3 +1,5 @@
+from fractions import Fraction
+
 import numpy as np
 import pytest
 from numpy.testing import assert_allclose
@@ -104,6 +106,29 @@ def test_sparse_adjacency_matches_dense(with_attributes):
     assert_allclose(kernel.fit([(adjacency, values)]).transform([sparse]), [[1]])
 
 
+def test_categorical_sparse_adjacency_stays_sparse():
+    class SparseOnly(csr_matrix):
+        def todense(self, *args, **kwargs):
+            pytest.fail("WWL must not densify categorical sparse input")
+
+        toarray = todense
+
+    # Row zero has two entries that cancel; row one has a negative edge.
+    sparse = SparseOnly(([1, -1, 0, -2], [1, 1, 0, 0], [0, 3, 4]), shape=(2, 2))
+    dense = [[0, 0], [-2, 0]]
+    kernel = GraphKernel(kernel="WWL")
+    assert_allclose(kernel.fit_transform([(sparse,), (dense,)]), np.ones((2, 2)))
+    assert_allclose(kernel.transform([(sparse,)]), [[1, 1]])
+    assert sparse.nnz == 4
+
+
+def test_categorical_dictionary_graph_accepts_real_weights():
+    graph = Graph({"a": {"b": Fraction(1, 2)}, "b": {}}, graph_format="dictionary")
+    dense = [[0, 0.5], [0, 0]]
+    kernel = WassersteinWeisfeilerLehman().fit([(dense,)])
+    assert_allclose(kernel.transform([graph]), [[1]])
+
+
 def test_continuous_transport_preserves_small_costs():
     adjacency = np.zeros((2, 2))
     graph = (adjacency, {0: 0.0, 1: 1e-9})
@@ -112,6 +137,24 @@ def test_continuous_transport_preserves_small_costs():
     kernel = WassersteinWeisfeilerLehman(n_iter=0, gamma=1e9, with_attributes=True)
     assert_allclose(kernel.fit([graph]).transform([graph, swapped, different]),
                     [[1], [1], [np.exp(-1)]])
+
+
+@pytest.mark.parametrize("scale", [1e-170, 1e160])
+@pytest.mark.parametrize("size", [1, 2])
+def test_continuous_distance_stays_finite_at_extreme_scales(scale, size):
+    left = ([[0]], {0: 0.0})
+    right = (np.zeros((size, size)), dict.fromkeys(range(size), scale))
+    kernel = WassersteinWeisfeilerLehman(n_iter=0, gamma=1 / scale, with_attributes=True)
+    assert_allclose(kernel.fit([left]).transform([right]), [[np.exp(-1)]])
+
+
+@pytest.mark.parametrize("copies", [1, 2])
+def test_continuous_transport_preserves_small_costs_alongside_large_costs(copies):
+    left = (np.zeros((3, 3)), dict(enumerate([0, 1e-9, 1])))
+    right = (np.zeros((3 * copies, 3 * copies)), dict(enumerate([0, 1e-9, 1] * copies)))
+    kernel = WassersteinWeisfeilerLehman(n_iter=0, gamma=1e9, with_attributes=True)
+    assert_allclose(kernel.fit_transform([left, right]), np.ones((2, 2)))
+    assert_allclose(kernel.transform([right]), [[1, 1]])
 
 
 @pytest.mark.parametrize("with_attributes", [False, True])
@@ -126,6 +169,7 @@ def test_requires_fit(with_attributes):
 @pytest.mark.parametrize("graph, with_attributes, error", [
     ((np.zeros((0, 0)), {}), False, "non-empty"),
     (([[0, 1], [1, 0]], {0: "red"}), False, "every vertex"),
+    (({"a": {"b": 1}, "b": {"a": 1}}, {"a": "red"}), False, "every vertex"),
     (([[0]], {0: ["red"]}), False, "hashable"),
     (([[0]], {0: [np.nan]}), True, "finite"),
 ])
