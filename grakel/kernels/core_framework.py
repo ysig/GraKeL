@@ -32,7 +32,7 @@ class CoreFramework(Kernel):
     min_core : int, default=-1
         Core numbers bigger than min_core will only be considered.
 
-        .. versionchanged:: 0.1.13
+        .. versionchanged:: 0.2.1
            The given value is no longer ignored.
 
     Attributes
