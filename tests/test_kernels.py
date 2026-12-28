@@ -294,6 +294,25 @@ def test_random_walk_fast_matches_baseline():
         npt.assert_allclose(fast, baseline, rtol=1e-10)
 
 
+def test_random_walk_labeled_values():
+    """Two walks only match if their vertices have the same labels, in the same order."""
+    # A star with the labels x and y on its leaves, and x on its center. In the
+    # product with itself, walks can follow a path of 3 pairs of vertices, and an
+    # edge between 2 other pairs. The remaining 4 pairs are walks without a step.
+    star = [{0: [1, 2], 1: [0], 2: [0]}, {0: 'x', 1: 'x', 2: 'y'}]
+    lamda = 0.1
+    path_3 = (3 + 4*lamda) / (1 - 2*lamda**2)
+    edge = 2 / (1 - lamda)
+    for method_type in ('fast', 'baseline'):
+        rw_kernel = RandomWalkLabeled(lamda=lamda, method_type=method_type)
+        npt.assert_allclose(rw_kernel.fit_transform([star]), path_3 + edge + 4)
+
+    # Both methods agree on graphs with several labels
+    K = [RandomWalkLabeled(lamda=0.01, method_type=method_type).fit_transform(dataset[:20])
+         for method_type in ('fast', 'baseline')]
+    npt.assert_allclose(*K, rtol=1e-5)
+
+
 def test_shortest_path():
     """Eigenvalue test for the Shortest Path kernel."""
     sp_kernel = ShortestPath(verbose=verbose, normalize=normalize)

@@ -528,7 +528,9 @@ class RandomWalkLabeled(RandomWalk):
                     y = 0
                     xm = x.reshape((xs, ys), order='F')
                     for Ax, Ay in AxAy:
-                        y += np.reshape(multi_dot((Ax, xm, Ay)), (mn,), order='F')
+                        # (Ay kron Ax) vec(xm) = vec(Ax xm Ay^T). Between two
+                        # different labels, Ay is not symmetric.
+                        y += np.reshape(multi_dot((Ax, xm, Ay.T)), (mn,), order='F')
                     return x - self._lamda * y
             else:
                 def lsf(x, lamda):
