@@ -154,6 +154,18 @@ def test_random_walk_lamda_at_limit(kernel, steps):
         npt.assert_allclose(K, n**2/(1 - 0.9), rtol=1e-9)
 
 
+@pytest.mark.parametrize('kernel', [RandomWalk, RandomWalkLabeled])
+def test_random_walk_second_fit(kernel):
+    """If a fit has to lower lamda, the next one starts from the original value again."""
+    dense = [np.ones((8, 8)) - np.eye(8), dict.fromkeys(range(8), 'x')]
+    ring = [np.roll(np.eye(5), 1, axis=1) + np.roll(np.eye(5), -1, axis=1), dict.fromkeys(range(5), 'x')]
+    rw_kernel = kernel()
+    with pytest.warns(RuntimeWarning, match='Using lamda='):
+        rw_kernel.fit([dense])
+    # Each vertex of the ring starts 2^k walks with k steps
+    npt.assert_allclose(rw_kernel.fit_transform([ring]), 25/(1 - 0.1*2*2))
+
+
 @pytest.mark.parametrize('kernel, x, y', [(CoreFramework(), 'x', 'y'),
                                           (MultiscaleLaplacian(P=2), [1., 0.], [0., 1.])])
 def test_undirected_only(kernel, x, y):

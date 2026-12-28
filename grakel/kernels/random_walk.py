@@ -118,11 +118,13 @@ class RandomWalk(Kernel):
         if not self._initialized["lamda"]:
             if self.lamda <= 0:
                 raise TypeError('lambda must be positive bigger than equal')
-            # The user's lamda is never modified in place -- the value actually
-            # used is _lamda, which parse_input lowers if the walk series would
-            # otherwise diverge on the graphs it is given.
-            self._lamda = self.lamda
             self._initialized["lamda"] = True
+
+        # The user's lamda is never modified in place -- the value actually
+        # used is _lamda, which parse_input lowers if the walk series would
+        # otherwise diverge on the graphs it is given. Every fit starts again
+        # from the user's lamda, as an earlier one may have lowered it.
+        self._lamda = self.lamda
 
     # how far below the divergence bound to sit when lamda has to be lowered:
     # right at the bound inv(I - lamda W) is near singular
