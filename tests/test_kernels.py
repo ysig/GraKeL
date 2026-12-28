@@ -5,6 +5,7 @@ import os
 import sys
 import numpy as np
 
+from inspect import signature
 from itertools import combinations, permutations, product
 from math import comb
 from time import time
@@ -14,6 +15,7 @@ import numpy.testing as npt
 from numpy.testing import assert_array_less
 
 from scipy.sparse.csgraph import connected_components
+from scipy.sparse.linalg import eigs
 
 from sklearn.model_selection import train_test_split
 
@@ -478,6 +480,76 @@ def test_pyramid_match_values():
     # level and none in the 8 cells of the last one: 0 + (4 - 0)/2.
     K = PyramidMatch(with_labels=False).fit_transform([[edge], [path]])
     npt.assert_allclose(K, [[4, 2], [2, 16]])
+
+
+def test_pyramid_match_no_vertices():
+    """A graph without vertices is allowed, and matches nothing."""
+    edge = [{0: [1], 1: [0]}, {0: 'a', 1: 'b'}]
+    for empty in ([set(), {}], [np.zeros((0, 0)), {}]):
+        for with_labels in (True, False):
+            K = PyramidMatch(with_labels=with_labels).fit_transform([empty, edge])
+            npt.assert_allclose(K, [[0, 0], [0, 4]])
+
+
+def test_pyramid_match_largest_eigenvalues():
+    """The eigenvalues that are kept are the largest in magnitude."""
+    path_3 = [[0, 1, 0], [1, 0, 1], [0, 1, 0]]
+    path_4 = [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]]
+
+    # A path of 3 vertices has the eigenvalues 1.41, 0 and -1.41. Those of 1.41
+    # and -1.41 place its vertices at (.5, .5), (.71, .71) and (.5, .5), so all
+    # are in the upper of 2 cells. A path of 4 vertices has 2 in either cell.
+    # Matches in 1 cell: 3 x 2, in 2 cells: 2 x 2. In total 4 + (6 - 4)/2.
+    K = PyramidMatch(with_labels=False, L=2, d=2).fit_transform([[path_3], [path_4]])
+    npt.assert_allclose(K, [[6, 5], [5, 8]])
+
+    # Large graphs use another solver
+    rng = np.random.RandomState(0)
+    A = np.triu(rng.rand(410, 410) < 0.02, 1).astype(float)
+    A += A.T
+    values, vectors = np.linalg.eigh(A)
+    kept = np.sort(np.abs(values).argsort()[-6:])[::-1]
+    npt.assert_allclose(PyramidMatch()._embed(A), np.abs(vectors[:, kept]), atol=1e-8)
+
+
+def test_pyramid_match_repeatable():
+    """Neither a second run nor the numbering of the vertices changes the values."""
+    def path(n):
+        return np.eye(n, k=1) + np.eye(n, k=-1)
+
+    # All but two eigenvalues of a star are 0, so their eigenvectors are not unique
+    stars = [np.zeros((n, n)) for n in (12, 70)]
+    for A in stars:
+        A[0, 1:] = A[1:, 0] = 1.
+    graphs = [[A] for A in stars + [path(12)]]
+    K = PyramidMatch(with_labels=False).fit_transform(graphs)
+    for _ in range(3):
+        npt.assert_array_equal(PyramidMatch(with_labels=False).fit_transform(graphs), K)
+
+    # Some coordinates of these paths are 1/2, the boundary of two cells
+    for n in (3, 5):
+        orders = list(permutations(range(n)))
+        K = PyramidMatch(with_labels=False).fit_transform([[path(n)[np.ix_(p, p)]] for p in orders])
+        npt.assert_allclose(K, K[0, 0])
+
+    rng = np.random.RandomState(0)
+    graphs = [path(n) for n in (3, 4, 5, 7, 9, 11)]
+    K = PyramidMatch(with_labels=False).fit_transform([[A] for A in graphs])
+    for _ in range(5):
+        orders = [rng.permutation(len(A)) for A in graphs]
+        renumbered = [[A[np.ix_(p, p)]] for A, p in zip(graphs, orders)]
+        npt.assert_allclose(PyramidMatch(with_labels=False).fit_transform(renumbered), K)
+
+
+@pytest.mark.skipif('rng' not in signature(eigs).parameters,
+                    reason='the restarts of eigs cannot be repeated before SciPy 1.17')
+def test_pyramid_match_repeatable_large():
+    """Large graphs use another solver, which starts from random vectors."""
+    star = np.zeros((410, 410))
+    star[0, 1:] = star[1:, 0] = 1.
+    U = PyramidMatch()._embed(star)
+    for _ in range(3):
+        npt.assert_array_equal(PyramidMatch()._embed(star), U)
 
 
 def test_neighborhood_hash():
