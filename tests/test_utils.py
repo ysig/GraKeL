@@ -321,13 +321,30 @@ def test_read_data_two_labels(monkeypatch):
     assert len(set(labels.values())) == len(set(pairs)) == 12
 
 
+def test_read_data_graphs_without_nodes(tmp_path, monkeypatch):
+    """Graphs without nodes are left out together with their classes, as many of them in Fingerprint."""
+    # Graphs 1, 3 and 5 are only in the file of the classes
+    path = tmp_path / 'TINY'
+    path.mkdir()
+    (path / 'TINY_graph_indicator.txt').write_text('2\n4\n4\n')
+    (path / 'TINY_A.txt').write_text('2, 3\n3, 2\n')
+    (path / 'TINY_graph_labels.txt').write_text('6\n7\n8\n9\n10\n')
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setitem(dataset_metadata, 'TINY', {})
+
+    graphs = read_data('TINY')
+    assert graphs.data == [[{1: []}, {}, {}], [{(2, 3), (3, 2)}, {}, {}]]
+    assert list(graphs.target) == [7, 9]
+    degrees = read_data('TINY', produce_labels_nodes=True, as_graphs=True)
+    assert [g.get_labels(purpose='any') for g in degrees.data] == [{1: 0}, {2: 1, 3: 1}]
+    assert list(degrees.target) == [7, 9]
+
+
 def test_dataset_links():
-    """The link of a dataset leads to a zip file with the name of the dataset."""
+    """The link of a dataset leads to a zip file with exactly the name of the dataset."""
     site = 'https://www.chrsmrrs.com/graphkerneldatasets/'
-    # Without regard to upper and lower case, because of FINGERPRINT
-    wrong = [info['link'] for name, info in dataset_metadata.items()
-             if info['link'].lower() != (site + name + '.zip').lower()]
-    assert wrong == []
+    links = {name: info['link'] for name, info in dataset_metadata.items()}
+    assert links == {name: site + name + '.zip' for name in dataset_metadata}
 
 
 def test_torch_geometric():

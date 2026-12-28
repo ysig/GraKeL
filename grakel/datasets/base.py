@@ -49,7 +49,7 @@ dataset_metadata = {
                 "link": "https://www.chrsmrrs.com/graphkerneldatasets/ENZYMES.zip"},
     "Cuneiform": {"nl": True, "el": True, "na": True, "ea": True,
                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/Cuneiform.zip"},
-    "FINGERPRINT": {"nl": False, "el": False, "na": True, "ea": True,
+    "Fingerprint": {"nl": False, "el": False, "na": True, "ea": True,
                     "link": "https://www.chrsmrrs.com/graphkerneldatasets/Fingerprint.zip"},
     "FIRSTMM_DB": {"nl": True, "el": False, "na": True, "ea": True,
                    "link": "https://www.chrsmrrs.com/graphkerneldatasets/FIRSTMM_DB.zip"},
@@ -178,6 +178,7 @@ def read_data(
         is a dictionary from each node to the list of its neighbors instead.
         If the nodes have several labels each, every combination of them gets
         a number, in sorted order, which is the label of the node.
+        Graphs without nodes are left out, and so are their classes.
 
     classes : np.array, case_of_appearance=with_classes==True
         An one dimensional array of graph classes aligned with the lines
@@ -252,7 +253,7 @@ def read_data(
         # a node without edges has degree 0
         for (i, g) in ngc.items():
             node_labels[g][i] = 0
-        for i in range(1, len(Graphs)+1):
+        for i in Graphs.keys():
             node_labels[i].update(Counter(s for (s, d) in Graphs[i] if s != d))
 
     # Extract edge attributes
@@ -294,21 +295,21 @@ def read_data(
                 neighbors[g][s].append(d)
         Graphs.update(neighbors)
 
+    # Graphs without nodes have a class, but are in none of the other files
+    ids = sorted(Graphs.keys())
     Gs = list()
     if as_graphs:
-        for i in range(1, len(Graphs)+1):
+        for i in ids:
             Gs.append(Graph(Graphs[i], node_labels[i], edge_labels[i]))
     else:
-        for i in range(1, len(Graphs)+1):
+        for i in ids:
             Gs.append([Graphs[i], node_labels[i], edge_labels[i]])
 
     if with_classes:
-        classes = []
         with open(graph_classes_path, "r") as f:
-            for line in f:
-                classes.append(int(line[:-1]))
+            classes = {i: int(line) for (i, line) in enumerate(f, 1)}
 
-        classes = np.array(classes, dtype=int)
+        classes = np.array([classes[i] for i in ids], dtype=int)
         return Bunch(data=Gs, target=classes)
     else:
         return Bunch(data=Gs)
