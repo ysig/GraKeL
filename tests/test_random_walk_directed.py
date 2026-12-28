@@ -1,5 +1,6 @@
-"""The random walk kernels on directed graphs, and the kernels that are only defined for undirected ones."""
+"""The values of the random walk kernels, mainly on directed graphs, and the kernels that need undirected ones."""
 # License: BSD 3 clause
+from fractions import Fraction
 from itertools import product
 from math import comb
 from math import exp
@@ -109,21 +110,6 @@ def test_random_walk_directed_lamda(kernel):
     npt.assert_allclose(kernel(lamda=1.).fit_transform([acyclic]),
                         n**2 + sum(comb(n, k)**2 for k in range(2, n + 1)), rtol=1e-10)
 
-    # 15 cycles with 2 vertices, and an edge from each one to the next one: up
-    # to the limit of lamda=1, the longest walks that count are very long
-    n = 30
-    A = np.zeros((n, n))
-    A[range(n), [i ^ 1 for i in range(n)]] = 1
-    A[range(0, n - 2, 2), range(2, n, 2)] = 1
-    cycles = [A, dict.fromkeys(range(n), 'x')]
-    x, exact = np.ones(n), 0.
-    for k in range(4000):
-        exact += 0.9**k * x.sum()**2
-        x = A.dot(x)
-    npt.assert_allclose(kernel(lamda=0.9).fit_transform([cycles]), exact, rtol=1e-10)
-    with pytest.warns(RuntimeWarning, match='not reliable'):
-        kernel(lamda=0.9999).fit_transform([cycles])
-
     # Beyond the limit, where only transform can end up, there is no sum over
     # walks. As for undirected graphs, there is a warning, and both methods
     # still solve the same linear system.
@@ -136,6 +122,66 @@ def test_random_walk_directed_lamda(kernel):
         with pytest.warns(RuntimeWarning, match='no longer converges'):
             K.append(rw_kernel.transform([dense, cycle]))
     npt.assert_allclose(*K, rtol=1e-6)
+
+
+def row_of_cycles(cycles):
+    """Cycles with 2 vertices, and an edge from each one to the next one."""
+    n = 2*cycles
+    A = np.zeros((n, n))
+    A[range(n), [i ^ 1 for i in range(n)]] = 1
+    A[range(0, n - 2, 2), range(2, n, 2)] = 1
+    order = np.random.RandomState(0).permutation(n)
+    return [A[order][:, order], dict.fromkeys(range(n), 'x')]
+
+
+@pytest.mark.parametrize('kernel', [RandomWalk, RandomWalkLabeled])
+@pytest.mark.parametrize('method_type', ['fast', 'baseline'])
+@pytest.mark.parametrize('lamda', [0.9, 0.995, 0.99999])
+def test_random_walk_directed_near_limit(kernel, method_type, lamda):
+    """Up to the limit of lamda, which is 1 here, the values are right even if very long walks count."""
+    graph = row_of_cycles(15)
+    walks, x = [], np.ones(30, dtype=object)
+    for _ in range(60):
+        walks.append(int(x.sum())**2)
+        x = graph[0].astype(int).dot(x)
+
+    # The number of pairs of walks with 2m steps, or with 2m + 1, is a
+    # polynomial in m. So the exact sum over all m follows from its differences.
+    exact, z = 0, Fraction(lamda)**2
+    for start in (0, 1):
+        differences = walks[start::2]
+        for j in range(29):
+            exact += Fraction(lamda)**start * differences[0] * z**j / (1 - z)**(j + 1)
+            differences = [b - a for a, b in zip(differences, differences[1:])]
+        assert differences == [0]
+
+    rw_kernel = kernel(lamda=lamda, method_type=method_type)
+    npt.assert_allclose(rw_kernel.fit_transform([graph]), float(exact), rtol=1e-8)
+    assert rw_kernel._lamda == lamda
+
+
+def test_random_walk_near_limit_large():
+    """With labels, large graphs are the only ones that cannot be calculated in this case."""
+    graph = row_of_cycles(23)
+    with pytest.warns(RuntimeWarning, match='not reliable'):
+        RandomWalkLabeled(lamda=0.9999).fit_transform([graph])
+
+    # Without labels, there is no limit for the size. But this value is larger
+    # than any float.
+    assert RandomWalk(lamda=1 - 1e-8).fit_transform([graph]) == np.inf
+
+
+@pytest.mark.parametrize('kernel', [RandomWalk, RandomWalkLabeled])
+@pytest.mark.parametrize('share', [0.9, 0.99, 0.9999])
+def test_random_walk_undirected_near_limit(kernel, share):
+    """Up to the limit of lamda, the solver takes as many steps as it needs."""
+    n = 100
+    path = np.eye(n, k=1) + np.eye(n, k=-1)
+    w, v = np.linalg.eigh(path)
+    lamda, weights = share/w.max()**2, v.sum(axis=0)**2
+    exact = weights.dot(1/(1 - lamda*np.outer(w, w))).dot(weights)
+    K = kernel(lamda=lamda).fit_transform([[path, dict.fromkeys(range(n), 'x')]])
+    npt.assert_allclose(K, exact, rtol=1e-9)
 
 
 @pytest.mark.parametrize('kernel', [RandomWalk, RandomWalkLabeled])
