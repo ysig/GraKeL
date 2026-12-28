@@ -20,7 +20,8 @@ included in the embedding, even when ``n_iter=0``.
   colors. The ground cost is the fraction of steps at which two nodes have
   different colors. The color classes are nested, so the exact transport
   distance is the average, over steps, of one minus the overlap of the two
-  normalized color histograms. A sparse adjacency matrix supplied in a graph
+  normalized color histograms. The Gram matrix is always positive semidefinite
+  (Theorem 1 of the paper). A sparse adjacency matrix supplied in a graph
   tuple is processed without converting it to a dense matrix.
 * **Continuous attributes (``with_attributes=True``).** Each step averages
   a node's current vector with the sum of its neighbors' vectors weighted
@@ -40,6 +41,13 @@ be finite and have a common dimension across graphs. They are used in their
 original units; apply any desired feature scaling consistently to training
 and test data. Edge weights affect continuous propagation; zero entries
 denote absent edges. Separate edge labels are ignored.
+
+``gamma`` has to fit the scale of the distances. With labels, no distance is
+larger than 1. With attributes, the distances grow with the scale of the
+attributes, and if they are large, all values between different graphs are
+close to zero. In the paper, attributes with several dimensions are normalized
+first, unless they are coordinates, and ``gamma`` is selected between
+:math:`10^{-4}` and :math:`10` by cross-validation.
 
 .. doctest::
 

@@ -54,6 +54,12 @@ inside the kernel calculation.
 +----------------------------------------------------------+----------------+---------------+----------------+----------------+
 | graph_hopper                                             | Nonce-Behavior | Ignores       | Needs          | Ignores        |
 +----------------------------------------------------------+----------------+---------------+----------------+----------------+
+| wasserstein_weisfeiler_lehman, WWL,                      | Optional       | Ignores       | Nonce-Behavior | Ignores        |
+| [:code:`with_attributes=False`]                          |                |               |                |                |
++----------------------------------------------------------+----------------+---------------+----------------+----------------+
+| wasserstein_weisfeiler_lehman, WWL,                      | Nonce-Behavior | Ignores       | Optional       | Ignores        |
+| :code:`with_attributes=True`                             |                |               |                |                |
++----------------------------------------------------------+----------------+---------------+----------------+----------------+
 | weisfeiler_lehman                                        | Needs          | *base_kernel* | *base_kernel*  | *base_kernel*  |
 +----------------------------------------------------------+----------------+---------------+----------------+----------------+
 | hadamard_code                                            | Needs          | *base_kernel* | *base_kernel*  | *base_kernel*  |
