@@ -29,6 +29,57 @@ What's New
     :code:`SubgraphMatching` could fail after a change.
   + :code:`CoreFramework` ignored the :code:`min_core` given to its
     constructor and always used all the cores. It now has an effect.
+  + The kernel values of :code:`PyramidMatch` change:
+
+    * The matches were added up once for every level of the pyramid, and not
+      once in total. Found and fixed by
+      `@Egbertjing <https://github.com/Egbertjing>`__
+      (`#149 <https://github.com/ysig/GraKeL/pull/149>`_).
+    * Graphs with one vertex more than the dimension :code:`d`, so 7 vertices
+      by default, were embedded with the wrong eigenvectors: the most negative
+      eigenvalue was dropped, and not the one that is smallest in magnitude.
+    * Some values were different in every run (about 8% of them on MUTAG),
+      because the eigenvectors depended on random numbers.
+    * Rounding errors decided the cell of a vertex on the boundary of two
+      cells. This is common in small graphs: for graphs with 5 or 6 vertices,
+      most of the values change.
+    * Graphs without edges, or without vertices, no longer fail.
+
+  + Vertices without edges now count in every kernel. If a graph is written as
+    a set of edges, only its labels show these vertices, and most kernels
+    ignored them. The kernel values of such graphs are now the same as for the
+    adjacency matrix. They change in most kernels, but not in
+    :code:`VertexHistogram`, :code:`EdgeHistogram`, :code:`ShortestPath`,
+    :code:`ShortestPathAttr`, :code:`GraphletSampling` with its default
+    settings, and :code:`WeisfeilerLehman` with one of these.
+
+    * A label now always adds its vertex to the graph, so the labels of
+      vertices that do not belong to it have to be left out.
+    * In a dataset without node labels, :code:`fetch_dataset` returns these
+      graphs as dictionaries from each node to its neighbors, because a set of
+      edges would not show all the nodes.
+
+  + The default method of :code:`RandomWalkLabeled` compared the two labels of
+    an edge in the wrong order, so the values were wrong for graphs with more
+    than one label (by up to 1.6% on MUTAG). For undirected graphs, they are
+    now the same as with :code:`method_type="baseline"`.
+  + A kernel no longer depends on the kernels that used the same :code:`Graph`
+    objects before. After :code:`ShortestPath`, for example,
+    :code:`WeisfeilerLehman` gave wrong values or failed, unless the vertices
+    were named 0, 1, 2 and so on: :code:`Graph.get_edge_dictionary` returned
+    positions instead of names if the graph also had an adjacency matrix.
+  + SciPy sparse matrices gave wrong values in :code:`GraphHopper`,
+    :code:`GraphletSampling`, :code:`MultiscaleLaplacian` and
+    :code:`RandomWalkLabeled`, and could fail in :code:`HadamardCode`,
+    :code:`Propagation`, :code:`RandomWalk` and :code:`SvmTheta`. They now give
+    the same values as arrays.
+  + :code:`WeisfeilerLehmanOptimalAssignment` with :code:`sparse=True` failed
+    when it transformed fewer graphs than it was fitted on, and gave wrong
+    values for as many or more.
+  + These no longer fail: vertices without edges in :code:`GraphHopper`, graphs
+    without edges in :code:`LovaszTheta` and in the kernels that need edge
+    labels, graphs with one vertex in :code:`SvmTheta`, :code:`Graph` objects
+    in :code:`HadamardCode`, and :code:`from grakel.kernels import *`.
 
 - Version **0.1.12**
 

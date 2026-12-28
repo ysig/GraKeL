@@ -428,8 +428,8 @@ class GraphletSampling(Kernel):
                                       'index: '+str(idx))
                         continue
                     else:
-                        A = Graph(x[0], {}, {},
-                                  self._graph_format).get_adjacency_matrix()
+                        # the labels only tell which vertices have no edges
+                        A = Graph(*x[:2]).get_adjacency_matrix()
                 else:
                     raise TypeError('each element of X must be either a ' +
                                     'graph or an iterable with at least 1 ' +

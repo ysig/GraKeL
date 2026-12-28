@@ -8,6 +8,8 @@ import warnings
 import numpy as np
 import pickle
 
+import grakel
+
 from grakel.datasets import generate_dataset
 
 from grakel import GraphKernel
@@ -53,6 +55,13 @@ except ImportError:
 def is_picklable(obj):
     pickle.dumps(obj)
     return True
+
+
+def test_public_names():
+    """Every name that a module offers has to exist, or "import *" fails."""
+    for module in (grakel, grakel.kernels, grakel.datasets):
+        for name in getattr(module, '__all__', []):
+            assert hasattr(module, name)
 
 
 def test_random_walk():
@@ -492,6 +501,7 @@ if __name__ == "__main__":
     warnings.filterwarnings("once")
     verbose = True
 
+    test_public_names()
     test_random_walk()
     test_random_walk_labels()
     test_shortest_path()

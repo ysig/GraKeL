@@ -54,7 +54,8 @@ class Graph:
             + for adjacency matrix labels should be given to numbers starting
               from 0 and ending in N-1, where the matrix has size N by N
 
-            + for dictionary labels should correspond to all keys
+            + for dictionary labels should correspond to all keys. A vertex
+              that has a label belongs to the graph, even if it has no edges.
 
     edge_labels : dict, default=None
         A labels dictionary corresponding to all edges of the graph
@@ -254,7 +255,7 @@ class Graph:
                 'Invalid graph format for function change format' +
                 '. Valid formats are "all", "dictionary", "adjacency"')
         else:
-            if (graph_format is not self._format):
+            if graph_format != self._format:
                 past_format = self._format
                 self._format = graph_format
                 if past_format == "adjacency":
@@ -702,6 +703,7 @@ class Graph:
 
         return_none : bool
             Defines if get_labels can return None in case of label absence, or raise an error.
+            A graph without edges is not missing its edge labels: they are an empty dictionary.
 
         Returns
         -------
@@ -739,7 +741,9 @@ class Graph:
                     if self.construct_label:
                         self.construct_labels(label_type, purpose)
                     else:
-                        if return_none:
+                        if not self.adjacency_matrix.any():
+                            return dict()
+                        elif return_none:
                             return None
                         else:
                             raise ValueError('Graph does not have any labels for edges.')
@@ -763,7 +767,9 @@ class Graph:
                     if self.construct_label:
                         self.construct_labels(label_type, purpose)
                     else:
-                        if return_none:
+                        if not any(self.edge_dictionary.values()):
+                            return dict()
+                        elif return_none:
                             return None
                         else:
                             raise ValueError('Graph does not have any labels for edges.')
@@ -891,7 +897,7 @@ class Graph:
             Sorted list of vertices.
 
         """
-        if bool(vertices):
+        if vertices is not None:
             # vertices to list
             lov = list(vertices)
 
@@ -1014,6 +1020,14 @@ class Graph:
                 is_edge_dictionary(edge_dictionary, True)
             if not is_edge_dict:
                 raise ValueError('unsupported edge_dictionary format')
+
+            # A vertex without edges may only be known by its label
+            if isinstance(self.node_labels, dict):
+                isolated = {v: dict() for v in self.node_labels if v not in vertices}
+                if isolated:
+                    vertices.update(isolated)
+                    # a new dictionary, because the old one may be the user's
+                    edge_dictionary_refined = {**edge_dictionary_refined, **isolated}
 
             # Save dictionary, vertices @self if needed
             if (self._format == "all" or self._format == "dictionary"):
@@ -1182,7 +1196,8 @@ class Graph:
     def get_edge_dictionary(self):
         """Get the edge dictionary.
 
-        Format agnostic method.
+        Format agnostic method. The vertices are named as in the labels for
+        the purpose "dictionary".
 
         Parameters
         ----------
@@ -1194,7 +1209,7 @@ class Graph:
             Returns the edge_dictionary of the current graph.
 
         """
-        if self._format != "dictionary":
+        if self._format == "adjacency":
             idx_i, idx_j = np.where(self.adjacency_matrix > 0)
             edge_dictionary = {i: dict() for i in range(0, self.n)}
             for (i, j) in zip(idx_i, idx_j):
@@ -1470,7 +1485,7 @@ class Graph:
                         get_correct(k): self.node_labels[k]
                         for k in self.node_labels.keys() if k in vertices}
                 if bool(self.edge_labels):
-                    subgraph.index_edge_labels = {
+                    subgraph.edge_labels = {
                         (get_correct(i), get_correct(j)):
                             self.edge_labels[(i, j)]
                         for (i, j) in self.edge_labels
@@ -1568,10 +1583,10 @@ def is_adjacency(g, transform=False):
             return True
     elif isspmatrix(g):
         if transform:
-            return True, g.todense()
+            return True, g.toarray()
         else:
             return True
-    elif type(g) is list and all(
+    elif type(g) is list and len(g) > 0 and all(
             isinstance(l, list) and
             all(isinstance(i, numbers.Number) for i in l) for l in g):
         if transform:
@@ -1639,8 +1654,7 @@ def is_edge_dictionary(g, transform=False):
                 for (k, v) in g.items():
                     vertices_key.add(k)
                     vertices_val |= set(v)
-                    for kp in v:
-                        nested_dict_add(edge_dict, 1., k, kp)
+                    edge_dict[k] = {kp: 1. for kp in v}
 
                 # intialise empty edges
                 v_dif = vertices_val - vertices_key

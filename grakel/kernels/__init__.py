@@ -28,7 +28,6 @@ from grakel.kernels.core_framework import CoreFramework
 from grakel.kernels.weisfeiler_lehman_optimal_assignment import WeisfeilerLehmanOptimalAssignment
 
 __all__ = [
-    "default_executor",
     "Kernel",
     "GraphletSampling",
     "RandomWalk",
