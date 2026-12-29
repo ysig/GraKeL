@@ -541,7 +541,9 @@ Other kernels
 * :code:`GraphHopper` with :code:`kernel_type="bridge"` returned NaN for a few
   pairs of graphs. The distance between two equal attributes is 0, but rounding
   made it the square root of a negative number. A function as
-  :code:`kernel_type` always failed, although the documentation allows it.
+  :code:`kernel_type` always failed, although the documentation allows it. See
+  :ref:`the example <graph_hopper>`, which compares labels and attributes
+  together.
 
 * :code:`CoreFramework` and :code:`MultiscaleLaplacian` are only defined for
   undirected graphs. For directed ones, they now raise an error that says so.

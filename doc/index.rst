@@ -127,6 +127,10 @@ What's New
     takes effect.
   + :code:`GraphKernel` passes its :code:`random_state` on to
     :code:`NeighborhoodHash`, as it does for the other kernels.
+  + :code:`GraphHopper` can use your own function to compare vertices, for
+    example by labels and attributes together: see :ref:`the example
+    <graph_hopper>` (`#118 <https://github.com/ysig/GraKeL/issues/118>`_).
+    Before, this always failed.
   + Several kernels no longer fail for graphs without edges, or with only one
     vertex. :code:`from grakel.kernels import *` no longer fails either.
   + All kernels accept the sparse arrays of SciPy, and not only its sparse
