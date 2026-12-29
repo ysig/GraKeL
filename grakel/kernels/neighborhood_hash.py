@@ -3,6 +3,8 @@
 # License: BSD 3 clause
 import warnings
 
+import numpy as np
+
 from grakel.graph import Graph
 from grakel.kernels import Kernel
 
@@ -10,6 +12,7 @@ from sklearn.utils import check_random_state
 from sklearn.utils.validation import check_is_fitted
 
 from collections.abc import Iterable
+
 
 class NeighborhoodHash(Kernel):
     """Neighborhood hashing kernel as proposed in :cite:`Hido2009ALG`.
@@ -22,8 +25,9 @@ class NeighborhoodHash(Kernel):
     nh_type : str, valid_types={"simple", "count_sensitive"}, default="simple"
         The existing neighborhood hash type as defined in :cite:`Hido2009ALG`.
 
-    bytes : int, default=2
-        Byte size of hashes.
+    bits : int, default=8
+        The number of bits of each hash. With more bits, different labels and
+        neighborhoods less often have the same hash by chance.
 
     random_state :  RandomState or int, default=None
         A random number generator instance or an int to initialize a RandomState as a seed.
@@ -88,42 +92,32 @@ class NeighborhoodHash(Kernel):
             self._mask = self._max_number-1
             self._initialized["bits"] = True
 
-    def fit(self, X, y=None):
-        """Fit a dataset, for a transformer.
+    def parse_input(self, X):
+        """Parse and check the given input for the neighborhood hash kernel.
 
         Parameters
         ----------
         X : iterable
+            For the input to pass the test, we must have:
             Each element must be an iterable with at most three features and at
             least one. The first that is obligatory is a valid graph structure
             (adjacency matrix or edge_dictionary) while the second is
             node_labels and the third edge_labels (that fitting the given graph
-            format). The train samples.
-
-        y : None
-            There is no need of a target in a transformer, yet the pipeline API
-            requires this parameter.
+            format).
 
         Returns
         -------
-        self : object
-        Returns self.
+        out : list
+            For each graph, a dictionary with the output of the neighborhood
+            hashing function for all levels from 0 up to self.R-1.
 
         """
-        self._method_calling = 1
-        self._is_transformed = False
-        # Input validation and parsing
-        self.initialize()
-        if X is None:
-            raise ValueError('`fit` input cannot be None')
+        if not isinstance(X, Iterable):
+            raise TypeError('input must be an iterable\n')
         else:
-            if not isinstance(X, Iterable):
-                raise TypeError('input must be an iterable\n')
-
             i = 0
-            out = list()
             gs = list()
-            self._labels_hash_dict, labels_hash_set = dict(), set()
+            labels_hash_set = set()
             for (idx, x) in enumerate(iter(X)):
                 is_iter = isinstance(x, Iterable)
                 if is_iter:
@@ -136,190 +130,81 @@ class NeighborhoodHash(Kernel):
                     elif len(x) == 1:
                         warnings.warn(
                             'Ignoring empty element on index: '
-                            + str(i) + '\nLabels must be provided.')
+                            + str(idx) + '\nLabels must be provided.')
+                        continue
                     else:
                         x = Graph(x[0], x[1], {}, self._graph_format)
-                        vertices = list(x.get_vertices(purpose="any"))
-                        Labels = x.get_labels(purpose="any")
-                elif type(x) is Graph:
-                    vertices = list(x.get_vertices(purpose="any"))
-                    Labels = x.get_labels(purpose="any")
-                else:
+                elif type(x) is not Graph:
                     raise TypeError('each element of X must be either '
                                     'a graph object or a list with at '
                                     'least a graph like object and '
                                     'node labels dict \n')
 
-                g = (vertices, Labels,
-                     {n: x.neighbors(n, purpose="any") for n in vertices})
+                vertices = list(x.get_vertices(purpose="any"))
+                labels = x.get_labels(purpose="any")
+                neighbors = {n: x.neighbors(n, purpose="any") for n in vertices}
 
                 # collect all the labels
-                labels_hash_set |= set(Labels.values())
-                gs.append(g)
+                labels_hash_set |= set(labels.values())
+                gs.append((vertices, labels, neighbors))
                 i += 1
 
             if i == 0:
                 raise ValueError('parsed input is empty')
 
-            # Hash labels
-            if len(labels_hash_set) > self._max_number:
-                warnings.warn('Number of labels is smaller than'
-                              'the biggest possible.. '
-                              'Collisions will appear on the '
-                              'new labels.')
-
-                # If labels exceed the biggest possible size
-                nl, nrl = list(), len(labels_hash_set)
-                while nrl > self._max_number:
-                    nl += self.random_state_.choice(self._max_number,
-                                                    self._max_number,
-                                                    replace=False).tolist()
-                    nrl -= self._max_number
-                if nrl > 0:
-                    nl += self.random_state_.choice(self._max_number,
-                                                    nrl,
-                                                    replace=False).tolist()
-                # unify the collisions per element.
-
-            else:
-                # else draw n random numbers.
-                nl = self.random_state_.choice(self._max_number, len(labels_hash_set),
-                                               replace=False).tolist()
-
-            self._labels_hash_dict = dict(zip(labels_hash_set, nl))
+            # Hash labels: in transform, those of fit keep their hash
+            if self._method_calling in [1, 2]:
+                self._labels_hash_dict = dict()
+            self._hash_labels([label for label in labels_hash_set
+                               if label not in self._labels_hash_dict])
 
             # for all graphs
-            for vertices, labels, neighbors in gs:
-                new_labels = {v: self._labels_hash_dict[l]
-                              for v, l in labels.items()}
-                g = (vertices, new_labels, neighbors,)
-                gr = {0: self.NH_(g)}
-                for r in range(1, self.R):
-                    gr[r] = self.NH_(gr[r-1])
-
-                # save the output for all levels
-                out.append(gr)
-
-        self.X = out
-
-        # Return the transformer
-        return self
-
-    def fit_transform(self, X, y=None):
-        """Fit and transform, on the same dataset.
-
-        Parameters
-        ----------
-        X : iterable
-            Each element must be an iterable with at most three features and at
-            least one. The first that is obligatory is a valid graph structure
-            (adjacency matrix or edge_dictionary) while the second is
-            node_labels and the third edge_labels (that fitting the given graph
-            format). If None the kernel matrix is calculated upon fit data.
-            The test samples.
-
-        y : None
-            There is no need of a target in a transformer, yet the pipeline API
-            requires this parameter.
-
-        Returns
-        -------
-        K : numpy array, shape = [n_targets, n_input_graphs]
-            corresponding to the kernel matrix, a calculation between
-            all pairs of graphs between target an features
-
-        """
-        self._method_calling = 2
-        self.fit(X)
-
-        # Transform - calculate kernel matrix
-        # Output is always normalized
-        return self._calculate_kernel_matrix()
-
-    def transform(self, X):
-        """Calculate the kernel matrix, between given and fitted dataset.
-
-        Parameters
-        ----------
-        X : iterable
-            Each element must be an iterable with at most three features and at
-            least one. The first that is obligatory is a valid graph structure
-            (adjacency matrix or edge_dictionary) while the second is
-            node_labels and the third edge_labels (that fitting the given graph
-            format). If None the kernel matrix is calculated upon fit data.
-            The test samples.
-
-        Returns
-        -------
-        K : numpy array, shape = [n_targets, n_input_graphs]
-            corresponding to the kernel matrix, a calculation between
-            all pairs of graphs between target an features
-
-        """
-        self._method_calling = 3
-        # Check is fit had been called
-        check_is_fitted(self, ['X'])
-
-        # Input validation and parsing
-        if X is None:
-            raise ValueError('`transform` input cannot be None')
-        else:
-            if not isinstance(X, Iterable):
-                raise TypeError('input must be an iterable\n')
-
-            i = 0
             out = list()
-            for (idx, x) in enumerate(iter(X)):
-                is_iter = isinstance(x, Iterable)
-                if is_iter:
-                    x = list(x)
-                if is_iter and len(x) in [0, 1, 2, 3]:
-                    if len(x) == 0:
-                        warnings.warn('Ignoring empty element on index: '
-                                      + str(idx))
-                        continue
-                    elif len(x) == 1:
-                        warnings.warn(
-                            'Ignoring empty element on index: '
-                            + str(i) + '\nLabels must be provided.')
-                    else:
-                        x = Graph(x[0], x[1], {}, self._graph_format)
-                        vertices = list(x.get_vertices(purpose="any"))
-                        Labels = x.get_labels(purpose="any")
-                elif type(x) is Graph:
-                    vertices = list(x.get_vertices(purpose="any"))
-                    Labels = x.get_labels(purpose="any")
-                else:
-                    raise TypeError('each element of X must be either '
-                                    'a graph object or a list with at '
-                                    'least a graph like object and '
-                                    'node labels dict \n')
-
-                # Hash based on the labels of fit
-                new_labels = {v: self._labels_hash_dict.get(l, None)
-                              for v, l in Labels.items()}
-
-                # Radix sort the other
-                g = ((vertices, new_labels) +
-                     ({n: x.neighbors(n, purpose="any")
-                       for n in vertices},))
-
-                gr = {0: self.NH_(g)}
+            for (vertices, labels, neighbors) in gs:
+                new_labels = {v: self._labels_hash_dict[label]
+                              for (v, label) in labels.items()}
+                gr = {0: self.NH_((vertices, new_labels, neighbors))}
                 for r in range(1, self.R):
                     gr[r] = self.NH_(gr[r-1])
 
                 # save the output for all levels
                 out.append(gr)
-                i += 1
 
-                if i == 0:
-                    raise ValueError('parsed input is empty')
+            return out
 
-        # Transform - calculate kernel matrix
-        # Output is always normalized
-        km = self._calculate_kernel_matrix(out)
-        self._is_transformed = True
-        return km
+    def _hash_labels(self, labels):
+        """Give new labels a random hash, that no other label has.
+
+        Parameters
+        ----------
+        labels : list
+            The labels that have no hash yet.
+
+        Returns
+        -------
+        None.
+
+        """
+        if len(labels) == 0:
+            return
+
+        unused = np.ones(self._max_number, dtype=bool)
+        unused[list(self._labels_hash_dict.values())] = False
+        unused = np.flatnonzero(unused)
+        if len(labels) > len(unused):
+            warnings.warn('There are more labels than hashes with ' +
+                          str(self.bits) + ' bits, so some labels ' +
+                          'will have the same one.')
+
+        nl = list()
+        while len(nl) < len(labels):
+            nl += self.random_state_.choice(unused,
+                                            min(len(labels) - len(nl), len(unused)),
+                                            replace=False).tolist()
+            # If all of them are used, start again
+            unused = np.arange(self._max_number)
+
+        self._labels_hash_dict.update(zip(labels, nl))
 
     def pairwise_operation(self, x, y):
         """Calculate a pairwise kernel between two elements.
@@ -358,11 +243,14 @@ class NeighborhoodHash(Kernel):
             This consists of each element calculated with itself.
 
         """
+        # Check is fit had been called
+        check_is_fitted(self, ['X'])
         # Output is always normalized
+        X_diag = np.ones(len(self.X))
         if self._is_transformed:
-            return 1.0, 1.0
+            return X_diag, np.ones(len(self._Y))
         else:
-            return 1.0
+            return X_diag
 
     def ROT(self, n, d):
         """`rot` operation for binary numbers.
@@ -407,14 +295,10 @@ class NeighborhoodHash(Kernel):
         vertices, labels, neighbors = G
         new_labels = dict()
         for u in vertices:
-            if (labels[u] is None or
-                    any(labels[n] is None for n in neighbors[u])):
-                new_labels[u] = None
-            else:
-                label = self.ROT(labels[u], 1)
-                for n in neighbors[u]:
-                    label ^= labels[n]
-                new_labels[u] = label
+            label = self.ROT(labels[u], 1)
+            for n in neighbors[u]:
+                label ^= labels[n]
+            new_labels[u] = label
         return tuple(self._vertex_sort(vertices, new_labels)) + (neighbors,)
 
     def neighborhood_hash_count_sensitive(self, G):
@@ -436,13 +320,9 @@ class NeighborhoodHash(Kernel):
         vertices, labels, neighbors = G
         new_labels = dict()
         for u in vertices:
-            if (labels[u] is None or
-                    any(labels[n] is None for n in neighbors[u])):
-                new_labels[u] = None
-            else:
-                label = self.ROT(labels[u], 1)
-                label ^= self.radix_sort_rot([labels[n] for n in neighbors[u]])
-                new_labels[u] = label
+            label = self.ROT(labels[u], 1)
+            label ^= self.radix_sort_rot([labels[n] for n in neighbors[u]])
+            new_labels[u] = label
 
         return tuple(self._vertex_sort(vertices, new_labels)) + (neighbors,)
 
@@ -520,12 +400,7 @@ class NeighborhoodHash(Kernel):
             The sorted vertices based on labels and labels for vertices.
 
         """
-        if self._method_calling == 3:
-            return (sorted(list(vertices),
-                           key=lambda x: float('inf')
-                           if labels[x] is None else labels[x]), labels)
-        else:
-            return (sorted(vertices, key=lambda x: labels[x]), labels)
+        return (sorted(vertices, key=lambda x: labels[x]), labels)
 
 
 def nh_compare_labels(Gx, Gy):
@@ -556,8 +431,6 @@ def nh_compare_labels(Gx, Gy):
     while a < nv_x and b < nv_y:
         la = Lx[vx[a]]
         lb = Ly[vy[b]]
-        if la is None:
-            break
         if la == lb:
             c += 1
             a += 1
