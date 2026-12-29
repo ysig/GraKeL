@@ -6,6 +6,7 @@ import warnings
 import numpy as np
 
 from scipy.linalg import eigvalsh
+from sklearn.svm import OneClassSVM
 from sklearn.utils import check_random_state
 
 from grakel.kernels import Kernel
@@ -36,7 +37,7 @@ class SvmTheta(Kernel):
 
     n_samples : int, default=50
         Number of samples from each graph, divided evenly among the sizes of the subsets.
-        The default metric needs no samples: its values are exact.
+        The default metric needs no samples: it uses the exact mean of all subsets.
 
     subsets_size_range : tuple, len=2, default=(2,8)
         (min, max) size of the vertex set of sampled subgraphs.
@@ -145,7 +146,8 @@ class SvmTheta(Kernel):
                                     'graph or an iterable with at least 1 ' +
                                     'and at most 3 elements\n')
                 i += 1
-                dual_coefs = _calculate_svm_theta_(x.get_adjacency_matrix())
+                dual_coefs = _calculate_svm_theta_(x.get_adjacency_matrix(),
+                                                   only_sum=self.metric_ is _inner)
                 out.append(self._calculate_svm_theta_levels_(dual_coefs))
 
             if i == 0:
@@ -197,13 +199,17 @@ class SvmTheta(Kernel):
         return [np.sum(dual_coefs[level], axis=1) for level in subsets]
 
 
-def _calculate_svm_theta_(A):
+def _calculate_svm_theta_(A, only_sum=False):
     """Calculate the svm theta for the given graph.
 
     Parameters
     ----------
     A: np.array, ndim=2
         A square numpy array corresponding to the adjacency matrix.
+
+    only_sum: bool, default=False
+        Defines if only the sum of the coefficients has to be accurate, which
+        takes less time for large graphs.
 
     Returns
     -------
@@ -212,14 +218,29 @@ def _calculate_svm_theta_(A):
 
     """
     # The kernel is defined for undirected graphs, without weights and self loops
-    A = A > min_weight
-    A = (A | A.T).astype(float)
-    np.fill_diagonal(A, .0)
+    K = A > min_weight
+    K = (K | K.T).astype(float)
+    np.fill_diagonal(K, .0)
+    n = K.shape[0]
+    if not K.any():
+        # Without edges, the coefficient of every vertex is 1
+        return np.ones(shape=(n,))
 
     # K is positive semidefinite if rho is at least the absolute value of the
     # lowest eigenvalue. The authors take a rho that is higher by 1e-5: this
     # leaves only one solution, which does not depend on the order of vertices.
-    rho = 1e-5
-    if len(A):
-        rho -= eigvalsh(A, subset_by_index=(0, 0))[0]
-    return one_class_svm(A/rho + np.eye(len(A)))
+    rho = 1e-5 - eigvalsh(K, lower=False, subset_by_index=(0, 0))[0]
+    K /= rho
+    np.fill_diagonal(K, 1.)
+
+    if n <= 128 or not only_sum:
+        return one_class_svm(K)
+
+    # No coefficient of the solution is above 1, and their sum is at least
+    # n^2/sum(K). With this nu, the coefficients of the svm have exactly this
+    # sum. So they never reach their limit of 1, and only have to be rescaled.
+    svm = OneClassSVM(kernel="precomputed", nu=n/np.sum(K))
+    svm.fit(K)
+    alphas = np.zeros(shape=(n,))
+    np.put(alphas, svm.support_, svm.dual_coef_[0])
+    return alphas*np.sum(alphas)/alphas.dot(K).dot(alphas)

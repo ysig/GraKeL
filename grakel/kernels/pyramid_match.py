@@ -188,11 +188,16 @@ class PyramidMatch(Kernel):
             Lambda, U = eigs(csr_matrix(A, dtype=float), k=self.d, ncv=ncv, v0=v0,
                              **_eigs_seed)
         else:
-            undirected = (A == A.T).all()
-            Lambda, U = np.linalg.eigh(A) if undirected else np.linalg.eig(A)
-            largest = np.abs(Lambda).argsort()[::-1][:self.d]
-            Lambda, U = Lambda[largest], U[:, largest]
-        return np.absolute(U[:, Lambda.argsort()[::-1]])
+            if np.array_equal(A, A.T):
+                Lambda, U = np.linalg.eigh(A)
+            else:
+                Lambda, U = np.linalg.eig(A)
+            # Keep the eigenvalues that are largest in magnitude
+            idx = np.absolute(Lambda).argsort()[::-1][:self.d]
+            Lambda, U = Lambda[idx], U[:, idx]
+        idx = Lambda.argsort()[::-1]
+        # Replace all components by their absolute values
+        return np.absolute(U[:, idx])
 
     def _histogram_calculation(self, Us, *args):
         """Calculate histograms.
@@ -268,11 +273,26 @@ class PyramidMatch(Kernel):
 
     @staticmethod
     def _cells(u, k):
-        """Find the cell of each coordinate, among k cells of equal size."""
+        """Find the cell of each vertex along each dimension.
+
+        Parameters
+        ----------
+        u : np.array, ndim=2
+            The embedding of the vertices, as produced from `_embed`.
+
+        k : int
+            The number of cells of equal size along each dimension.
+
+        Returns
+        -------
+        T : np.array, ndim=2
+            The index of the cell of each coordinate.
+
+        """
         # A coordinate on the boundary of two cells, such as 0.5, belongs to the
         # upper one. Without rounding, numerical errors would decide.
         T = np.floor(np.round(u*k, 10))
-        T[T == k] = k-1
+        T[np.where(T == k)] = k-1
         return T
 
     def pairwise_operation(self, x, y):

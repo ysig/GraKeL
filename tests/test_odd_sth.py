@@ -52,6 +52,7 @@ def trees(graph, h=None):
     n = len(labels)
 
     def tree(v, level, depth):
+        """Write out the tree below v."""
         below = [tree(u, level, depth) for u in neighbors[v] if level[u] == level[v] + 1 <= depth]
         return (labels[v], *sorted(below, key=repr))
 
@@ -67,6 +68,7 @@ def trees(graph, h=None):
 def by_definition(graphs, h=None, lamda=1.):
     """Add the weights of all pairs of equal trees."""
     def size(tree):
+        """Count the vertices of a tree."""
         return 1 + sum(map(size, tree[1:]))
 
     found = [trees(graph, h) for graph in graphs]
@@ -133,6 +135,7 @@ def test_names_and_order_of_vertices(h):
     rs = np.random.RandomState(2)
 
     def shuffled(x):
+        """Return the elements of x in another order."""
         x = list(x)
         return [x[i] for i in rs.permutation(len(x))]
 
@@ -175,7 +178,7 @@ def test_transform(normalize):
     for _ in range(2):
         npt.assert_allclose(kernel.transform(graphs[8:]), K[8:, :8])
         npt.assert_allclose(kernel.transform(graphs[:8]), K[:8, :8])
-        assert len(kernel._trees.size) == kernel.X.shape[1]
+        assert len(kernel._big_dag[0]) == kernel.X.shape[1]
 
 
 def test_failed_fit():

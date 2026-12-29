@@ -2,6 +2,7 @@
 
 # Author: Ioannis Siglidis <y.siglidis@gmail.com>
 # License: BSD 3 clause
+import copy
 import warnings
 
 import numpy as np
@@ -46,8 +47,9 @@ class OddSth(Kernel):
         How often each tree is found in each of the fitted graphs, times the
         square root of its weight.
 
-    _trees : _Trees
-        All the different trees of the fitted graphs.
+    _big_dag : tuple
+        The big dag of the fitted graphs: all their different trees, as
+        described in `big_dag_append`.
 
     """
 
@@ -103,9 +105,13 @@ class OddSth(Kernel):
         if not isinstance(X, Iterable):
             raise TypeError("input must be an iterable\n")
         else:
-            # On transform, the fitted trees have to stay as they are
-            trees = self._trees.copy() if self._method_calling == 3 else _Trees()
-            counts, columns, starts = list(), list(), [0]
+            i = 0
+            rows, cols, data = list(), list(), list()
+            if self._method_calling == 3:
+                # The big dag of the fitted graphs has to stay as it is
+                big_dag = tuple([copy.copy(e) for e in self._big_dag])
+            else:
+                big_dag = (dict(), list(), list(), list())
             for idx, x in enumerate(iter(X)):
                 is_iter = isinstance(x, Iterable)
                 if is_iter:
@@ -124,25 +130,27 @@ class OddSth(Kernel):
                         + "type object, labels for vertices and "
                         + "labels for edges."
                     )
-                frequencies = count_trees(x, self.h_, trees)
-                columns.extend(frequencies.keys())
-                counts.extend(frequencies.values())
-                starts.append(len(columns))
+                frequencies = make_big_dag(x, self.h_, big_dag)
+                rows.extend(len(frequencies)*[i])
+                cols.extend(frequencies.keys())
+                data.extend(frequencies.values())
+                i += 1
 
-            if len(starts) == 1:
+            if i == 0:
                 raise ValueError("parsed input is empty")
 
+            # Each of the two graphs brings the square root of the weight
+            sizes = big_dag[1]
             with np.errstate(over="ignore"):
-                weights = np.power(self.lamda_, np.array(trees.size)/2)
-                values = np.array(counts)*weights[columns]
-            phi = csr_matrix((values, columns, starts), shape=(len(starts) - 1, len(trees.size)))
-            phi.sort_indices()
+                weights = np.power(self.lamda_, np.array(sizes)/2)
+                data = np.array(data)*weights[cols]
+            phi = csr_matrix((data, (rows, cols)), shape=(i, len(sizes)))
             if not np.all(np.isfinite(squared_norms(phi))):
                 raise ValueError("lamda=" + repr(self.lamda) + " is too large: the weight of a "
-                                 "tree with " + format(max(trees.size), ".4g") + " vertices is out "
+                                 "tree with " + format(max(sizes), ".4g") + " vertices is out "
                                  "of range. Use a smaller lamda, or a smaller h.")
             if self._method_calling != 3:
-                self._trees = trees
+                self._big_dag = big_dag
             return phi
 
     def _calculate_kernel_matrix(self, Y=None):
@@ -186,7 +194,7 @@ class OddSth(Kernel):
         Y_diag : np.array
             Self-similarities of the most recently transformed graphs, if any.
         """
-        check_is_fitted(self, ["X", "_trees"])
+        check_is_fitted(self, ["X"])
         try:
             check_is_fitted(self, ["_X_diag"])
         except NotFittedError:
@@ -199,131 +207,191 @@ class OddSth(Kernel):
             return self._X_diag
 
 
-class _Trees(object):
-    """The different trees that are found, numbered from 0.
-
-    These are the vertices of the *Big2DAG* of :cite:`Martino2012ATK`. A tree
-    is identified by the label of its root and by the numbers of the trees
-    below, sorted. So two trees have the same number if and only if they are
-    equal, however the vertices of the graphs are named or listed.
-
-    Attributes
-    ----------
-    number : dict
-        The number of each tree, given its label and the trees below its root.
-
-    size : list
-        The number of vertices of each tree. This can grow exponentially with
-        its height, so it is a float.
-
-    height : list
-        The number of edges between the root and the deepest vertex.
-
-    shorter : list
-        What is left of each tree without its deepest vertices: the number of
-        a tree with one level less, or None for a single vertex.
-
-    """
-
-    def __init__(self):
-        self.number, self.size, self.height, self.shorter = dict(), list(), list(), list()
-
-    def copy(self):
-        """Return a copy, to which trees can be added."""
-        new = _Trees()
-        new.number = self.number.copy()
-        new.size, new.height, new.shorter = self.size[:], self.height[:], self.shorter[:]
-        return new
-
-    def add(self, label, below):
-        """Return the number of a tree, which is a new one if needed.
-
-        Parameters
-        ----------
-        label : hashable
-            The label of its root.
-
-        below : tuple
-            The sorted numbers of the trees below its root.
-
-        Returns
-        -------
-        tree : int
-            The number of the tree.
-
-        """
-        tree = self.number.get((label, below))
-        # Remove one level after the other, until what is left is known
-        new = list()
-        while tree is None:
-            new.append(below)
-            if not below:
-                break
-            height = max(self.height[t] for t in below)
-            below = (self.shorter[t] if self.height[t] == height else t for t in below)
-            below = tuple(sorted(t for t in below if t is not None))
-            tree = self.number.get((label, below))
-
-        for below in reversed(new):
-            self.shorter.append(tree)
-            self.size.append(1. + sum(self.size[t] for t in below))
-            self.height.append(1 + max(self.height[t] for t in below) if below else 0)
-            tree = self.number[label, below] = len(self.number)
-        return tree
-
-
-def count_trees(g, h, trees):
-    """Count the trees that the searches from all vertices of a graph give.
+def make_big_dag(g, h, big_dag):
+    """Append all dags of a graph to the big dag, and count its trees.
 
     Parameters
     ----------
-    g : Graph
-        A graph with labels for its vertices.
+    g : graph
+        A graph type object, with labels for its vertices.
 
     h : int
-        The maximum depth of a search. If -1 there is no restriction.
+        Maximum (single) dag height.
+        If -1 there is no restriction.
 
-    trees : _Trees
-        The trees that are known so far. New ones are added.
+    big_dag : tuple
+        The big dag, as described in `big_dag_append`. New trees are added.
 
     Returns
     -------
     frequencies : dict
-        How often each tree is found, given its number.
+        How often each tree is found in the graph, given its ID.
 
     """
+    _, _, depths, shorter = big_dag
     labels = g.get_labels(purpose="any")
     neighbors = {v: g.neighbors(v, purpose="any") for v in g.get_vertices(purpose="any")}
 
-    frequencies, whole = defaultdict(int), defaultdict(int)
-    for root in neighbors:
-        # The deepest search: each vertex leads to its neighbors one level below
-        level, queue, children = {root: 0}, [root], dict()
-        for v in queue:
-            children[v], next_level = list(), level[v] + 1
-            if level[v] != h:
-                for u in neighbors[v]:
-                    if u not in level:
-                        level[u] = next_level
-                        queue.append(u)
-                    if level[u] == next_level:
-                        children[v].append(u)
-
-        depth, tree = level[queue[-1]], dict()
-        for v in reversed(queue):
-            t = tree[v] = trees.add(labels[v], tuple(sorted([tree[u] for u in children[v]])))
-            whole[t] += 1
+    frequencies = defaultdict(int)
+    dag_frequencies = defaultdict(int)
+    for v in neighbors:
+        # The dag of the deepest search has all that the other ones have
+        vertices, edges = dag(v, neighbors, h)
+        dag_depth = max(vertices.values())
+        trees = hash_trees(vertices, edges, labels, big_dag)
+        for (u, ID) in trees.items():
+            dag_frequencies[ID] += 1
             # Each search that goes deeper than this tree finds it again
-            frequencies[t] += depth - level[v] - trees.height[t]
+            frequencies[ID] += dag_depth - vertices[u] - depths[ID]
 
-    # The searches that end within a tree find it without its deepest vertices
-    for t, times in whole.items():
-        while t is not None:
-            frequencies[t] += times
-            t = trees.shorter[t]
+    # A search that ends inside of a tree finds it without its deepest vertices
+    for (ID, frequency) in dag_frequencies.items():
+        while ID is not None:
+            frequencies[ID] += frequency
+            ID = shorter[ID]
     return frequencies
 
 
+def dag(v, neighbors, h):
+    """BFS exploration that returns a dag.
+
+    Parameters
+    ----------
+    v : hashable
+        The dag vertex root.
+
+    neighbors : dict
+        The neighbors of each vertex of the graph where v is coming from.
+
+    h : int
+        Maximum depth of the exploration.
+        If -1 there is no restriction.
+
+    Returns
+    -------
+    vertices : dict
+        The depth of each dag vertex, in the order of the exploration.
+
+    edges : dict
+        The dictionary of edges. For each node a list of vertices.
+
+    """
+    q = [v]
+    vertices = {v: 0}
+    edges = dict()
+    for u in q:
+        edges[u] = list()
+        level = vertices[u] + 1
+        if vertices[u] == h:
+            continue
+
+        for n in neighbors[u]:
+            if n not in vertices:
+                vertices[n] = level
+                q.append(n)
+            if vertices[n] == level:
+                edges[u].append(n)
+    return vertices, edges
+
+
+def hash_trees(vertices, edges, labels, big_dag):
+    """Find the tree of each dag vertex inside the big dag.
+
+    Parameters
+    ----------
+    vertices : dict
+        The dag vertices, where each one comes before all that are below it.
+
+    edges : dict
+        The dictionary of edges. For each node a list of vertices.
+
+    labels : dict
+        A dictionary of labels.
+
+    big_dag : tuple
+        The big dag, as described in `big_dag_append`. New trees are added.
+
+    Returns
+    -------
+    trees : dict
+        The ID of the tree of each dag vertex: all that is below it.
+
+    """
+    D_hash_map = big_dag[0]
+    trees = dict()
+    for v in reversed(vertices):
+        children = tuple(sorted([trees[n] for n in edges[v]]))
+        ID = D_hash_map.get((labels[v], children), None)
+        if ID is None:
+            ID = big_dag_append(labels[v], children, big_dag)
+        trees[v] = ID
+    return trees
+
+
+def big_dag_append(label, children, big_dag):
+    """Append a new tree to the *minimal DAG* or *BigDAG*.
+
+    See :cite:`Martino2006` and notated in :cite:`Martino2012ATK`. Two trees
+    are equal if their roots have the same label and the same trees below. So
+    neither the names nor the order of the vertices of a graph matter.
+
+    Parameters
+    ----------
+    label : hashable
+        The label of the root.
+
+    children : tuple
+        The sorted IDs of the trees below the root.
+
+    big_dag : tuple
+        A tuple representing Big_Dag, where the ID of a tree is its index:
+            + A dictionary from the label and the children of a tree to its ID
+            + A list with the size of each tree. This is a float, because it
+              can grow exponentially with the depth.
+            + A list with the depth of each tree
+            + A list with the ID of what is left of each tree, without its
+              deepest vertices. For a single vertex, this is None.
+
+    Returns
+    -------
+    ID : int
+        The ID of the tree.
+
+    """
+    D_hash_map, sizes, depths, shorter = big_dag
+
+    # Remove the deepest vertices, until the tree is known or has only its root
+    new, ID = [children], None
+    while ID is None and len(children) > 0:
+        depth = max([depths[c] for c in children])
+        children = [shorter[c] if depths[c] == depth else c for c in children]
+        children = tuple(sorted([c for c in children if c is not None]))
+        ID = D_hash_map.get((label, children), None)
+        if ID is None:
+            new.append(children)
+
+    # Append all of these trees, starting with the smallest
+    for children in reversed(new):
+        sizes.append(1. + sum([sizes[c] for c in children]))
+        depths.append(1 + max([depths[c] for c in children], default=-1))
+        shorter.append(ID)
+        ID = len(D_hash_map)
+        D_hash_map[(label, children)] = ID
+    return ID
+
+
 def squared_norms(phi):
-    """Return the squared norm of each row of a sparse matrix."""
+    """Calculate the squared norm of each row of a sparse matrix.
+
+    Parameters
+    ----------
+    phi : csr_matrix
+        A matrix with a row for each graph.
+
+    Returns
+    -------
+    norms : np.array
+        The squared norm of each row.
+
+    """
     return np.asarray(phi.multiply(phi).sum(axis=1)).ravel()

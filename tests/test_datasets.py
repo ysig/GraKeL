@@ -1,6 +1,6 @@
-"""Tests for the datasets module"""
+"""Tests for the datasets module."""
+# Author: Ioannis Siglidis <y.siglidis@gmail.com>
 # License: BSD 3 clause
-
 import multiprocessing
 import os
 import zipfile
@@ -69,6 +69,7 @@ def test_fetch_dataset_meanwhile(step, source, tmp_path, monkeypatch):
     function = getattr(base, step)
 
     def meanwhile(*args, **kwargs):
+        """Load the dataset, then take the step."""
         monkeypatch.setattr(base, step, function)
         load(data_home)
         return function(*args, **kwargs)

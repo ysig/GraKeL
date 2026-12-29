@@ -1,8 +1,10 @@
 """Tests for the values of the Lovasz theta and the SVM theta kernel."""
+# Author: Ioannis Siglidis <y.siglidis@gmail.com>
 # License: BSD 3 clause
 import sys
 
-from itertools import combinations, product
+from itertools import combinations
+from itertools import product
 from math import comb
 
 import numpy as np
@@ -184,6 +186,18 @@ def test_svm_theta_alphas():
         # Another numbering of the vertices gives the same alphas
         order = np.random.RandomState(0).permutation(n)
         npt.assert_allclose(_calculate_svm_theta_(A[np.ix_(order, order)]), a[order], atol=1e-8)
+
+
+def test_svm_theta_large_graphs():
+    """The faster method for large graphs gives the same theta number."""
+    for n in (128, 129, 200):
+        path = np.eye(n, k=1)
+        tree = np.zeros((n, n))
+        tree[(np.arange(1, n) - 1)//2, np.arange(1, n)] = 1
+        for A in [np.zeros((n, n)), path + path.T, tree + tree.T] + list(random_graphs([n])):
+            theta = np.sum(_calculate_svm_theta_(A))
+            K = SvmTheta(subsets_size_range=(n, n)).fit_transform([[A]])
+            npt.assert_allclose(K, [[theta**2]], rtol=1e-3)
 
 
 @needs_cvxopt

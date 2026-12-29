@@ -1199,6 +1199,7 @@ def test_set_params_after_fit(kernel, params, new):
     np.testing.assert_allclose(fitted.fit_transform(X),
                                kernel(**{**params, **new}).fit_transform(X))
 
+
 if __name__ == "__main__":
     warnings.filterwarnings("once")
     verbose = True

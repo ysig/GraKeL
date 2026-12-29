@@ -298,17 +298,23 @@ def sample_subsets(n, subsets_size_range, n_samples, random_state):
             than its samples.
 
     """
-    # All sizes that the set has get the same number of samples. What is left
-    # over goes to the smallest sizes, because all sets have these.
-    n_sizes = max(min(subsets_size_range[1], n) - subsets_size_range[0] + 1, 0)
+    min_ss, max_ss = subsets_size_range[0], subsets_size_range[1]
+
+    # Subsets that are larger than the set do not exist
+    smpls = np.zeros(max_ss-min_ss+1, dtype=int)
+    n_sizes = min(max_ss, n)-min_ss+1
+    if n_sizes > 0:
+        # All other sizes get the same number of samples. What is left over
+        # goes to the smallest sizes, because most sets have these.
+        smpls[:n_sizes] = n_samples//n_sizes
+        smpls[:n_samples % n_sizes] += 1
 
     subsets = list()
-    for i, size in enumerate(range(subsets_size_range[0], subsets_size_range[1] + 1)):
-        s = n_samples//n_sizes + (i < n_samples % n_sizes) if i < n_sizes else 0
-        if comb(n, size) <= s:
+    for (i, size) in enumerate(range(min_ss, max_ss+1)):
+        if comb(n, size) <= smpls[i]:
             drawn = list(combinations(range(n), size))
         else:
-            drawn = [random_state.choice(n, size, replace=False) for _ in range(s)]
+            drawn = [random_state.choice(n, size, replace=False) for _ in range(smpls[i])]
         subsets.append(np.array(drawn, dtype=int).reshape(len(drawn), size))
     return subsets
 
@@ -333,7 +339,12 @@ def compare_samples(x, y, base_kernel):
 
     """
     base_kernel = np.vectorize(base_kernel, otypes=[float])
-    return sum(np.mean(base_kernel(a[:, None], b)) for a, b in zip(x, y) if len(a) and len(b))
+    kernel = .0
+    for (a, b) in zip(x, y):
+        if len(a) > 0 and len(b) > 0:
+            # each value of the first graph with each one of the second
+            kernel += np.mean(base_kernel(a[:, np.newaxis], b))
+    return kernel
 
 
 def one_class_svm(K):
@@ -347,6 +358,11 @@ def one_class_svm(K):
     pivoting and interior-point algorithms for linear least squares problems
     with nonnegative variables", Mathematics of Computation 63, 625-643.
 
+    Both theta kernels use this, but for different problems. In `SvmTheta`, K
+    has a row for each vertex of the graph. In `LovaszTheta`, it has the inner
+    products of a few vectors, and the maximum gives the smallest cone around
+    them.
+
     Parameters
     ----------
         K : np.array, ndim=2
@@ -359,23 +375,33 @@ def one_class_svm(K):
 
     """
     n = K.shape[0]
-    positive = np.ones(n, dtype=bool)
-    fewest, tries, tolerance = n + 1, 3, 1e-9
-    while True:
-        a = np.zeros(n)
-        a[positive] = np.linalg.solve(K[np.ix_(positive, positive)], np.ones(np.count_nonzero(positive)))
-        wrong = np.where(positive, a < -tolerance, K.dot(a) < 1 - tolerance)
-        # It grows slowly, so that rounding errors cannot keep this going forever
-        tolerance *= 1.01
+    ones = np.ones(shape=(n,))
+    tolerance = 1e-9
 
+    # Guess that all elements are positive
+    positive = ones.astype(bool)
+    fewest = n + 1
+    while True:
+        # Ka is 1 where a is positive
+        idx = np.flatnonzero(positive)
+        a = np.zeros(shape=(n,))
+        a[idx] = np.linalg.solve(K[idx[:, np.newaxis], idx], ones[idx])
+
+        # Find the elements that violate one of the properties
+        wrong = np.where(positive, a < -tolerance, K.dot(a) < 1 - tolerance)
         n_wrong = np.count_nonzero(wrong)
         if n_wrong == 0:
             return np.maximum(a, 0)
-        elif n_wrong < fewest:
-            fewest, tries = n_wrong, 3
+
+        if n_wrong < fewest:
+            fewest = n_wrong
+            tries = 3
         elif tries > 0:
             tries -= 1
         else:
-            # Moving only the last one is slower, but cannot go in circles
+            # Without progress, move only the last one: this cannot go in circles
             wrong[:np.flatnonzero(wrong)[-1]] = False
-        positive ^= wrong
+        positive = np.logical_xor(positive, wrong)
+
+        # Rounding errors must not keep this going forever
+        tolerance *= 1.01

@@ -85,7 +85,16 @@ class RandomWalk(Kernel):
         super(RandomWalk, self).initialize()
 
         if not self._initialized["method_type"]:
-            if self.method_type not in ["baseline", "fast"]:
+            # Setup method type and define operation.
+            if (self.method_type == "baseline" or
+                    (self.method_type == "fast"
+                     and self.p is None
+                     and self.kernel_type == "geometric")):
+                self.add_input_ = idem
+            elif self.method_type == "fast":
+                # Spectral Decomposition if adjacency matrix is symmetric
+                self.add_input_ = sd
+            else:
                 raise ValueError('unsupported method_type')
             self._initialized["method_type"] = True
 
@@ -196,38 +205,25 @@ class RandomWalk(Kernel):
                     'cannot be changed now without invalidating the fit.',
                     RuntimeWarning)
 
-    def _features(self, A, radius):
-        """Collect what pairwise_operation has to know about a graph.
-
-        Parameters
-        ----------
-        A : np.array
-            The adjacency matrix.
-
-        radius : float
-            The spectral radius of the adjacency matrix.
-
-        Returns
-        -------
-        features : tuple
-            The adjacency matrix, a bool that is True for an undirected graph,
-            and the spectral radius. For p and the exponential kernel, the fast
-            method has the spectral decomposition of an undirected graph in
-            place of the radius.
-
-        """
-        undirected = np.array_equal(A, A.T)
-        geometric = self.p is None and self.kernel_type == "geometric"
-        if geometric or self.method_type == "baseline":
-            return A, undirected, radius
-        return A, undirected, sd(A) if undirected else None
-
     def _below_limit(self, x_radius, y_radius, share=1 - 1e-9):
         """Tell if lamda is below its limit for two graphs, or a share of it.
 
         The geometric series converges below the limit. The radii have rounding
         errors, so a lamda exactly at the limit can look as if it was just
         below it. This is why the default share is not 1.
+
+        Parameters
+        ----------
+        x_radius, y_radius : float
+            The spectral radii of the adjacency matrices.
+
+        share : float
+            The share of the limit.
+
+        Returns
+        -------
+        below_limit : bool
+            True if lamda is below this share of the limit.
 
         """
         return self._lamda * x_radius * y_radius < share
@@ -255,7 +251,8 @@ class RandomWalk(Kernel):
 
         """
         x, y = np.ones(Ax.shape[0]), np.ones(Ay.shape[0])
-        kernel, k = x.sum()*y.sum(), 0
+        kernel = x.sum()*y.sum()
+        k = 0
         while k != self.p and not negligible(x) and np.isfinite(kernel):
             k += 1
             x, y = Ax.dot(x), Ay.dot(y)
@@ -287,7 +284,9 @@ class RandomWalk(Kernel):
         Returns
         -------
         out : list
-            The features of each graph, as returned by _features.
+            For each graph, the output of `idem` or `sd` for its adjacency
+            matrix, and a tuple: the adjacency matrix, a bool that is True for
+            an undirected graph, and the spectral radius.
 
         """
         if not isinstance(X, Iterable):
@@ -315,8 +314,9 @@ class RandomWalk(Kernel):
                                     'graph or an iterable with at least 1 ' +
                                     'and at most 3 elements\n')
                 i += 1
-                spectral_radii.append(self._spectral_radius(A))
-                out.append(self._features(A, spectral_radii[-1]))
+                radius = self._spectral_radius(A)
+                spectral_radii.append(radius)
+                out.append((self.add_input_(A), (A, np.array_equal(A, A.T), radius)))
 
             if i == 0:
                 raise ValueError('parsed input is empty')
@@ -349,14 +349,13 @@ class RandomWalk(Kernel):
             The kernel value.
 
         """
-        geometric = self.p is None and self.kernel_type == "geometric"
-        Ax, x_undirected, fx = X
-        Ay, y_undirected, fy = Y
+        X, (Ax, x_undirected, x_radius) = X
+        Y, (Ay, y_undirected, y_radius) = Y
         undirected = x_undirected and y_undirected
 
         if self.method_type == "baseline":
             # calculate the product graph
-            XY = np.kron(Ax, Ay)
+            XY = np.kron(X, Y)
 
             # algorithm presented in
             # [Kashima et al., 2003; Gartner et al., 2003]
@@ -374,26 +373,25 @@ class RandomWalk(Kernel):
             else:
                 if self.kernel_type == "geometric":
                     kernel, solved = invert(np.identity(s) - self._lamda*XY)
-                    if not solved and self._below_limit(fx, fy):
+                    if not solved and self._below_limit(x_radius, y_radius):
                         return add_by_doubling(self._lamda*XY, np.eye(1))
                     return kernel
                 elif self.kernel_type == "exponential":
                     S = expm(self._lamda*XY).T
 
             return np.sum(S)
+        elif self.method_type == "fast" and (self.p is not None or self.kernel_type == "exponential"):
+            if not undirected:
+                return self._add_walks(Ax, Ay)
 
-        # Right below the limit, it takes too many steps to add up all walks
-        if not undirected and (not geometric or self._below_limit(fx, fy, 0.99)):
-            return self._add_walks(Ax, Ay)
-        elif not geometric:
             # Spectral demoposition algorithm as presented in
             # [Vishwanathan et al., 2006] p.13, s.4.4, with
             # complexity of O((|E|+|V|)|E||V|^2) for graphs
             # witout labels
 
             # calculate kernel
-            qi_Pi, wi = fx
-            qj_Pj, wj = fy
+            qi_Pi, wi = X
+            qj_Pj, wj = Y
 
             # calculate flanking factor
             ff = np.expand_dims(np.kron(qi_Pi, qj_Pj), axis=0)
@@ -413,6 +411,10 @@ class RandomWalk(Kernel):
                 S = np.diagflat(np.exp(self._lamda*Dij))
             return ff.dot(S).dot(ff.T).item()
         else:
+            # Right below the limit, it takes too many steps to add up all walks
+            if not undirected and self._below_limit(x_radius, y_radius, 0.99):
+                return self._add_walks(Ax, Ay)
+
             # Random Walk
             # Conjugate Gradient Method as presented in
             # [Vishwanathan et al., 2006] p.12, s.4.2
@@ -427,11 +429,13 @@ class RandomWalk(Kernel):
             # A*x=b
             A = LinearOperator((mn, mn), matvec=lambda x: lsf(x, self._lamda))
             b = np.ones(mn)
-            below_limit = self._below_limit(fx, fy)
+            below_limit = self._below_limit(x_radius, y_radius)
             kernel, solved = solve(A, b, undirected, below_limit)
             if below_limit and not solved:
                 # The weight of a step is split so that both have the same radius
-                return add_by_doubling(Ax * np.sqrt(self._lamda*fy/fx), Ay * np.sqrt(self._lamda*fx/fy))
+                P = Ax * np.sqrt(self._lamda*y_radius/x_radius)
+                Q = Ay * np.sqrt(self._lamda*x_radius/y_radius)
+                return add_by_doubling(P, Q)
             return kernel
 
 
@@ -547,18 +551,16 @@ class RandomWalkLabeled(RandomWalk):
                 proc.append((Ax, Lx, Ax.shape[0]))
 
             out = list()
-            spectral_radii = [self._spectral_radius(Ax) for Ax, _, _ in proc]
-            for (Ax, Lx, s), radius in zip(proc, spectral_radii):
+            spectral_radii = list()
+            for Ax, Lx, s in proc:
                 amss = dict()
                 labels = set(Lx)
-                Lx = np.array(Lx)
+                vertices = {t: np.array([float(label == t) for label in Lx]) for t in labels}
                 for t in product(labels, labels):
-                    selector = np.matmul(np.expand_dims(Lx == t[0], axis=1),
-                                         np.expand_dims(Lx == t[1], axis=0))
-                    amss[t] = Ax * selector
-                vertices = {t: (Lx == t).astype(float) for t in labels}
-                undirected = np.array_equal(Ax, Ax.T)
-                out.append((amss, s, (Ax, undirected, radius, vertices)))
+                    amss[t] = Ax * np.outer(vertices[t[0]], vertices[t[1]])
+                radius = self._spectral_radius(Ax)
+                spectral_radii.append(radius)
+                out.append((amss, s, (Ax, np.array_equal(Ax, Ax.T), radius, vertices)))
 
             if i == 0:
                 raise ValueError('parsed input is empty')
@@ -589,7 +591,8 @@ class RandomWalkLabeled(RandomWalk):
         same = same_label(x_vertices, y_vertices, (Ax.shape[0], Ay.shape[0]))
 
         # Walks without a step also count if the labels are different
-        kernel, walks = float(same.size), same
+        kernel = float(same.size)
+        walks = same
         while not negligible(walks) and np.isfinite(kernel):
             walks = self._lamda * same * Ax.dot(walks).dot(Ay.T)
             kernel += walks.sum()
@@ -620,8 +623,9 @@ class RandomWalkLabeled(RandomWalk):
             The kernel value.
 
         """
-        X, xs, fx = X
-        Y, ys, fy = Y
+        X, xs, (Ax, x_undirected, x_radius, x_vertices) = X
+        Y, ys, (Ay, y_undirected, y_radius, y_vertices) = Y
+        undirected = x_undirected and y_undirected
         ck = set(X.keys()) & (set(Y.keys()))
 
         mn = xs * ys
@@ -648,16 +652,12 @@ class RandomWalkLabeled(RandomWalk):
                 # [Vishwanathan et al., 2006]
                 Id = np.identity(s)
                 kernel, solved = invert(Id - self._lamda*XY)
-                if not solved and self._below_limit(fx[2], fy[2]):
+                if not solved and self._below_limit(x_radius, y_radius):
                     return add_by_doubling(self._lamda*XY, np.eye(1))
                 return kernel
 
             return np.sum(S)
         elif self.method_type == "fast" and self.kernel_type == "geometric":
-            Ax, x_undirected, x_radius, x_vertices = fx
-            Ay, y_undirected, y_radius, y_vertices = fy
-            undirected = x_undirected and y_undirected
-
             # Right below the limit, it takes too many steps to add up all walks
             if not undirected and self._below_limit(x_radius, y_radius, 0.99):
                 return self._add_labeled_walks(Ax, Ay, x_vertices, y_vertices)
@@ -699,33 +699,117 @@ class RandomWalkLabeled(RandomWalk):
             return kernel
 
 
+def idem(x):
+    """Take an adjacency matrix as it is.
+
+    Parameters
+    ----------
+    x : np.array
+        The adjacency matrix.
+
+    Returns
+    -------
+    x : np.array
+        The same matrix.
+
+    """
+    return x
+
+
+def sd(x):
+    """Spectral decomposition of an adjacency matrix.
+
+    The kernel takes the transpose of the eigenvectors for their inverse. So
+    they have to be orthonormal, which `eig` does not ensure if an eigenvalue is
+    repeated, and which is not possible for a directed graph.
+
+    Parameters
+    ----------
+    x : np.array
+        The adjacency matrix.
+
+    Returns
+    -------
+    decomposition : tuple
+        The sum of each eigenvector and the eigenvalues.
+        It is None for a directed graph.
+
+    """
+    if not np.array_equal(x, x.T):
+        return None
+    w, v = eigh(x)
+    return np.sum(v, axis=0), w
+
+
 def negligible(walks):
     """Tell if the walks that are longer than these ones can be left out.
 
-    For all walks of one length, `walks` is their weight in the kernel by the
-    vertex, or pair of vertices, that they start from. A longer walk is another
-    walk that leads to such a vertex, followed by one of these. So all longer
-    ones together add at most max(walks) times the kernel value.
+    A longer walk is another walk that leads to the start of one of these,
+    followed by it. So all longer ones together add at most max(walks) times
+    the kernel value.
+
+    Parameters
+    ----------
+    walks : np.array
+        For all walks of one length, their weight in the kernel by the vertex,
+        or pair of vertices, that they start from.
+
+    Returns
+    -------
+    negligible : bool
+        True if the longer walks do not change the kernel value.
 
     """
     return np.max(np.absolute(walks), initial=0) <= 1e-12
 
 
 def invert(A):
-    """Invert A, the matrix of the linear system of a geometric random walk kernel.
+    """Invert the matrix of the linear system of a geometric random walk kernel.
 
-    Returns the sum of the inverse, and if this is close enough to the exact one.
-    The rounding errors can be large for directed graphs.
+    Parameters
+    ----------
+    A : np.array
+        The matrix of the linear system.
+
+    Returns
+    -------
+    kernel : number
+        The sum of the inverse.
+
+    solved : bool
+        Tells if the sum is close enough to the exact one. For directed graphs,
+        the rounding errors can be large.
 
     """
     S = inv(A).T
-    return np.sum(S), np.allclose(A.dot(np.sum(S, axis=0)), 1, rtol=0, atol=1.0e-8)
+    solved = np.allclose(A.dot(np.sum(S, axis=0)), 1, rtol=0, atol=1.0e-8)
+    return np.sum(S), solved
 
 
 def solve(A, b, symmetric, below_limit):
     """Solve A x = b, the linear system of a geometric random walk kernel.
 
-    Returns the sum of x, and if x is close enough to the solution.
+    Parameters
+    ----------
+    A : LinearOperator
+        The matrix of the linear system.
+
+    b : np.array
+        The right-hand side of the linear system.
+
+    symmetric : bool
+        Defines if A is symmetric, so if both graphs are undirected.
+
+    below_limit : bool
+        Defines if lamda is below its limit for the two graphs.
+
+    Returns
+    -------
+    kernel : number
+        The sum of x.
+
+    solved : bool
+        Tells if x is close enough to the solution.
 
     """
     if symmetric:
@@ -771,20 +855,23 @@ def add_by_doubling(P, Q):
 
 
 def same_label(x_vertices, y_vertices, shape):
-    """Return a matrix with a one for each pair of vertices with the same label."""
-    same = np.zeros(shape)
-    for label in set(x_vertices) & set(y_vertices):
-        same += np.outer(x_vertices[label], y_vertices[label])
-    return same
+    """Find all pairs of vertices of two graphs that have the same label.
 
+    Parameters
+    ----------
+    x_vertices, y_vertices : dicts
+        The vertices with each label, as vectors of zeros and ones.
 
-def sd(A):
-    """Spectral decomposition of the adjacency matrix of an undirected graph.
+    shape : tuple
+        The number of vertices of each graph.
 
-    Returns the sum of each eigenvector and the eigenvalues. The kernel takes
-    the transpose of the eigenvectors for their inverse. So they have to be
-    orthonormal, which eig does not ensure if an eigenvalue is repeated.
+    Returns
+    -------
+    same : np.array
+        A matrix with a one for each pair of vertices with the same label.
 
     """
-    w, v = eigh(A)
-    return np.sum(v, axis=0), w
+    same = np.zeros(shape=shape)
+    for label in set(x_vertices.keys()) & set(y_vertices.keys()):
+        same += np.outer(x_vertices[label], y_vertices[label])
+    return same

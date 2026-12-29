@@ -1,4 +1,5 @@
 """The values of the random walk kernels, mainly on directed graphs, and the kernels that need undirected ones."""
+# Author: Ioannis Siglidis <y.siglidis@gmail.com>
 # License: BSD 3 clause
 from fractions import Fraction
 from itertools import product
