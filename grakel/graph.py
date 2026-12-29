@@ -840,7 +840,7 @@ class Graph:
                 + with_weights=False: list of neighbor vertices
 
                 + with_weights=True: dictionary between neighbor vertices and
-                  edge labels
+                  edge weights
 
         """
         if purpose in ['adjacency', 'dictionary', "any"]:
@@ -875,8 +875,7 @@ class Graph:
                 if not with_weights:
                     return ns
                 else:
-                    return dict(zip(ns,
-                                    self.adjacency[idx, out_idx].tolist())[0])
+                    return dict(zip(ns, self.adjacency_matrix[idx, ns].tolist()))
             else:
                 raise ValueError("item with index "+str(idx)+" does not exist")
 
