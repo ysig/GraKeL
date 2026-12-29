@@ -10,10 +10,10 @@ from math import exp
 
 from sklearn.utils import check_random_state
 
-from numpy.linalg import eig
+from numpy.linalg import eigh
 from numpy.linalg import inv
 from numpy.linalg import multi_dot
-from numpy.linalg import eigvals
+from numpy.linalg import slogdet
 
 from grakel.graph import Graph
 from scipy.sparse.csgraph import laplacian
@@ -213,7 +213,7 @@ class MultiscaleLaplacian(Kernel):
                 S = multi_dot((U.T, inv(L), U))
                 _increment_diagonal_(S, self.gamma)
 
-                return (inv(S), np.sum(np.log(np.real(eigvals(S)))))
+                return (inv(S), slogdet(S)[1])
 
             if self._method_calling == 1:
                 V = [(k, j) for k in range(ng)
@@ -228,16 +228,14 @@ class MultiscaleLaplacian(Kernel):
                 # w the eigen vectors, v the eigenvalues
                 K = phi_k.dot(phi_k.T)
 
-                # Calculate eigenvalues
-                v, w = eig(K)
-                v, w = np.real(v), np.real(w.T)
+                # Calculate eigenvalues, in ascending order
+                v, w = eigh(K)
 
                 # keep only the positive
-                vpos = np.argpartition(v, -self.P)[-self.P:]
-                vpos = vpos[np.where(v[vpos] > positive_eigenvalue_limit)]
+                vpos = np.where(v > positive_eigenvalue_limit)[0][-self.P:]
 
                 # ksi.shape = (k, Ns) * (Ns, P)
-                ksi = w[vpos].dot(phi_k).T / np.sqrt(v[vpos])
+                ksi = phi_k.T.dot(w[:, vpos]) / np.sqrt(v[vpos])
                 for j in range(ng):
                     # (n_samples, k) * (k, P)
                     data[j][1] = data[j][1].dot(ksi)
@@ -267,16 +265,14 @@ class MultiscaleLaplacian(Kernel):
                         for (m, _) in enumerate(vs):
                             K_proj[k][j, m] = self.pairwise_operation(C[m], calculate_C(k, j, l))
 
-                    # w the eigen vectors, v the eigenvalues
-                    v, w = eig(K)
-                    v, w = np.real(v), np.real(w.T)
+                    # w the eigen vectors, v the eigenvalues, in ascending order
+                    v, w = eigh(K)
 
                     # keep only the positive
-                    vpos = np.argpartition(v, -self.P)[-self.P:]
-                    vpos = vpos[np.where(v[vpos] > positive_eigenvalue_limit)]
+                    vpos = np.where(v > positive_eigenvalue_limit)[0][-self.P:]
 
                     # Q shape=(k, P)
-                    Q = w[vpos].T / np.sqrt(v[vpos])
+                    Q = w[:, vpos] / np.sqrt(v[vpos])
                     for j in range(ng):
                         # (n, ns) * (ns, P)
                         data[j][1] = K_proj[j].dot(Q)
@@ -301,7 +297,7 @@ class MultiscaleLaplacian(Kernel):
             for k in range(ng):
                 S = multi_dot((data[k][1].T, data[k][2], data[k][1]))
                 _increment_diagonal_(S, self.gamma)
-                out.append((inv(S), np.sum(np.log(np.real(eigvals(S))))))
+                out.append((inv(S), slogdet(S)[1]))
 
             return out
 
@@ -325,7 +321,7 @@ class MultiscaleLaplacian(Kernel):
         S_inv_y, log_det_y = y
 
         # Calculate the result in term of logs
-        log_detS = -np.sum(np.log(np.real(eigvals(S_inv_x + S_inv_y))))
+        log_detS = -slogdet((S_inv_x + S_inv_y)/2.0)[1]
         logr = (log_detS - 0.5*(log_det_x + log_det_y))/2.0
 
         if logr < -30:
