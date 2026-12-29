@@ -73,9 +73,11 @@ The paper and the program of its authors
   in the `MATLAB code of the authors <https://github.com/BorgwardtLab/graphhopper-kernels>`__.
 
 They define the same kernel, and GraKeL computes this kernel too. As in the program, a vertex without edges is a path with one vertex.
+The node kernel :code:`"bridge"` is only in the program, not in the paper.
 
 .. versionchanged:: 0.2.1
-   Graphs with such vertices no longer fail.
+   Graphs with such vertices no longer fail, and neither does a function as :code:`kernel_type`.
+   With :code:`kernel_type="bridge"`, some values were NaN (see :ref:`upgrading`).
 
 Bibliography
 ------------

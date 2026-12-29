@@ -167,13 +167,19 @@ The combination of these two factors makes computing the entire stack of kernels
 The paper and the program of its authors
 ----------------------------------------
 
-* The paper: `Kondor and Pan (NIPS 2016) <https://papers.nips.cc/paper/6135-the-multiscale-laplacian-graph-kernel>`__.
+* The paper: `Kondor and Pan (NIPS 2016) <https://papers.nips.cc/paper/6135-the-multiscale-laplacian-graph-kernel>`__ (`free copy <https://arxiv.org/abs/1603.06186>`__).
 * The program: `MLGkernel <https://github.com/horacepan/MLGkernel>`__ in C++.
 
-They only treat undirected graphs. For directed ones, GraKeL raises an error.
+**GraKeL does what the paper says.** These are the differences:
+
+* **The radius of the neighborhoods.** In the paper (section 3), it grows by a factor from level to level, and 2 is the factor that is easy to compute. The program adds the same number at every level, unless it is told to double the radius.
+  GraKeL doubles it: the levels 1, 2 and 3 have the radius 1, 2 and 4.
+* **Small eigenvalues.** All three use at most :code:`P` eigenvectors of :math:`\mathbf{K}`, those with the largest eigenvalues. The program also leaves out those with less than 1% of the largest eigenvalue. The paper does not say this, and GraKeL does not do it.
+
+Both only treat undirected graphs. For directed ones, GraKeL raises an error.
 
 .. versionchanged:: 0.2.1
-   Directed graphs raise an error. Before, some of them gave wrong values.
+   All values change, because the two factors :math:`\frac{1}{2}` in :math:`k_{FLG}` were missing. Directed graphs raise an error (see :ref:`upgrading`).
 
 Bibliography
 ------------

@@ -37,6 +37,7 @@ The instance of the subgraph matching kernel that is obtained if we set the :mat
 
 is known as the common subgraph isomorphism kernel.
 This kernel counts the number of isomorphic subgraphs contained in two graphs.
+GraKeL only counts those that are **connected**, as explained below.
 
 To count the number of isomorphisms between subgraphs, the kernel capitalizes on a classical result of Levi :cite:`levi1973note` which makes a connection between common subgraphs of two graphs and cliques in their product graph.
 More specifically, each maximum clique in the product graph is associated with a maximum common subgraph of the factor graphs.
@@ -71,6 +72,15 @@ The implementation of the subgraph matching kernel can be found below
 .. autosummary::
 
    SubgraphMatching
+
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Kriege and Mutzel (ICML 2012) <https://arxiv.org/abs/1206.6483>`__.
+* We did not find a program that its authors published.
+
+**GraKeL computes the variant for connected subgraphs**, from section 3.3.1 of the paper. The experiments of the paper call it CSM.
+The general kernel also counts subgraphs that are not connected, such as two vertices without an edge between them. According to the paper, the variant is much faster if the graphs have few edges, and its accuracy is similar.
 
 Bibliography
 ------------

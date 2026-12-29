@@ -3,7 +3,8 @@
 Wasserstein Weisfeiler–Lehman kernel
 ====================================
 
-The Wasserstein Weisfeiler–Lehman (WWL) kernel compares the distributions of
+The Wasserstein Weisfeiler–Lehman (WWL) kernel, defined in
+:cite:`togninalli2019wasserstein`, compares the distributions of
 node embeddings in two graphs. Each node carries mass :math:`1/|V|`, so the
 graphs can have different numbers of nodes. The kernel applies a Laplacian
 function to the Wasserstein-1 distance :math:`W_1` between the distributions:
@@ -39,8 +40,9 @@ Supply node values as the second item of a GraKeL graph tuple or as a
 for unlabeled graphs, the node degrees are used. Continuous attributes must
 be finite and have a common dimension across graphs. They are used in their
 original units; apply any desired feature scaling consistently to training
-and test data. Edge weights affect continuous propagation; zero entries
-denote absent edges. Separate edge labels are ignored.
+and test data. The weights of edges only matter for attributes. With labels,
+every weight above zero is an edge, as in the other kernels. Separate edge
+labels are ignored.
 
 ``gamma`` has to fit the scale of the distances. With labels, no distance is
 larger than 1. With attributes, the distances grow with the scale of the
@@ -63,10 +65,6 @@ The same kernel is available as ``GraphKernel(kernel="WWL")`` or under the
 full name ``"wasserstein_weisfeiler_lehman"``. For continuous attributes use
 ``GraphKernel(kernel={"name": "WWL", "with_attributes": True})``.
 
-See Togninalli et al., `Wasserstein Weisfeiler–Lehman Graph Kernels
-<https://arxiv.org/abs/1906.01277>`_ (NeurIPS 2019), and the
-`authors' reference implementation <https://github.com/BorgwardtLab/WWL>`_.
-
 .. currentmodule:: grakel
 
 .. autosummary::
@@ -87,3 +85,8 @@ They differ in one point, and the program also does something that the paper lea
 * **Attributes.** The program always standardizes the attributes over all graphs. GraKeL uses them as they are, so scale them first if they need it.
 
 .. versionadded:: 0.2.1
+
+Bibliography
+------------
+.. bibliography:: graph_kernels.bib
+   :filter: docname in docnames

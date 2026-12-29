@@ -8,7 +8,7 @@ Several kernels returned wrong values in version 0.1.12 and in earlier ones. Ver
 
 * **Compute the values again** if you use a kernel from the first table, and choose the parameters of your model again too, for example the :code:`C` of an SVM.
 * **Do not mix** values from 0.2.1 with those from earlier versions.
-* **Published results** with one of these kernels can change. The errors in :code:`PyramidMatch`, :code:`OddSth`, :code:`LovaszTheta` and :code:`SvmTheta` are in every version on PyPI since 2020.
+* **Published results** with one of these kernels can change. The errors in the first six kernels of the table are in every version on PyPI since 2020.
 * **To repeat an old experiment exactly**, install the version that you used then, for example with :code:`pip install grakel==0.1.12`.
 
 All default parameters are as before. The values only change because errors were corrected.
@@ -35,6 +35,12 @@ Which values change
    * - :ref:`SvmTheta <svm_theta>`
      - All
      - It did not solve the optimization problem of the paper. With the default settings, all values were 0 for graphs with 12 or more vertices.
+   * - :ref:`NeighborhoodSubgraphPairwiseDistance <nspdk>`
+     - Nearly all
+     - They changed if the vertices were numbered differently. Different neighborhoods could count as equal. A radius or a distance of 3 or more was too large.
+   * - :ref:`MultiscaleLaplacian <multiscale_laplacian>`
+     - All
+     - A factor of 1/2 was missing in its formula. So normalized values were wrong too, and most of them much too high.
    * - :ref:`RandomWalkLabeled <random_walk>`
      - Graphs with more than one label, and directed graphs. For all others, only with a :code:`lamda` very close to its limit, or after a second :code:`fit`
      - It compared the two labels of an edge in the wrong order, and its method was only right for undirected graphs. Close to the limit, it stopped too early. A second :code:`fit` could use the :code:`lamda` that an earlier one had lowered.
@@ -44,16 +50,28 @@ Which values change
    * - :ref:`GraphletSampling <graphlet_sampling>`
      - Directed graphs
      - The same graphlet was often taken for a different one.
+   * - :ref:`HadamardCode <hadamard_code>`
+     - Those of :code:`transform`, if the new graphs bring so many new node labels that the codes have to be longer
+     - All values were 0, even for equal graphs.
+   * - :ref:`Propagation <propagation>`
+     - Those of :code:`transform`, if the new graphs bring node labels that :code:`fit` has not seen
+     - A vertex could count for two graphs, and some of the new labels were ignored.
+   * - :ref:`NeighborhoodHash <neighborhood_hash>`
+     - Some of :code:`transform`, if the new graphs bring node labels that :code:`fit` has not seen
+     - The vertices with such a label, and their neighbors, never counted as equal to any other vertex.
    * - :ref:`WeisfeilerLehmanOptimalAssignment <weisfeiler_lehman_optimal_assignment>`
      - Those of :code:`transform` with :code:`sparse=True`
      - It mixed up the number of the new graphs with that of the fitted ones.
    * - :ref:`CoreFramework <core_framework>`
      - Those with :code:`min_core`
      - This parameter was ignored, so all cores were used.
+   * - :ref:`GraphHopper <graph_hopper>`
+     - A few of those with :code:`kernel_type="bridge"`
+     - They were NaN, because of a rounding error for vertices with equal attributes.
    * - Most other kernels
      - Graphs that are given as a set of edges, and have vertices without edges
      - These vertices were ignored. If the same graph was given as an adjacency matrix, they were not.
-   * - :code:`GraphHopper`, :code:`GraphletSampling`, :code:`MultiscaleLaplacian` and :code:`RandomWalkLabeled`
+   * - :code:`GraphHopper`, :code:`GraphletSampling` and :code:`RandomWalkLabeled`
      - Graphs that are given as SciPy sparse matrices
      - The matrices were not read correctly.
 
@@ -63,8 +81,10 @@ The last section, :ref:`upgrading_details`, explains each of them.
 The papers, the programs of their authors, and GraKeL
 =====================================================
 
-For every change, we compared GraKeL with the paper that defines the kernel, and with the program that its authors published.
+For every change, we compared GraKeL with the paper that defines the kernel, and with the program that its authors published, wherever these are available.
 **These two do not always agree.** The table shows where they differ, and which one GraKeL follows. The page of each kernel explains it in more detail.
+
+We also compared all other kernels with the formulas in their papers, for small random graphs. They already had the right values.
 
 .. list-table::
    :header-rows: 1
@@ -116,6 +136,28 @@ For every change, we compared GraKeL with the paper that defines the kernel, and
      - `wwl.py <https://github.com/BorgwardtLab/WWL/blob/master/src/wwl/wwl.py>`__:
        it compares the rows of the distance matrix instead. The authors' script for their `experiments <https://github.com/BorgwardtLab/WWL/blob/master/experiments/main.py>`__ does what the paper says.
      - **Like the paper.**
+   * - :ref:`HadamardCode <hadamard_code>`
+     - `ICPRAM 2016 <https://www.scitepress.org/Papers/2016/56347/56347.pdf>`__:
+       every label has a code, and a longer code of the same label is the shorter one, repeated.
+     - We did not find a published program.
+     - **Like the paper**, now also for new labels in :code:`transform`. As in earlier versions, :code:`n_iter` is one more than the :math:`h` of the paper.
+   * - :ref:`Propagation <propagation>`
+     - `Machine Learning 2016 <https://doi.org/10.1007/s10994-015-5517-9>`__ (`free copy <https://arxiv.org/abs/1410.3314>`__):
+       one random vector, with a number for every label, gives the bins of all vertices.
+     - `calculate_hashes.m <https://github.com/marionmari/propagation_kernels/blob/master/calculate_hashes.m>`__:
+       the same.
+     - **Like both**, now also for new labels in :code:`transform`. As in earlier versions, :code:`t_max` is one more than :code:`num_iterations` in the program.
+   * - :ref:`NeighborhoodHash <neighborhood_hash>`
+     - `ICDM 2009 <https://doi.org/10.1109/ICDM.2009.30>`__ is not freely available, so we used its description in our `survey <https://arxiv.org/abs/1904.12218>`__, section 4.6.1:
+       every label has a random bit label.
+     - We did not find a published program.
+     - **Like the survey**, now also for new labels in :code:`transform`.
+   * - :ref:`NeighborhoodSubgraphPairwiseDistance <nspdk>`
+     - `ICML 2010 <https://icml.cc/Conferences/2010/papers/347.pdf>`__:
+       the two neighborhoods of a pair have an order. It does not say what happens if a graph has no two vertices at a distance, which gives 0 divided by 0.
+     - `NSPDK_FeatureGenerator.cc <https://github.com/dmaticzka/GraphProt/blob/780a0b68ae87602961aedfda19f7e9d292fbdde7/EDeN/NSPDK_FeatureGenerator.cc>`__:
+       the pairs have no order, and such a distance adds nothing. It takes shortcuts for radius 1 and for vertices with many neighbors.
+     - **Like the paper**, and **like the program** for such distances.
    * - :ref:`WeisfeilerLehmanOptimalAssignment <weisfeiler_lehman_optimal_assignment>`
      - `NIPS 2016 <https://arxiv.org/abs/1606.01141>`__
      - `optimal_assignment_kernels <https://github.com/nlskrg/optimal_assignment_kernels>`__:
@@ -132,11 +174,11 @@ For every change, we compared GraKeL with the paper that defines the kernel, and
      - GraKeL itself: the `download of the authors <https://www.lix.polytechnique.fr/~nikolentzos/code/core_framework.zip>`__ points to it.
      - **Like the paper**: directed graphs raise an error.
    * - :ref:`MultiscaleLaplacian <multiscale_laplacian>`
-     - `NIPS 2016 <https://papers.nips.cc/paper/6135-the-multiscale-laplacian-graph-kernel>`__:
-       only undirected graphs.
+     - `NIPS 2016 <https://papers.nips.cc/paper/6135-the-multiscale-laplacian-graph-kernel>`__ (`free copy <https://arxiv.org/abs/1603.06186>`__):
+       the radius of the neighborhoods doubles from level to level. Only undirected graphs.
      - `MLGkernel <https://github.com/horacepan/MLGkernel>`__:
-       only undirected graphs.
-     - **Like both**: directed graphs raise an error.
+       by default, the radius grows by the same number at every level. Only undirected graphs.
+     - **Like the paper**, as in earlier versions. Directed graphs raise an error.
    * - Vertices without edges, in every kernel
      - The papers define a graph by its vertices and its edges, so every vertex belongs to it.
      - The MATLAB programs above read the whole adjacency matrix, so they count every vertex.
@@ -149,6 +191,8 @@ What else can affect your code
 
 * A label now always adds its vertex to the graph. Leave out the labels of vertices that do not belong to the graph.
 * :code:`CoreFramework` and :code:`MultiscaleLaplacian` raise an error for directed graphs. Before, they failed without a clear reason or gave wrong values.
+* The levels of :code:`Graph.produce_neighborhoods` now have the radius 1, 2, 3, 4 and so on. Before, it was 1, 2, 4, 8, which the new parameter :code:`double=True` still gives.
+* :code:`NeighborhoodSubgraphPairwiseDistance` no longer accepts lists as labels, like the other kernels for labeled graphs.
 * The :code:`base_kernel` of :code:`LovaszTheta` and the :code:`metric` of :code:`SvmTheta` now get two numbers, as documented. Before, the first one was ignored, and the second one got two arrays.
 * In a dataset without node labels, :code:`fetch_dataset` now returns the graphs that have vertices without edges as dictionaries, from each node to its neighbors. All other graphs are still sets of edges.
 
@@ -228,7 +272,7 @@ except for the tolerance of the cones:
   :code:`SvmTheta`, and graphs with 12 vertices or more had no samples of
   these. All their kernel values were 0, for example for 172 of the 188
   graphs of MUTAG. Now all sizes in :code:`subsets_size_range` count, and
-  the values are exact.
+  no samples are needed.
 * With another :code:`metric`, :code:`SvmTheta` draws the same number of
   subsets of every size. Before, large graphs had none of the smaller sizes.
 
@@ -254,6 +298,57 @@ sizes, as in the paper, :code:`SvmTheta` reaches 82%: this is
 
 See :ref:`the comparison for LovaszTheta <lovasz_theta>` and :ref:`the one
 for SvmTheta <svm_theta>`.
+
+NeighborhoodSubgraphPairwiseDistance
+------------------------------------
+
+Nearly all values of :code:`NeighborhoodSubgraphPairwiseDistance` change. With
+the default settings, 870 of the 900 values between the first 30 graphs of MUTAG
+were wrong, by up to 68%. The new values agree with the definition in the `paper
+<https://icml.cc/Conferences/2010/papers/347.pdf>`__: we compared them with an
+exact test for isomorphism. These were the errors:
+
+* The code of a neighborhood depended on how its vertices are numbered, so
+  equal neighborhoods were often taken for different ones.
+* This code did not contain the distances to the root. The other distances were
+  those in the whole graph, and only up to :code:`d`, not those inside the
+  neighborhood. So different neighborhoods could be taken for equal ones.
+* A radius of 3 also included the vertices at distance 4, and one of 4 all up to
+  8. In the same way, the distance 3 also had the pairs at distance 4, and the
+  distance 4 had those at 5 to 8.
+* With :code:`r=0`, only the distance 0 was used.
+* Different labels could be mixed up, such as :code:`1` and :code:`"1"`.
+* In a triangle, no two vertices are at distance 2. Such a distance counted for
+  the value of a graph with itself, but not for its other values. With
+  :code:`normalize=True`, two equal graphs could therefore have a value below 1.
+  The value of a graph with itself was also different in :code:`fit_transform`
+  and in :code:`transform`.
+
+The paper does not say what happens to a distance that a graph does not have.
+GraKeL does what the program of the authors does: see :ref:`the comparison
+<nspdk>`.
+
+MultiscaleLaplacian
+-------------------
+
+All values of :code:`MultiscaleLaplacian` change. They now agree with the
+definition in the `paper <https://arxiv.org/abs/1603.06186>`__. These were the
+errors:
+
+* The formula has the mean of two matrices (definitions 2 to 4 of the paper), and
+  so does the `program of the authors <https://github.com/horacepan/MLGkernel>`__.
+  GraKeL took their sum, so a factor of 1/2 was missing. The value of a graph
+  with itself is 1 in this kernel, but it was 0.03 with the default settings.
+* Every level uses the values of the level before, so normalized values were wrong
+  too. For the first 60 graphs of MUTAG, the mean value of two different graphs
+  was 0.10 after normalization, and the right one is 0.03.
+* If several labels were equally common, the eigenvectors were often not
+  orthogonal, although the method needs this.
+* It no longer fails if all graphs together have fewer than :code:`P` vertices,
+  which is 10 by default. It is also almost twice as fast.
+
+On MUTAG, the accuracy of an SVM hardly changes with these two kernels. For the
+one above it goes from 84% to 83%, and here it stays at 86%.
 
 RandomWalk and RandomWalkLabeled
 --------------------------------
@@ -305,6 +400,29 @@ reach all the others. Results for undirected graphs do not change.
 The paper only treats undirected graphs, so GraKeL follows the literature on
 directed graphlets: see :ref:`the comparison <graphlet_sampling>`.
 
+HadamardCode, Propagation and NeighborhoodHash
+----------------------------------------------
+
+The values of :code:`transform` were wrong if the new graphs had node labels
+that :code:`fit` had not seen. They now agree with the definitions in the
+literature. The values of :code:`fit_transform` do not change.
+
+* :code:`HadamardCode` needs longer codes for more labels. Longer codes were
+  never equal to those from :code:`fit`, so all values were 0. An example is
+  MUTAG, with the first 3 graphs for :code:`fit` and the next 40 for
+  :code:`transform`.
+* In :code:`Propagation`, the first vertex of a graph also counted for the
+  graph before it. From the second iteration on, a vertex was also hashed
+  without its new labels, unless it had received some of every new label.
+* In :code:`NeighborhoodHash`, a new label had no hash, so its vertices and
+  their neighbors never counted as equal to others. By the definition, two
+  equal labels can cancel each other, so that such vertices can be equal. With
+  30 graphs of MUTAG for :code:`fit` and 30 others for :code:`transform`, 18 of
+  the 900 values were wrong because of a single new label.
+
+See the comparisons for :ref:`HadamardCode <hadamard_code>`, :ref:`Propagation
+<propagation>` and :ref:`NeighborhoodHash <neighborhood_hash>`.
+
 Vertices without edges
 ----------------------
 
@@ -329,7 +447,8 @@ Other kernels
   :code:`GraphletSampling`, :code:`MultiscaleLaplacian` and
   :code:`RandomWalkLabeled`, and could fail in :code:`HadamardCode`,
   :code:`Propagation`, :code:`RandomWalk` and :code:`SvmTheta`. They now give
-  the same values as arrays.
+  the same values as arrays. The sparse arrays of SciPy were refused by most
+  kernels, and work now too.
 
 * :code:`WeisfeilerLehmanOptimalAssignment` with :code:`sparse=True` failed
   when it transformed fewer graphs than it was fitted on, and gave wrong
@@ -343,6 +462,11 @@ Other kernels
 
 * :code:`CoreFramework` ignored the :code:`min_core` given to its
   constructor and always used all the cores. It now has an effect.
+
+* :code:`GraphHopper` with :code:`kernel_type="bridge"` returned NaN for a few
+  pairs of graphs. The distance between two equal attributes is 0, but rounding
+  made it the square root of a negative number. A function as
+  :code:`kernel_type` always failed, although the documentation allows it.
 
 * :code:`CoreFramework` and :code:`MultiscaleLaplacian` are only defined for
   undirected graphs. For directed ones, they now raise an error that says so.
@@ -381,6 +505,20 @@ Other corrections
 * These no longer fail: vertices without edges in :code:`GraphHopper`, graphs
   without edges in :code:`LovaszTheta` and in the kernels that need edge
   labels, graphs with one vertex in :code:`SvmTheta`, :code:`Graph` objects
-  in :code:`HadamardCode`, and :code:`from grakel.kernels import *`.
+  in :code:`HadamardCode`, :code:`Graph.neighbors` with
+  :code:`with_weights=True`, graphs without labels in
+  :code:`NeighborhoodHash`, which ignores them with a warning, and
+  :code:`from grakel.kernels import *`.
+
+* :code:`normalize=True` no longer fails in :code:`CoreFramework` with its
+  default base kernel, in :code:`WeisfeilerLehmanOptimalAssignment` with
+  :code:`sparse=True`, in :code:`EdgeHistogram` if it uses a sparse matrix,
+  and with :code:`NeighborhoodHash` as a base kernel. :code:`HadamardCode` can
+  now also have :code:`RandomWalkLabeled` as its base kernel.
+
+* Before :code:`fit`, :code:`transform` and :code:`diagonal` raise the
+  :code:`NotFittedError` of scikit-learn. Before, the error did not say what
+  was wrong. After :code:`fit`, :code:`diagonal` now works in every kernel,
+  and returns one value for each graph.
 
 * :code:`NeighborhoodHash` no longer ignores :code:`verbose`.

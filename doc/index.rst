@@ -23,7 +23,8 @@ What's New
      **Many kernel values change in this version, because errors were
      corrected.** Do not compare them with those of earlier versions. The
      default parameters stay the same. :ref:`upgrading` explains every error,
-     with links to the papers and to the programs of their authors.
+     with links to the papers and to the programs of their authors. We compared
+     every kernel with the definition in its paper.
 
   .. note::
 
@@ -55,6 +56,11 @@ What's New
     not the smallest ones, and it ignored its :code:`base_kernel`.
   + :code:`SvmTheta` did not solve the optimization problem of its paper. By
     default, all values were 0 for graphs with 12 or more vertices.
+  + :code:`NeighborhoodSubgraphPairwiseDistance` gave other values if the
+    vertices were numbered differently, and a radius or a distance of 3 or more
+    was too large.
+  + :code:`MultiscaleLaplacian` missed a factor of 1/2 in its formula, so its
+    normalized values were wrong too.
 
   **Kernels whose values change in some cases**
 
@@ -66,13 +72,17 @@ What's New
     :code:`kernel_type="exponential"`.
   + :code:`GraphletSampling`: directed graphs. The same graphlet was often taken
     for a different one.
+  + :code:`HadamardCode`, :code:`NeighborhoodHash` and :code:`Propagation`:
+    :code:`transform`, for graphs with node labels that :code:`fit` has not
+    seen. :code:`HadamardCode` could return only zeros.
   + Most kernels: graphs that are given as a set of edges, and have vertices
     without edges. These vertices were ignored, and now count.
-  + :code:`GraphHopper`, :code:`GraphletSampling`, :code:`MultiscaleLaplacian`
-    and :code:`RandomWalkLabeled`: SciPy sparse matrices.
+  + :code:`GraphHopper`, :code:`GraphletSampling` and
+    :code:`RandomWalkLabeled`: SciPy sparse matrices.
   + :code:`WeisfeilerLehmanOptimalAssignment`: :code:`transform` with
     :code:`sparse=True`.
   + :code:`CoreFramework`: :code:`min_core`, which was ignored.
+  + :code:`GraphHopper`: some values were NaN with :code:`kernel_type="bridge"`.
   + Kernels that get the same :code:`Graph` objects as another kernel before
     them, for example :code:`WeisfeilerLehman` after :code:`ShortestPath`.
 
@@ -80,15 +90,17 @@ What's New
 
   + Like the program: :code:`PyramidMatch`, :code:`OddSth` and
     :code:`LovaszTheta`.
-  + Like the paper: :code:`RandomWalk`, :code:`RandomWalkLabeled` and
-    :code:`WassersteinWeisfeilerLehman`.
+  + Like the paper: :code:`RandomWalk`, :code:`RandomWalkLabeled`,
+    :code:`NeighborhoodSubgraphPairwiseDistance`, :code:`MultiscaleLaplacian`
+    and :code:`WassersteinWeisfeilerLehman`.
 
   :ref:`upgrading` shows every difference.
 
   **Speed**
 
-  + On MUTAG, :code:`LovaszTheta` is more than 10 times as fast as before, and
-    :code:`OddSth` and :code:`SvmTheta` are about 3 times as fast.
+  + On MUTAG, :code:`LovaszTheta` is more than 10 times as fast as before,
+    :code:`OddSth` and :code:`SvmTheta` are about 3 times as fast, and
+    :code:`MultiscaleLaplacian` is almost twice as fast.
 
   **Datasets**
 
@@ -105,6 +117,12 @@ What's New
     takes effect.
   + Several kernels no longer fail for graphs without edges, or with only one
     vertex. :code:`from grakel.kernels import *` no longer fails either.
+  + All kernels accept the sparse arrays of SciPy, and not only its sparse
+    matrices.
+  + :code:`normalize=True` no longer fails in :code:`CoreFramework` with its
+    default base kernel, and in some other cases.
+  + Before :code:`fit`, all kernels raise the :code:`NotFittedError` of
+    scikit-learn.
 
 - Version **0.1.12**
 

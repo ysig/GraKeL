@@ -22,9 +22,9 @@ def _dirac(a, b):
 
 
 class SubgraphMatching(Kernel):
-    r"""Calculate the subgraph matching kernel.
+    r"""Calculate the subgraph matching kernel, for connected subgraphs.
 
-    See :cite:`kriege2012subgraph`.
+    See :cite:`kriege2012subgraph`, section 3.3.1 for connected subgraphs.
 
     Parameters
     ----------

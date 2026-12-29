@@ -109,6 +109,21 @@ The implementation of the neighborhood hash kernel can be found below
 
    NeighborhoodHash
 
+**Choose enough bits.** The parameter :code:`bits` is the length :math:`d` of the bit labels. With its default of 8, there are only 256 of them, so different neighborhoods often get the same one by chance.
+On MUTAG, 16% of the values then depend on the :code:`random_state`, and on ENZYMES about half of them. With :code:`bits=20` none of them do, and it takes the same time.
+
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Hido and Kashima (ICDM 2009) <https://doi.org/10.1109/ICDM.2009.30>`__. It is not freely available, so GraKeL was compared with its description in
+  `Graph Kernels: A Survey <https://arxiv.org/abs/1904.12218>`__, section 4.6.1, equations 27 to 32.
+* We did not find a program that its authors published.
+
+**GraKeL computes the kernel as the survey describes it.**
+
+.. versionchanged:: 0.2.1
+   Labels that :code:`fit` has not seen also get a bit label in :code:`transform` (see :ref:`upgrading`).
+
 Bibliography
 ------------
 .. bibliography:: graph_kernels.bib
