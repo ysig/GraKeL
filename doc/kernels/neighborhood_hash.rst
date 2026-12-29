@@ -109,20 +109,41 @@ The implementation of the neighborhood hash kernel can be found below
 
    NeighborhoodHash
 
-**Choose enough bits.** The parameter :code:`bits` is the length :math:`d` of the bit labels. With its default of 8, there are only 256 of them, so different neighborhoods often get the same one by chance.
-On MUTAG, 16% of the values then depend on the :code:`random_state`, and on ENZYMES about half of them. With :code:`bits=20` none of them do, and it takes the same time.
+What depends on chance, and what does not
+-----------------------------------------
+
+At the start, every node label gets a random bit label. The parameter :code:`bits` is its length :math:`d`.
+These bit labels are only names, so it does not matter which ones they are, as long as different neighborhoods get different ones.
+If two of them get the same one by chance, which is the accidental hash collision from above, they count as equal, and the kernel value is wrong.
+
+* **With 64 bits**, the default, this practically never happens. In six datasets, the values were the same for every :code:`random_state`, and the same as with 1021 bits.
+* **With 8 bits**, the default up to version 0.1.12, there are only 256 bit labels, but for example 12,391 different neighborhoods in ENZYMES. So many values were wrong, and which ones depended on the :code:`random_state` (see :ref:`upgrading`).
+
+Some different neighborhoods count as equal with any number of bits. This is not chance, but part of the definition of the kernel:
+
+* In the simple hash, two neighbors with the same label cancel each other, because :math:`\ell \oplus \ell` is always 0. So three neighbors with the same label count like one. The count-sensitive hash was made to avoid this.
+* In the count-sensitive hash, a vertex with the label :math:`a` and two neighbors with the labels :math:`b` and :math:`c` gets the same bit label as a vertex with the label :math:`b` and two neighbors with the labels :math:`a` and :math:`c`.
+* A rotation by :math:`d` bits changes nothing. So a few more neighborhoods can count as equal in the count-sensitive hash, if a vertex has more than :math:`d` neighbors with the same label.
+
+**The count-sensitive hash distinguishes many more neighborhoods.** On ENZYMES, it finds 12,391 different ones after three updates, and the simple hash only 722. An SVM then classified 57% of these graphs correctly, instead of 41%.
+The default is the simple hash, as in earlier versions. For the other one, set :code:`nh_type="count_sensitive"`.
 
 The paper and the program of its authors
 ----------------------------------------
 
-* The paper: `Hido and Kashima (ICDM 2009) <https://doi.org/10.1109/ICDM.2009.30>`__. It is not freely available, so GraKeL was compared with its description in
-  `Graph Kernels: A Survey <https://arxiv.org/abs/1904.12218>`__, section 4.6.1, equations 27 to 32.
-* We did not find a program that its authors published.
+* The paper: `Hido and Kashima (ICDM 2009) <https://doi.org/10.1109/ICDM.2009.30>`__. It is not freely available, so GraKeL was compared with two other descriptions of the kernel:
+  the `patent of the same authors <https://patents.google.com/patent/US8588531B2/en>`__, and
+  `Graph Kernels: A Survey <https://arxiv.org/abs/1904.12218>`__, section 4.6.1, equations 27 to 33.
+* We did not find a program that its authors published. `adagio <https://github.com/hgascon/adagio/blob/ae7e5544c8fad194f87962556904a987bfdd8d4d/adagio/common/ml.py>`__, the program of another group, computes the same hashes for all vertices that have neighbors.
 
-**GraKeL computes the kernel as the survey describes it.**
+**GraKeL computes the kernel as the survey describes it.** Two points need an explanation:
+
+* **The number of bits.** The survey and the patent ask for many more bit labels than there are node labels. The patent gives the reason: different labels should not get the same one by chance. Neither of them recommends a number.
+  `Another group <https://doi.org/10.1371/journal.pone.0048901>`__ took 24 bits for this reason. GraKeL takes 64 by default, because on large datasets, a few values still depended on chance with 24.
+* **The number of occurrences** :math:`o`. The survey, adagio and GraKeL combine it with the label by :math:`XOR`. The patent says that it is added to the label. Then many values would depend on chance with any number of bits: between 8% and 21% on MUTAG.
 
 .. versionchanged:: 0.2.1
-   Labels that :code:`fit` has not seen also get a bit label in :code:`transform`. With text as labels, a fixed :code:`random_state` now gives the same values in every run (see :ref:`upgrading`).
+   The default of :code:`bits` is 64 instead of 8, so many values change. Labels that :code:`fit` has not seen also get a bit label in :code:`transform`. With text as labels, a fixed :code:`random_state` gives the same values in every run (see :ref:`upgrading`).
 
 Bibliography
 ------------

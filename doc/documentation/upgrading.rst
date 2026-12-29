@@ -8,10 +8,11 @@ Several kernels returned wrong values in version 0.1.12 and in earlier ones. Ver
 
 * **Compute the values again** if you use a kernel from the first table, and choose the parameters of your model again too, for example the :code:`C` of an SVM.
 * **Do not mix** values from 0.2.1 with those from earlier versions.
-* **Published results** with one of these kernels can change. The errors in the first six kernels of the table are in every version on PyPI since 2020.
+* **Published results** with one of these kernels can change. The errors in the first seven kernels of the table are in every version on PyPI since 2020.
 * **To repeat an old experiment exactly**, install the version that you used then, for example with :code:`pip install grakel==0.1.12`.
 
-All default parameters are as before. The values only change because errors were corrected.
+One default parameter changes: :code:`bits` of :code:`NeighborhoodHash` is now 64 instead of 8, because its values depended on chance. All others are as before.
+The values only change because errors were corrected.
 
 Which values change
 ===================
@@ -41,6 +42,9 @@ Which values change
    * - :ref:`MultiscaleLaplacian <multiscale_laplacian>`
      - All
      - A factor of 1/2 was missing in its formula. So normalized values were wrong too, and most of them much too high.
+   * - :ref:`NeighborhoodHash <neighborhood_hash>`
+     - Many, because the default of :code:`bits` is now 64 instead of 8
+     - With 8 bits, different neighborhoods often counted as equal by chance, so the values depended on the :code:`random_state`. In :code:`transform`, vertices with a node label that :code:`fit` had not seen, and their neighbors, never counted as equal to any other vertex.
    * - :ref:`RandomWalkLabeled <random_walk>`
      - Graphs with more than one label, and directed graphs. For all others, only with a :code:`lamda` very close to its limit, or after a second :code:`fit`
      - It compared the two labels of an edge in the wrong order, and its method was only right for undirected graphs. Close to the limit, it stopped too early. A second :code:`fit` could use the :code:`lamda` that an earlier one had lowered.
@@ -56,9 +60,6 @@ Which values change
    * - :ref:`Propagation <propagation>`
      - Those of :code:`transform`, if the new graphs bring node labels that :code:`fit` has not seen
      - A vertex could count for two graphs, and some of the new labels were ignored.
-   * - :ref:`NeighborhoodHash <neighborhood_hash>`
-     - Some of :code:`transform`, if the new graphs bring node labels that :code:`fit` has not seen
-     - The vertices with such a label, and their neighbors, never counted as equal to any other vertex.
    * - :ref:`NeighborhoodHash <neighborhood_hash>` and :ref:`Propagation <propagation>`
      - Those for labels that are text, or numbers with gaps, such as 1, 6 and 7
      - With text as labels, the values were different in every run, even with a fixed :code:`random_state`.
@@ -149,12 +150,12 @@ We also compared all other kernels with their definitions in the literature, for
        one random vector, with a number for every label, gives the bins of all vertices.
      - `calculate_hashes.m <https://github.com/marionmari/propagation_kernels/blob/master/calculate_hashes.m>`__:
        the same.
-     - **Like both**, now also for new labels in :code:`transform`. As in earlier versions, :code:`t_max` is one more than :code:`num_iterations` in the program.
+     - **Like both**, now also for new labels in :code:`transform`. As in earlier versions, :code:`t_max` is one more than :code:`num_iterations` in the program, and the default bin width is 0.01. The paper recommends at most 0.001.
    * - :ref:`NeighborhoodHash <neighborhood_hash>`
-     - `ICDM 2009 <https://doi.org/10.1109/ICDM.2009.30>`__ is not freely available, so we used its description in our `survey <https://arxiv.org/abs/1904.12218>`__, section 4.6.1:
-       every label has a random bit label.
-     - We did not find a published program.
-     - **Like the survey**, now also for new labels in :code:`transform`.
+     - `ICDM 2009 <https://doi.org/10.1109/ICDM.2009.30>`__ is not freely available, so we used the `patent of its authors <https://patents.google.com/patent/US8588531B2/en>`__ and our `survey <https://arxiv.org/abs/1904.12218>`__, section 4.6.1:
+       every label gets a random hash, with enough bits that two labels hardly ever get the same one by chance.
+     - We did not find a published program. `That of another group <https://github.com/hgascon/adagio/blob/ae7e5544c8fad194f87962556904a987bfdd8d4d/adagio/common/ml.py>`__ computes the same hashes for all vertices that have neighbors.
+     - **Like the survey**, now also with enough bits by default, and for new labels in :code:`transform`.
    * - :ref:`NeighborhoodSubgraphPairwiseDistance <nspdk>`
      - `ICML 2010 <https://icml.cc/Conferences/2010/papers/347.pdf>`__:
        the two neighborhoods of a pair have an order. It does not say what happens if a graph has no two vertices at a distance, which gives 0 divided by 0.
@@ -353,6 +354,75 @@ errors:
 On MUTAG, the accuracy of an SVM hardly changes with these two kernels. For the
 one above it goes from 84% to 83%, and here it stays at 86%.
 
+NeighborhoodHash
+----------------
+
+**The default of** :code:`bits` **is now 64 instead of 8, so many kernel values
+change.** With 8 bits, they depended on chance.
+
+This kernel gives every node label a random number, its hash. Then it combines
+the hash of each vertex with those of its neighbors, and counts how many hashes
+two graphs have in common. The hashes are only names, so it should not matter
+which random numbers they are. But with 8 bits, there are only 256 of them, and
+for example 12,391 different neighborhoods in ENZYMES. So different
+neighborhoods often got the same hash by chance, and counted as equal. The
+table shows how many values were wrong, from the best to the worst of 12
+different :code:`random_state`:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Wrong values with 8 bits
+     - :code:`nh_type="simple"`, the default
+     - :code:`nh_type="count_sensitive"`
+   * - MUTAG
+     - 6% to 95%
+     - 26% to 63%
+   * - PTC_MR
+     - 20% to 49%
+     - 30% to 58%
+   * - ENZYMES
+     - 10% to 98%
+     - 93% to 96%
+   * - PROTEINS_full
+     - 9% to 94%
+     - 82% to 88%
+   * - BZR
+     - 82% to 99%
+     - 84% to 93%
+   * - IMDB-MULTI
+     - 5% to 11%
+     - 6% to 8%
+
+* With 64 bits, all values of these datasets are right, for every
+  :code:`random_state` that we tried.
+* The authors of the kernel ask for so many bits that two labels hardly ever get
+  the same hash by chance. The 8 bits were a choice of GraKeL, in every version
+  so far: see :ref:`the comparison <neighborhood_hash>`.
+* The kernel is also 1.5 to 3.6 times as fast as before, on MUTAG and on parts of
+  ENZYMES and IMDB-MULTI.
+* The accuracy of an SVM changed by -0.4 to +1.9 percentage points, in tests on
+  MUTAG, PTC_MR, ENZYMES and BZR.
+
+**To get the values of version 0.1.12 again**, set :code:`bits=8` and use the
+same :code:`random_state`. Some values still differ, because these errors are
+corrected for any number of bits:
+
+* In :code:`transform`, a label that :code:`fit` had not seen had no hash, so
+  its vertices and their neighbors never counted as equal to others. By the
+  definition, two equal labels can cancel each other, so that such vertices can
+  be equal. With 30 graphs of MUTAG for :code:`fit` and 30 others for
+  :code:`transform`, 18 of the 900 values were wrong because of a single new
+  label.
+* With :code:`nh_type="count_sensitive"`, a graph could differ from itself if its
+  vertices were numbered differently. This happened if a vertex had as many
+  neighbors with the same label as there are hashes, so 256 or more with 8 bits.
+* :code:`GraphKernel` did not pass its :code:`random_state` on to this kernel, so
+  the values were different in every run.
+* Labels that are text, or numbers with gaps, and vertices without edges: see the
+  next sections.
+
 RandomWalk and RandomWalkLabeled
 --------------------------------
 
@@ -403,8 +473,8 @@ reach all the others. Results for undirected graphs do not change.
 The paper only treats undirected graphs, so GraKeL follows the literature on
 directed graphlets: see :ref:`the comparison <graphlet_sampling>`.
 
-HadamardCode, Propagation and NeighborhoodHash
-----------------------------------------------
+HadamardCode and Propagation
+----------------------------
 
 The values of :code:`transform` were wrong if the new graphs had node labels
 that :code:`fit` had not seen. They now agree with the definitions in the
@@ -418,11 +488,6 @@ point below.
 * In :code:`Propagation`, the first vertex of a graph also counted for the
   graph before it. From the second iteration on, a vertex was also hashed
   without its new labels, unless it had received some of every new label.
-* In :code:`NeighborhoodHash`, a new label had no hash, so its vertices and
-  their neighbors never counted as equal to others. By the definition, two
-  equal labels can cancel each other, so that such vertices can be equal. With
-  30 graphs of MUTAG for :code:`fit` and 30 others for :code:`transform`, 18 of
-  the 900 values were wrong because of a single new label.
 * If the labels are text, :code:`Propagation` and :code:`NeighborhoodHash` gave
   different values in every run, even with a fixed :code:`random_state`, because
   Python orders a set of texts differently each time. Now the labels are sorted
@@ -430,8 +495,8 @@ point below.
   values than in earlier versions, but not if the labels are numbers without
   gaps, such as 0 to 6 in MUTAG.
 
-See the comparisons for :ref:`HadamardCode <hadamard_code>`, :ref:`Propagation
-<propagation>` and :ref:`NeighborhoodHash <neighborhood_hash>`.
+See the comparisons for :ref:`HadamardCode <hadamard_code>` and
+:ref:`Propagation <propagation>`.
 
 Vertices without edges
 ----------------------

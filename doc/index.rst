@@ -22,9 +22,10 @@ What's New
 
      **Many kernel values change in this version, because errors were
      corrected.** Do not compare them with those of earlier versions. The
-     default parameters stay the same. :ref:`upgrading` explains every error,
-     with links to the papers and to the programs of their authors. We compared
-     every kernel with its definition in the literature.
+     default parameters stay the same, except for :code:`bits` in
+     :code:`NeighborhoodHash`. :ref:`upgrading` explains every error, with links
+     to the papers and to the programs of their authors. We compared every
+     kernel with its definition in the literature.
 
   .. note::
 
@@ -43,7 +44,7 @@ What's New
     `@SneachChea <https://github.com/SneachChea>`__
     (`#151 <https://github.com/ysig/GraKeL/pull/151>`_).
 
-  **Kernels whose values all change**
+  **Kernels for which all or many values change**
 
   + :code:`PyramidMatch` added up the matches several times, found and fixed by
     `@Egbertjing <https://github.com/Egbertjing>`__
@@ -61,6 +62,10 @@ What's New
     was too large.
   + :code:`MultiscaleLaplacian` missed a factor of 1/2 in its formula, so its
     normalized values were wrong too.
+  + :code:`NeighborhoodHash` had only 256 hashes for thousands of different
+    neighborhoods, so many values depended on chance. The default of
+    :code:`bits` is now 64 instead of 8, and every :code:`random_state` gives the
+    same values. With :code:`bits=8`, they are as before.
 
   **Kernels whose values change in some cases**
 
@@ -102,9 +107,10 @@ What's New
   **Speed**
 
   + On MUTAG, :code:`LovaszTheta` is more than 10 times as fast as before,
-    :code:`OddSth` and :code:`SvmTheta` are about 3 times as fast, and
-    :code:`PyramidMatch` and :code:`MultiscaleLaplacian` almost twice as fast.
-    The other kernels take about the same time as before, or less.
+    :code:`OddSth` and :code:`SvmTheta` are about 3 times as fast,
+    :code:`PyramidMatch` and :code:`MultiscaleLaplacian` almost twice as fast,
+    and :code:`NeighborhoodHash` 1.5 to 2 times as fast. The other kernels take
+    about the same time as before, or less.
 
   **Datasets**
 
@@ -119,6 +125,8 @@ What's New
     undirected graphs, and now raise an error for directed ones.
   + :code:`set_params` returns the kernel, as in scikit-learn, and every change
     takes effect.
+  + :code:`GraphKernel` passes its :code:`random_state` on to
+    :code:`NeighborhoodHash`, as it does for the other kernels.
   + Several kernels no longer fail for graphs without edges, or with only one
     vertex. :code:`from grakel.kernels import *` no longer fails either.
   + All kernels accept the sparse arrays of SciPy, and not only its sparse
