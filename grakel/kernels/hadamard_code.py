@@ -190,6 +190,13 @@ class HadamardCode(Kernel):
         if self._method_calling in [1, 2]:
             self._code_length = H.shape[0]
 
+        if H.shape[0] == self._code_length:
+            write_code = tuple
+        else:
+            # There are so many new labels that the codes are longer than in fit
+            def write_code(code):
+                return shorten(code, self._code_length)
+
         def generate_graphs(labels):
             # Intial labeling of vertices based on their corresponding Hadamard code (i-th row of the
             # Hadamard matrix) where i is the i-th label on enumeration
@@ -198,7 +205,7 @@ class HadamardCode(Kernel):
                 new_label = dict()
                 for (k, v) in label.items():
                     new_label[k] = H[labels_enum[v], :]
-                new_graphs.append((obj, {i: shorten(j, self._code_length) for (i, j) in new_label.items()}) +
+                new_graphs.append((obj, {i: write_code(j) for (i, j) in new_label.items()}) +
                                   extra)
                 new_labels.append(new_label)
 
@@ -215,7 +222,7 @@ class HadamardCode(Kernel):
                         for q in ns:
                             new_label[k] = np.add(new_label[k], old_label[q])
                     new_labels.append(new_label)
-                    new_graphs.append((obj, {i: shorten(j, self._code_length) for (i, j) in new_label.items()}) +
+                    new_graphs.append((obj, {i: write_code(j) for (i, j) in new_label.items()}) +
                                       extra)
                 yield new_graphs
 

@@ -563,8 +563,10 @@ def sample_graphlets_all_connected(A, k, *args):
 
     """
     G = {i: set(np.where(A[i, :] != 0)[0]) for i in range(A.shape[0])}
-    # The direction of edges matters for the graphlets, not for connectivity
-    N = {i: set(np.where(A[i, :] + A[:, i] != 0)[0]) for i in range(A.shape[0])}
+    N = G
+    if np.any(A != A.T):
+        # The direction of edges matters for the graphlets, not for connectivity
+        N = {i: set(np.where(A[i, :] + A[:, i] != 0)[0]) for i in range(A.shape[0])}
     for s in ConSubg(N, k, True):
         enum = {j: i for i, j in enumerate(s)}
         yield bGraph(len(s), iter((enum[i], enum[j]) for i in s for j in s & G[i])), 1
