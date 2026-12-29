@@ -69,7 +69,6 @@ class Kernel(BaseEstimator, TransformerMixin):
 
     """
 
-    X = None
     _graph_format = "dictionary"
     _method_calling = 0
 
@@ -170,7 +169,7 @@ class Kernel(BaseEstimator, TransformerMixin):
             self._warn_unnormalizable(X_diag, Y_diag)
             # numpy's own warning here is redundant with the one above
             with np.errstate(invalid='ignore', divide='ignore'):
-                km /= np.sqrt(np.outer(Y_diag, X_diag))
+                km = km / np.sqrt(np.outer(Y_diag, X_diag))
         return km
 
     def fit_transform(self, X, y=None):

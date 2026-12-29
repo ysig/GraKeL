@@ -357,7 +357,6 @@ class ShortestPath(Kernel):
         except NotFittedError:
             # Calculate diagonal of X
             self._X_diag = np.sum(np.square(self._phi_X), axis=1)
-            self._X_diag = np.reshape(self._X_diag, (self._X_diag.shape[0], 1))
 
         try:
             check_is_fitted(self, ['_phi_Y'])

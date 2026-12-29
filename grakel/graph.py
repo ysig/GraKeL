@@ -6,7 +6,8 @@ import copy
 
 import numpy as np
 
-from scipy.sparse import isspmatrix
+from scipy.sparse import find
+from scipy.sparse import issparse
 from scipy.sparse.csgraph import laplacian
 
 from .tools import inv_dict
@@ -946,13 +947,15 @@ class Graph:
 
         """
         if adjacency_matrix is not None:
+            # a dictionary has no zeros, so a sparse matrix can stay as it is
+            if not (issparse(adjacency_matrix) and self._format == "dictionary"):
+                is_adj, adjacency_matrix = is_adjacency(adjacency_matrix, True)
+
+                if not is_adj:
+                    raise ValueError('unsupported format type '
+                                     'for adjacency matrix')
+
             # calculate graph size
-            is_adj, adjacency_matrix = is_adjacency(adjacency_matrix, True)
-
-            if not is_adj:
-                raise ValueError('unsupported format type '
-                                 'for adjacency matrix')
-
             n = adjacency_matrix.shape[0]
 
             if n != adjacency_matrix.shape[1]:
@@ -973,9 +976,14 @@ class Graph:
             self.vertices = vertices
             self.edge_dictionary = {i: dict() for i in range(n)}
 
-            idx_i, idx_j = np.where(adjacency_matrix > 0)
-            for (i, j) in zip(idx_i, idx_j):
-                self.edge_dictionary[i][j] = adjacency_matrix[i, j]
+            if issparse(adjacency_matrix):
+                for (i, j, weight) in zip(*find(adjacency_matrix)):
+                    if weight > 0:
+                        self.edge_dictionary[i][j] = weight
+            else:
+                idx_i, idx_j = np.where(adjacency_matrix > 0)
+                for (i, j) in zip(idx_i, idx_j):
+                    self.edge_dictionary[i][j] = adjacency_matrix[i, j]
 
             # Add labels
             self.convert_labels(target_format="dictionary",
@@ -1588,7 +1596,7 @@ def is_adjacency(g, transform=False):
             return True, g
         else:
             return True
-    elif isspmatrix(g):
+    elif issparse(g):
         if transform:
             return True, g.toarray()
         else:
