@@ -181,6 +181,27 @@ def inv_dict(d):
     return inv
 
 
+def sort_labels(labels):
+    """Sort a set of labels, because the order of a set can change from run to run.
+
+    Parameters
+    ----------
+    labels : set
+        A set of labels, that can have different types.
+
+    Returns
+    -------
+    labels : list
+        The sorted labels.
+
+    """
+    try:
+        return sorted(labels)
+    except TypeError:
+        # Labels of different types cannot be compared
+        return sorted(labels, key=lambda label: (str(type(label)), str(label)))
+
+
 ops = {
     '>': operator.gt,
     '<': operator.lt,

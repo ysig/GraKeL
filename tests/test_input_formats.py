@@ -259,6 +259,30 @@ def test_not_fitted(kernel):
         KERNELS[kernel]().diagonal()
 
 
+@pytest.mark.parametrize('labels', [(0, 1024, 2048, 3072), (None, 1, 'a', (2, 3))],
+                         ids=['numbers', 'different types'])
+@pytest.mark.parametrize('kernel', [
+    lambda: NeighborhoodHash(random_state=1, bits=3),
+    lambda: Propagation(random_state=1, w=1),
+    lambda: HadamardCode(base_graph_kernel=(NeighborhoodHash, {'random_state': 1, 'bits': 3}))],
+                         ids=['NeighborhoodHash', 'Propagation', 'HadamardCode'])
+def test_random_state(kernel, labels):
+    """A random_state must always give the same values, although the order of a set can change."""
+    # A small set has multiples of 1024 in the order in which they were added.
+    # X and Y are the same graphs, but their labels are in another order.
+    rs = np.random.RandomState(0)
+    X, Y = list(), list()
+    for (i, n) in enumerate(rs.randint(4, 9, size=16)):
+        A = np.triu(rs.rand(n, n) < 0.5, 1).astype(int)
+        L = {v: labels[(i + v) % 4] for v in range(n)}
+        X.append([A + A.T, L])
+        Y.append([A + A.T, dict(reversed(list(L.items())))])
+
+    npt.assert_array_equal(kernel().fit_transform(X), kernel().fit_transform(Y))
+    npt.assert_array_equal(kernel().fit(X[:5]).transform(X[5:]),
+                           kernel().fit(Y[:5]).transform(Y[5:]))
+
+
 def test_neighborhood_hash_without_labels():
     """A graph without labels is ignored, as the warning says."""
     graphs = [[[[0, 1], [1, 0]]], [[[0, 1], [1, 0]], {0: 'a', 1: 'b'}]]

@@ -17,6 +17,7 @@ from sklearn.utils.validation import check_is_fitted
 from grakel.graph import Graph
 from grakel.kernels import Kernel
 from grakel.kernels.vertex_histogram import VertexHistogram
+from grakel.tools import sort_labels
 
 from collections.abc import Iterable
 
@@ -177,7 +178,7 @@ class HadamardCode(Kernel):
                 neighbors.append({v: x.neighbors(v, purpose='any')
                                   for v in x.get_vertices(purpose='any')})
                 labels.append(label)
-                for v in set(label.values()):
+                for v in sort_labels(set(label.values())):
                     if v not in labels_enum:
                         labels_enum[v] = nl
                         nl += 1

@@ -71,7 +71,7 @@ If :code:`transform` brings labels that :code:`fit` has not seen, :code:`Propaga
 In the algorithms of the paper and in the program, this first one is iteration 0 and comes on top. So :code:`t_max=5` in GraKeL is :code:`num_iterations=4` in the program.
 
 .. versionchanged:: 0.2.1
-   Before, the values of :code:`transform` were wrong for graphs with new labels (see :ref:`upgrading`).
+   Before, the values of :code:`transform` were wrong for graphs with new labels. With text as labels, a fixed :code:`random_state` now gives the same values in every run (see :ref:`upgrading`).
 
 Bibliography
 ------------

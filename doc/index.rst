@@ -75,6 +75,9 @@ What's New
   + :code:`HadamardCode`, :code:`NeighborhoodHash` and :code:`Propagation`:
     :code:`transform`, for graphs with node labels that :code:`fit` has not
     seen. :code:`HadamardCode` could return only zeros.
+  + :code:`NeighborhoodHash` and :code:`Propagation`: graphs with text as labels.
+    The values were different in every run, even with a fixed
+    :code:`random_state`.
   + Most kernels: graphs that are given as a set of edges, and have vertices
     without edges. These vertices were ignored, and now count.
   + :code:`GraphHopper`, :code:`GraphletSampling` and

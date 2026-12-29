@@ -7,6 +7,7 @@ import numpy as np
 
 from grakel.graph import Graph
 from grakel.kernels import Kernel
+from grakel.tools import sort_labels
 
 from sklearn.utils import check_random_state
 from sklearn.utils.validation import check_is_fitted
@@ -155,7 +156,7 @@ class NeighborhoodHash(Kernel):
             # Hash labels: in transform, those of fit keep their hash
             if self._method_calling in [1, 2]:
                 self._labels_hash_dict = dict()
-            self._hash_labels([label for label in labels_hash_set
+            self._hash_labels([label for label in sort_labels(labels_hash_set)
                                if label not in self._labels_hash_dict])
 
             # for all graphs

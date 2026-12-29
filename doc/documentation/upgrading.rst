@@ -59,6 +59,9 @@ Which values change
    * - :ref:`NeighborhoodHash <neighborhood_hash>`
      - Some of :code:`transform`, if the new graphs bring node labels that :code:`fit` has not seen
      - The vertices with such a label, and their neighbors, never counted as equal to any other vertex.
+   * - :ref:`NeighborhoodHash <neighborhood_hash>` and :ref:`Propagation <propagation>`
+     - Those for labels that are text, or numbers with gaps, such as 1, 6 and 7
+     - With text as labels, the values were different in every run, even with a fixed :code:`random_state`.
    * - :ref:`WeisfeilerLehmanOptimalAssignment <weisfeiler_lehman_optimal_assignment>`
      - Those of :code:`transform` with :code:`sparse=True`
      - It mixed up the number of the new graphs with that of the fitted ones.
@@ -405,7 +408,8 @@ HadamardCode, Propagation and NeighborhoodHash
 
 The values of :code:`transform` were wrong if the new graphs had node labels
 that :code:`fit` had not seen. They now agree with the definitions in the
-literature. The values of :code:`fit_transform` do not change.
+literature. The values of :code:`fit_transform` only change because of the last
+point below.
 
 * :code:`HadamardCode` needs longer codes for more labels. Longer codes were
   never equal to those from :code:`fit`, so all values were 0. An example is
@@ -419,6 +423,12 @@ literature. The values of :code:`fit_transform` do not change.
   equal labels can cancel each other, so that such vertices can be equal. With
   30 graphs of MUTAG for :code:`fit` and 30 others for :code:`transform`, 18 of
   the 900 values were wrong because of a single new label.
+* If the labels are text, :code:`Propagation` and :code:`NeighborhoodHash` gave
+  different values in every run, even with a fixed :code:`random_state`, because
+  Python orders a set of texts differently each time. Now the labels are sorted
+  before the random numbers are drawn. So a :code:`random_state` can give other
+  values than in earlier versions, but not if the labels are numbers without
+  gaps, such as 0 to 6 in MUTAG.
 
 See the comparisons for :ref:`HadamardCode <hadamard_code>`, :ref:`Propagation
 <propagation>` and :ref:`NeighborhoodHash <neighborhood_hash>`.

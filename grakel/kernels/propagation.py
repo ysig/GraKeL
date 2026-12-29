@@ -15,6 +15,7 @@ from sklearn.preprocessing import normalize as normalizer
 
 from grakel.graph import Graph
 from grakel.kernels import Kernel
+from grakel.tools import sort_labels
 
 from itertools import filterfalse
 from collections.abc import Iterable
@@ -234,14 +235,14 @@ class Propagation(Kernel):
 
             # enumerate labels
             if self._method_calling == 1:
-                enum_labels = {l: i for (i, l) in enumerate(list(labels))}
+                enum_labels = {l: i for (i, l) in enumerate(sort_labels(labels))}
                 self._enum_labels = enum_labels
                 self._parent_labels = labels
             elif self._method_calling == 3:
                 new_elements = labels - self._parent_labels
                 if len(new_elements) > 0:
                     new_enum_labels = iter(
-                        (l, i) for (i, l) in enumerate(list(new_elements), len(self._enum_labels))
+                        (l, i) for (i, l) in enumerate(sort_labels(new_elements), len(self._enum_labels))
                     )
                     enum_labels = dict(chain(self._enum_labels.items(), new_enum_labels))
                 else:

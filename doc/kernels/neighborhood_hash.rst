@@ -122,7 +122,7 @@ The paper and the program of its authors
 **GraKeL computes the kernel as the survey describes it.**
 
 .. versionchanged:: 0.2.1
-   Labels that :code:`fit` has not seen also get a bit label in :code:`transform` (see :ref:`upgrading`).
+   Labels that :code:`fit` has not seen also get a bit label in :code:`transform`. With text as labels, a fixed :code:`random_state` now gives the same values in every run (see :ref:`upgrading`).
 
 Bibliography
 ------------
