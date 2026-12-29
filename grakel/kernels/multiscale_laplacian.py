@@ -36,7 +36,8 @@ class MultiscaleLaplacian(Kernel):
         A random number generator instance or an int to initialize a RandomState as a seed.
 
     L : int, default=3
-        The number of neighborhoods.
+        The number of neighborhoods of each vertex. Their radius doubles: it is
+        1, 2, 4 and so on.
 
     gamma : Real, default=0.01
         A smoothing parameter of float value.
@@ -201,8 +202,9 @@ class MultiscaleLaplacian(Kernel):
             # Define a function for calculating the S's of subgraphs of each iteration
             def calculate_C(k, j, l):
                 if type(neighborhoods[k]) is Graph:
+                    # The radius doubles at each level, as in section 3 of :cite:`kondor2016multiscale`
                     neighborhoods[k] = neighborhoods[k].produce_neighborhoods(
-                        r=self.L, sort_neighbors=False)
+                        r=self.L, sort_neighbors=False, double=True)
 
                 indexes = neighborhoods[k][l][j]
                 L = laplacian(data[k][0][indexes, :][:, indexes]).astype(float)

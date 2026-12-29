@@ -28,10 +28,10 @@ class NeighborhoodSubgraphPairwiseDistance(Kernel):
     Parameters
     ----------
     r : int, default=3
-        The maximum considered radius between vertices.
+        The maximum radius of the neighborhoods.
 
     d : int, default=4
-        Neighborhood depth.
+        The maximum distance between the roots of two neighborhoods.
 
     Attributes
     ----------
@@ -40,6 +40,9 @@ class NeighborhoodSubgraphPairwiseDistance(Kernel):
 
     _ngy : int
         The number of graphs upon transform.
+
+    _labels_enum : dict
+        An enumeration of all the labels of vertices and edges upon fit.
 
     _fit_keys : dict
         A dictionary with keys from `0` to `_d+1`, constructed upon fit
@@ -117,6 +120,13 @@ class NeighborhoodSubgraphPairwiseDistance(Kernel):
 
             # Index all keys for combinations of r, d
             all_keys = defaultdict(dict)
+
+            # Enumerate the labels, starting with those from fit
+            if self._method_calling == 1:
+                labels_enum = dict()
+            elif self._method_calling == 3:
+                labels_enum = dict(self._labels_enum)
+
             for (idx, x) in enumerate(iter(X)):
                 is_iter = False
                 if isinstance(x, Iterable):
@@ -149,21 +159,22 @@ class NeighborhoodSubgraphPairwiseDistance(Kernel):
                 # Extract the dicitionary
                 ed = g.get_edge_dictionary()
 
-                # Convert edges to tuples
-                edges = {(j, k) for j in ed.keys() for k in ed[j].keys()}
-
                 # Extract labels for nodes
                 Lv = g.get_labels(purpose=self._graph_format)
                 # and for edges
                 Le = g.get_labels(purpose=self._graph_format, label_type="edge")
 
+                # Replace the labels by their numbers
+                Lv = {i: str(labels_enum.setdefault(k, len(labels_enum))) for (i, k) in Lv.items()}
+                Le = {e: str(labels_enum.setdefault(k, len(labels_enum))) for (e, k) in Le.items()}
+
                 # Produce all the neighborhoods and the distance pairs
                 # up to the desired radius and maximum distance
-                N, D, D_pair = g.produce_neighborhoods(self.r, purpose="dictionary",
-                                                       with_distances=True, d=self.d)
+                N, D, _ = g.produce_neighborhoods(self.r, purpose="dictionary",
+                                                  with_distances=True, d=self.d)
 
                 # Hash all the neighborhoods
-                H = self._hash_neighborhoods(vertices, edges, Lv, Le, N, D_pair)
+                H = self._hash_neighborhoods(vertices, ed, Lv, Le, N)
 
                 if self._method_calling == 1:
                     for d in filterfalse(lambda x: x not in D,
@@ -215,6 +226,7 @@ class NeighborhoodSubgraphPairwiseDistance(Kernel):
                     M[key] = csr_matrix((data, (rows, cols)), shape=(ng, len(all_keys[key])),
                                         dtype=np.int64)
                 self._fit_keys = all_keys
+                self._labels_enum = labels_enum
                 self._ngx = ng
 
             elif self._method_calling == 3:
@@ -325,22 +337,18 @@ class NeighborhoodSubgraphPairwiseDistance(Kernel):
             # As above: a zero diagonal here means the graph has no features
             # at this level, and the NaN it produces is handled immediately.
             with np.errstate(invalid='ignore', divide='ignore'):
-                Q = K / np.sqrt(np.outer(K_diag, K_diag))
-            np.fill_diagonal(Q, np.nan_to_num(np.diag(Q), nan=1.))
-            Q = np.nan_to_num(Q)
-            S = S + Q
+                S += np.nan_to_num(K / np.sqrt(np.outer(K_diag, K_diag)))
 
         self._X_level_norm_factor = N
 
         if self.normalize:
-            return S / len(self.X)
+            X_diag = self.diagonal()
+            return S / np.sqrt(np.outer(X_diag, X_diag))
         else:
             return S
 
     def diagonal(self):
         """Calculate the kernel matrix diagonal of the fitted data.
-
-        Static. Added for completeness.
 
         Parameters
         ----------
@@ -349,30 +357,25 @@ class NeighborhoodSubgraphPairwiseDistance(Kernel):
         Returns
         -------
         X_diag : np.array
-            One entry per fitted graph, all equal with r*d.
+            The number of levels at which each fitted graph has features.
 
         Y_diag : np.array
-            One entry per transformed graph, all equal with r*d.
+            The number of levels at which each transformed graph has features.
 
         """
-        # constant based on normalization of krd
         check_is_fitted(self, ['X'])
         try:
             check_is_fitted(self, ['_X_diag'])
         except NotFittedError:
-            # Every self similarity is the same constant, but the diagonal is
-            # still one value per graph: frameworks that wrap this kernel (the
-            # Weisfeiler-Lehman one, say) sum the diagonals of their base
-            # kernels elementwise and expect an array back, not a scalar.
-            self._X_diag = np.full(self._ngx, len(self.X), dtype=float)
+            self._X_diag = count_levels(self.X, self._ngx)
 
         try:
             check_is_fitted(self, ['_Y'])
-            return self._X_diag, np.full(self._ngy, len(self._Y), dtype=float)
+            return self._X_diag, count_levels(self._Y, self._ngy)
         except NotFittedError:
             return self._X_diag
 
-    def _hash_neighborhoods(self, vertices, edges, Lv, Le, N, D_pair):
+    def _hash_neighborhoods(self, vertices, ed, Lv, Le, N):
         """Hash all neighborhoods and all root nodes.
 
         Parameters
@@ -380,17 +383,19 @@ class NeighborhoodSubgraphPairwiseDistance(Kernel):
         vertices : set
             The graph vertices.
 
-        edges : set
-            The set of edges
+        ed : dict
+            The edge dictionary of the graph.
+
+        Lv : dict
+            Labels for vertices of the graph, as strings.
+
+        Le : dict
+            Labels for edges of the graph, as strings.
 
         N : dict
             Neighborhoods that map levels (int) to dictionaries of root node
             symbols (keys) to list of vertex symbols, which correspond to the
             neighbors, that belong to this neighborhood.
-
-        D_pairs : dict
-            A dictionary that maps edges (tuple pairs of vertex symbols) to
-            element distances (int - as produced from a BFS traversal).
 
         Returns
         -------
@@ -399,41 +404,68 @@ class NeighborhoodSubgraphPairwiseDistance(Kernel):
             vertex to the hashed values.
 
         """
-        H, sel = dict(), sorted(list(edges))
+        H = dict()
         for v in vertices:
-            re, lv, le = sel, Lv, Le
-            for radius in range(self.r, -1, -1):
-                sub_vertices = sorted(N[radius][v])
-                re = {(i, j) for (i, j) in re
-                      if i in sub_vertices and j in sub_vertices}
-                lv = {v: lv[v] for v in sub_vertices}
-                le = {e: le[e] for e in edges}
-                H[radius, v] = hash_graph(D_pair, sub_vertices, re, lv, le)
+            for radius in range(self.r+1):
+                if radius > 0 and len(N[radius][v]) == len(N[radius-1][v]):
+                    # The neighborhood has no new vertices, so it is still the same
+                    H[radius, v] = H[radius-1, v]
+                else:
+                    H[radius, v] = hash_graph(v, N[radius][v], ed, Lv, Le)
         return H
 
 
-def hash_graph(D, vertices, edges, glv, gle):
-    """Make labels for hashing according to the proposed method.
+def count_levels(M, n):
+    """Count the levels at which each graph has features.
 
-    Produces the graph hash needed for fast comparison.
+    A level is a pair of a radius and a distance. The kernel of each level is
+    normalized, so this is the kernel value of a graph with itself. A graph has no
+    features at a level if no two of its vertices have this distance. As in the
+    code of the authors, such a level does not count.
 
     Parameters
     ----------
-    D_pairs : dict
-        A dictionary that maps edges (tuple pairs of vertex symbols) to
-        element distances (int - as produced from a BFS traversal).
+    M : dict
+        The feature matrix of each level.
 
-    vertices : set
-        A set of vertices.
+    n : int
+        The number of graphs.
 
-    edges : set
-        A set of edges.
+    Returns
+    -------
+    levels : np.array
+        The number of levels for each graph.
+
+    """
+    levels = np.zeros(n)
+    for features in M.values():
+        levels += np.ravel(features.sum(axis=1)) > 0
+    return levels
+
+
+def hash_graph(root, vertices, ed, glv, gle):
+    """Make labels for hashing according to the proposed method.
+
+    Produces the graph hash needed for fast comparison, as in section 2.4 of
+    :cite:`costa2010fast`. The labels are sorted, so that the hash is the same for
+    any order of the vertices.
+
+    Parameters
+    ----------
+    root : hashable
+        The vertex whose neighborhood is hashed.
+
+    vertices : iterable
+        The vertices of the neighborhood.
+
+    ed : dict
+        The edge dictionary of the whole graph.
 
     glv : dict
-        Labels for vertices of the graph.
+        Labels for vertices of the graph, as strings.
 
     gle : dict
-        Labels for edges of the graph.
+        Labels for edges of the graph, as strings.
 
     Returns
     -------
@@ -441,22 +473,50 @@ def hash_graph(D, vertices, edges, glv, gle):
         The hash value for the given graph.
 
     """
-    encoding = ""
+    # Keep only the edges inside the neighborhood
+    vertices = set(vertices)
+    neighbors = {i: vertices.intersection(ed[i]) for i in vertices}
 
-    # Make labels for vertices
+    # Make labels for vertices: the distance from the root,
+    # and then the distance to each vertex, with its label
+    D_root = calculate_distances(root, neighbors)
     Lv = dict()
     for i in vertices:
-        label = "|".join(sorted([str(D[(i, j)]) + ',' + str(glv[j])
-                                 for j in vertices if (i, j) in D]))
-        encoding += label + "."
-        Lv[i] = label
-
-    encoding = encoding[:-1]+":"
+        D = calculate_distances(i, neighbors)
+        label = "|".join(sorted([str(d) + ',' + glv[j] for (j, d) in D.items()]))
+        Lv[i] = str(D_root[i]) + ';' + label
 
     # Expand to labels for edges
-    for (i, j) in edges:
-        encoding += Lv[i] + ',' + Lv[j] + ',' + str(gle[(i, j)]) + "_"
+    Le = [Lv[i] + ',' + Lv[j] + ',' + gle[(i, j)] for i in vertices for j in neighbors[i]]
+
+    # The labels of the vertices are needed if there are no edges
+    encoding = ".".join(sorted(Lv.values())) + ":" + "_".join(sorted(Le))
 
     # Arash Partov hashing, as in the original
     # implementation of NSPK.
     return APHash(encoding)
+
+
+def calculate_distances(v, neighbors):
+    """Calculate the distances from a vertex, with a breadth first search.
+
+    Parameters
+    ----------
+    v : hashable
+        The vertex where the search starts.
+
+    neighbors : dict
+        The set of neighbors of each vertex.
+
+    Returns
+    -------
+    D : dict
+        The distance to each vertex that can be reached.
+
+    """
+    D, level, d = {v: 0}, {v}, 0
+    while len(level) > 0 and len(D) < len(neighbors):
+        d += 1
+        level = set().union(*[neighbors[i] for i in level]).difference(D)
+        D.update(dict.fromkeys(level, d))
+    return D
