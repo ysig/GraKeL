@@ -1204,6 +1204,9 @@ def test_set_params_after_fit(kernel, params, new):
 @pytest.mark.parametrize("name", [names[0] for names in sbk])
 def test_random_state_graph_kernel(name):
     """Every kernel with a random_state gets the one of the GraphKernel."""
+    if name == "lovasz_theta" and not cvxopt:
+        pytest.skip("cvxopt is not installed")
+
     gk = GraphKernel(kernel=name, random_state=42)
     gk.initialize()
     params = gk.kernel_.get_params()
