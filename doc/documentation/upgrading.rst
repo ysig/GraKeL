@@ -87,7 +87,7 @@ The papers, the programs of their authors, and GraKeL
 For every change, we compared GraKeL with the paper that defines the kernel, and with the program that its authors published, wherever these are available.
 **These two do not always agree.** The table shows where they differ, and which one GraKeL follows. The page of each kernel explains it in more detail.
 
-We also compared all other kernels with the formulas in their papers, for small random graphs. They already had the right values.
+We also compared all other kernels with their definitions in the literature, for small random graphs. They already had the right values.
 
 .. list-table::
    :header-rows: 1

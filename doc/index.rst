@@ -24,7 +24,7 @@ What's New
      corrected.** Do not compare them with those of earlier versions. The
      default parameters stay the same. :ref:`upgrading` explains every error,
      with links to the papers and to the programs of their authors. We compared
-     every kernel with the definition in its paper.
+     every kernel with its definition in the literature.
 
   .. note::
 
@@ -103,7 +103,8 @@ What's New
 
   + On MUTAG, :code:`LovaszTheta` is more than 10 times as fast as before,
     :code:`OddSth` and :code:`SvmTheta` are about 3 times as fast, and
-    :code:`MultiscaleLaplacian` is almost twice as fast.
+    :code:`PyramidMatch` and :code:`MultiscaleLaplacian` almost twice as fast.
+    The other kernels take about the same time as before, or less.
 
   **Datasets**
 
