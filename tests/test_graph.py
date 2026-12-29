@@ -9,6 +9,7 @@ import numpy as np
 import numpy.testing as npt
 
 from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import shortest_path
 
 from grakel.graph import Graph
 
@@ -226,6 +227,14 @@ def test_graph_both_formats():
         npt.assert_array_equal(g.get_adjacency_matrix(), [[0, 0, 0], [0, 0, 1], [0, 2, 0]])
 
 
+def test_graph_neighbors():
+    """Both formats give the same neighbors, and the same weights of the edges to them."""
+    g = Graph({0: {1: 2.}, 1: {2: 3.}, 2: {0: 0.5, 1: 1.}}, graph_format='all')
+    for purpose in ('adjacency', 'dictionary', 'any'):
+        assert sorted(g.neighbors(2, purpose=purpose)) == [0, 1]
+        assert g.neighbors(2, purpose=purpose, with_weights=True) == {0: 0.5, 1: 1.}
+
+
 def test_graph_sparse_matrix():
     """A sparse matrix has to become an array: products of a np.matrix are different."""
     A = np.array([[0, 1, 1], [1, 0, 0], [1, 0, 0]])
@@ -268,6 +277,48 @@ def test_subgraph_edge_labels():
         assert sorted(labels.values()) == ['q', 'q']
 
 
+@pytest.mark.parametrize('r, d', [(0, 0), (0, 3), (1, 1), (3, 2), (2, 5), (4, 4)])
+@pytest.mark.parametrize('purpose', ['adjacency', 'dictionary'])
+def test_graph_neighborhoods(r, d, purpose):
+    """A neighborhood of level l has all vertices at a distance of at most l."""
+    for shape in ('path', 'cycle'):
+        A = np.eye(9, k=1) + np.eye(9, k=-1)
+        if shape == 'cycle':
+            A[0, 8] = A[8, 0] = 1.
+        distances = shortest_path(A)
+        g = Graph(A, graph_format='all')
+
+        N, D, pairs = g.produce_neighborhoods(r=r, d=d, purpose=purpose, with_distances=True)
+        assert sorted(N) == list(range(r + 1))
+        for (level, neighborhoods) in N.items():
+            for v in range(9):
+                npt.assert_array_equal(sorted(neighborhoods[v]), np.flatnonzero(distances[v] <= level))
+        assert sorted(D) == list(range(d + 1))
+        for (level, at_distance) in D.items():
+            assert at_distance == set(zip(*np.nonzero(distances == level)))
+            assert all(pairs[p] == level for p in at_distance)
+
+        # The distances do not change the neighborhoods
+        without = g.produce_neighborhoods(r=r, purpose=purpose)
+        assert {level: {v: sorted(ne) for (v, ne) in n.items()} for (level, n) in without.items()} == \
+            {level: {v: sorted(ne) for (v, ne) in n.items()} for (level, n) in N.items()}
+
+
+def test_graph_neighborhoods_double():
+    """The radius can also double from each level to the next one."""
+    A = np.eye(12, k=1) + np.eye(12, k=-1)
+    distances = shortest_path(A)
+    g = Graph(A)
+
+    N = g.produce_neighborhoods(r=4, double=True)
+    for (level, radius) in enumerate([0, 1, 2, 4, 8]):
+        for v in range(12):
+            npt.assert_array_equal(sorted(N[level][v]), np.flatnonzero(distances[v] <= radius))
+
+    with pytest.raises(ValueError):
+        g.produce_neighborhoods(r=4, d=2, with_distances=True, double=True)
+
+
 if __name__ == '__main__':
     test_graph_adjacency()
     test_graph_edge_dictionary()
@@ -275,6 +326,7 @@ if __name__ == '__main__':
     test_graph_isolated_vertices()
     test_graph_no_edges()
     test_graph_both_formats()
+    test_graph_neighbors()
     test_graph_sparse_matrix()
     test_graph_labels_with_default()
     test_graphs_share_labels_with_default()
