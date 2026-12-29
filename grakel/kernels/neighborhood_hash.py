@@ -12,6 +12,7 @@ from grakel.tools import sort_labels
 from sklearn.utils import check_random_state
 from sklearn.utils.validation import check_is_fitted
 
+from collections import Counter
 from collections.abc import Iterable
 
 
@@ -26,9 +27,9 @@ class NeighborhoodHash(Kernel):
     nh_type : str, valid_types={"simple", "count_sensitive"}, default="simple"
         The existing neighborhood hash type as defined in :cite:`Hido2009ALG`.
 
-    bits : int, default=8
-        The number of bits of each hash. With more bits, different labels and
-        neighborhoods less often have the same hash by chance.
+    bits : int, default=64
+        The number of bits of each hash. With too few of them, different neighborhoods
+        have the same hash by chance, so the kernel values depend on `random_state`.
 
     random_state :  RandomState or int, default=None
         A random number generator instance or an int to initialize a RandomState as a seed.
@@ -50,7 +51,7 @@ class NeighborhoodHash(Kernel):
                  random_state=None,
                  R=3,
                  nh_type='simple',
-                 bits=8):
+                 bits=64):
         """Initialize a `neighborhood_hash` kernel."""
         super(NeighborhoodHash, self).__init__(n_jobs=n_jobs,
                                                normalize=normalize,
@@ -109,8 +110,8 @@ class NeighborhoodHash(Kernel):
         Returns
         -------
         out : list
-            For each graph, a dictionary with the output of the neighborhood
-            hashing function for all levels from 0 up to self.R-1.
+            For each graph, a dictionary with the number of its vertices and a
+            Counter of their labels, for all levels from 0 up to self.R-1.
 
         """
         if not isinstance(X, Iterable):
@@ -168,8 +169,8 @@ class NeighborhoodHash(Kernel):
                 for r in range(1, self.R):
                     gr[r] = self.NH_(gr[r-1])
 
-                # save the output for all levels
-                out.append(gr)
+                # save the number of vertices and the occurrences of each label, for all levels
+                out.append({r: (len(vertices), Counter(gr[r][1].values())) for r in range(self.R)})
 
             return out
 
@@ -189,21 +190,31 @@ class NeighborhoodHash(Kernel):
         if len(labels) == 0:
             return
 
-        unused = np.ones(self._max_number, dtype=bool)
-        unused[list(self._labels_hash_dict.values())] = False
-        unused = np.flatnonzero(unused)
-        if len(labels) > len(unused):
-            warnings.warn('There are more labels than hashes with ' +
-                          str(self.bits) + ' bits, so some labels ' +
-                          'will have the same one.')
-
         nl = list()
-        while len(nl) < len(labels):
-            nl += self.random_state_.choice(unused,
-                                            min(len(labels) - len(nl), len(unused)),
-                                            replace=False).tolist()
-            # If all of them are used, start again
-            unused = np.arange(self._max_number)
+        if self.bits <= 24:
+            # Choose from a list of all hashes, as in earlier versions
+            unused = np.ones(self._max_number, dtype=bool)
+            unused[list(self._labels_hash_dict.values())] = False
+            unused = np.flatnonzero(unused)
+            if len(labels) > len(unused):
+                warnings.warn('There are more labels than hashes with ' +
+                              str(self.bits) + ' bits, so some labels ' +
+                              'will have the same one.')
+
+            while len(nl) < len(labels):
+                nl += self.random_state_.choice(unused,
+                                                min(len(labels) - len(nl), len(unused)),
+                                                replace=False).tolist()
+                # If all of them are used, start again
+                unused = np.arange(self._max_number)
+        else:
+            # This list would be too long, but then a random hash is hardly ever used already
+            used = set(self._labels_hash_dict.values())
+            while len(nl) < len(labels):
+                label = int.from_bytes(self.random_state_.bytes((self.bits + 7)//8), 'little') & self._mask
+                if label not in used:
+                    used.add(label)
+                    nl.append(label)
 
         self._labels_hash_dict.update(zip(labels, nl))
 
@@ -212,10 +223,9 @@ class NeighborhoodHash(Kernel):
 
         Parameters
         ----------
-        x, y : list
-            Dict of len=2, tuples, consisting of vertices sorted by
-            (labels, vertices) and edge-labels dict, for all levels
-            from 0 up to self.R-1.
+        x, y : dict
+            Tuples of len=2, consisting of the number of vertices and a
+            Counter of their labels, for all levels from 0 up to self.R-1.
 
         Returns
         -------
@@ -271,10 +281,11 @@ class NeighborhoodHash(Kernel):
 
         """
         m = d % self.bits
+        n &= self._mask
 
         if m > 0:
             return (n << m) & self._mask | \
-                   ((n & self._mask) >> (self.bits-m))
+                   (n >> (self.bits-m))
         else:
             return n
 
@@ -284,7 +295,7 @@ class NeighborhoodHash(Kernel):
         Parameters
         ----------
         G : tuple
-            A tuple of three elements consisting of vertices sorted by labels,
+            A tuple of three elements consisting of vertices,
             vertex label dictionary and edge dictionary.
 
         Returns
@@ -300,7 +311,7 @@ class NeighborhoodHash(Kernel):
             for n in neighbors[u]:
                 label ^= labels[n]
             new_labels[u] = label
-        return tuple(self._vertex_sort(vertices, new_labels)) + (neighbors,)
+        return (vertices, new_labels, neighbors)
 
     def neighborhood_hash_count_sensitive(self, G):
         """Count sensitive neighborhood hash as defined in :cite:`Hido2009ALG`.
@@ -308,9 +319,8 @@ class NeighborhoodHash(Kernel):
         Parameters
         ----------
         G : tuple, len=3
-           A tuple three elements consisting of vertices sorted by labels,
-           vertex label dict, edge dict and number of occurencies dict for
-           labels.
+           A tuple of three elements consisting of vertices,
+           vertex label dictionary and edge dictionary.
 
         Returns
         -------
@@ -325,83 +335,29 @@ class NeighborhoodHash(Kernel):
             label ^= self.radix_sort_rot([labels[n] for n in neighbors[u]])
             new_labels[u] = label
 
-        return tuple(self._vertex_sort(vertices, new_labels)) + (neighbors,)
+        return (vertices, new_labels, neighbors)
 
     def radix_sort_rot(self, labels):
-        """Sorts vertices based on labels.
+        """Combine the labels of the neighbors, depending on how often each of them occurs.
+
+        In :cite:`Hido2009ALG` they are sorted to count them, for example by radix sort. This
+        gives the same result, but takes longer with more bits.
 
         Parameters
         ----------
-        labels : dict
-            Dictionary of labels for vertices.
+        labels : list
+            The labels of the neighbors.
 
         Returns
         -------
-        labels_counts : list
-            A list of labels with their counts (sorted).
+        result : int
+            The XOR of all different labels, each updated by its number of occurrences.
 
         """
-        n = len(labels)
         result = 0
-        if n == 0:
-            return result
-
-        for b in range(self.bits):
-            # The output array elements that will have sorted arr
-            output = [0]*n
-
-            # initialize count array as 0
-            count = [0, 0]
-
-            # Store count of occurrences in count[]
-            for i in range(n):
-                count[(labels[i] >> b) % 2] += 1
-
-            # Change count[i] so that count[i] now contains actual
-            #  position of this digit in output array
-            count[1] += count[0]
-
-            # Build the output array
-            for i in range(n-1, -1, -1):
-                index = (labels[i] >> b)
-                output[count[index % 2] - 1] = labels[i]
-                count[index % 2] -= 1
-
-            # Copying the output array to arr[],
-            # so that arr now contains sorted numbers
-            labels = output
-
-        previous, occ = labels[0], 1
-        for i in range(1, len(labels)):
-            label = labels[i]
-            if label == previous:
-                occ += 1
-            else:
-                result ^= self.ROT(previous ^ occ, occ)
-                occ = 1
-            previous = label
-        if occ > 0:
-            result ^= self.ROT(previous ^ occ, occ)
+        for (label, occ) in Counter(labels).items():
+            result ^= self.ROT(label ^ occ, occ)
         return result
-
-    def _vertex_sort(self, vertices, labels):
-        """Sorts vertices based on labels.
-
-        Parameters
-        ----------
-        vertices : listable
-            A listable of vertices.
-
-        labels : dict
-            Dictionary of labels for vertices.
-
-        Returns
-        -------
-        vertices_labels : tuple, len=2
-            The sorted vertices based on labels and labels for vertices.
-
-        """
-        return (sorted(vertices, key=lambda x: labels[x]), labels)
 
 
 def nh_compare_labels(Gx, Gy):
@@ -410,8 +366,8 @@ def nh_compare_labels(Gx, Gy):
     Parameters
     ----------
     G_{x,y} : tuple, len=2
-        Graph tuples of two elements, consisting of vertices sorted by
-        (labels, vertices) and edge-labels dict.
+        The number of vertices of each graph, and a Counter with the
+        occurrences of each label.
 
     Returns
     -------
@@ -419,26 +375,9 @@ def nh_compare_labels(Gx, Gy):
         The kernel value.
 
     """
-    # get vertices
-    vx, vy = Gx[0], Gy[0]
+    (nv_x, Lx), (nv_y, Ly) = Gx, Gy
 
-    # get size of vertices
-    nv_x, nv_y = len(Gx[0]), len(Gy[0])
-
-    # get labels for vertices
-    Lx, Ly = Gx[1], Gy[1]
-
-    c, a, b = 0, 0, 0
-    while a < nv_x and b < nv_y:
-        la = Lx[vx[a]]
-        lb = Ly[vy[b]]
-        if la == lb:
-            c += 1
-            a += 1
-            b += 1
-        elif la < lb:
-            a += 1
-        else:
-            b += 1
+    # count the labels that the two graphs have in common
+    c = sum([min(occ, Ly[label]) for (label, occ) in Lx.items() if label in Ly])
 
     return c/float(nv_x+nv_y-c)

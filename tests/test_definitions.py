@@ -2,6 +2,7 @@
 # Author: Ioannis Siglidis <y.siglidis@gmail.com>
 # License: BSD 3 clause
 import itertools
+import random
 
 from collections import Counter
 from functools import reduce
@@ -147,16 +148,18 @@ def graph_hopper(matrices, features, node_kernel):
     return K
 
 
-def neighborhood_hash(graphs, R, nh_type, bits):
-    """Calculate the kernel of :cite:`Hido2009ALG`, where every label has another random hash."""
+def neighborhood_hash(graphs, R, nh_type):
+    """Calculate the kernel of :cite:`Hido2009ALG`, with so many bits that no two hashes are equal by chance."""
+    bits = 200
+
     def rot(x, o):
         # The first o bits move to the end
         x = format(x, 'b').zfill(bits)
         return int(x[o:] + x[:o], 2)
 
     alphabet = sorted({label for (_, vertex_labels, _) in graphs for label in vertex_labels.values()})
-    hashes = np.random.RandomState(1).choice(2**bits, len(alphabet), replace=False).tolist()
-    hashes = dict(zip(alphabet, hashes))
+    rs = random.Random(1)
+    hashes = {label: rs.getrandbits(bits) for label in alphabet}
 
     levels = list()
     for (A, vertex_labels, _) in graphs:
@@ -259,17 +262,51 @@ def test_subgraph_matching(k):
     npt.assert_allclose(SubgraphMatching(k=k).fit_transform(graphs), K)
 
 
+@pytest.mark.parametrize('bits', [20, 64, 100])
 @pytest.mark.parametrize('nh_type', ['simple', 'count_sensitive'])
-def test_neighborhood_hash(nh_type):
+def test_neighborhood_hash(nh_type, bits):
     """Hashes can cancel each other, also those of labels that fit has not seen."""
     graphs = make_graphs(vertices=(2, 3, 4, 5, 6)*2)
     for (_, vertex_labels, _) in graphs[5:]:
         vertex_labels.update({v: 'new' for (v, label) in vertex_labels.items() if label == 'x'})
-    K = neighborhood_hash(graphs, R=3, nh_type=nh_type, bits=20)
+    K = neighborhood_hash(graphs, R=3, nh_type=nh_type)
 
-    kernel = NeighborhoodHash(R=3, nh_type=nh_type, bits=20, random_state=0)
+    kernel = NeighborhoodHash(R=3, nh_type=nh_type, bits=bits, random_state=0)
     npt.assert_allclose(kernel.fit_transform(graphs), K)
     npt.assert_allclose(kernel.fit(graphs[:5]).transform(graphs[5:]), K[5:, :5])
+
+
+@pytest.mark.parametrize('nh_type', ['simple', 'count_sensitive'])
+def test_neighborhood_hash_chance(nh_type):
+    """By default there are enough bits, so that the values do not depend on the random hashes."""
+    graphs = make_graphs(vertices=(20, )*30)
+    K = neighborhood_hash(graphs, R=3, nh_type=nh_type)
+    for _ in range(3):
+        npt.assert_allclose(NeighborhoodHash(nh_type=nh_type).fit_transform(graphs), K)
+
+    # There are more than 256 different neighborhoods, so 8 bits are not enough
+    K_8 = NeighborhoodHash(nh_type=nh_type, bits=8, random_state=0).fit_transform(graphs)
+    assert np.mean(np.abs(K_8 - K) > 1e-9) > 0.1
+
+
+def test_neighborhood_hash_random_state():
+    """With few bits, a random_state still gives the values of version 0.1.12."""
+    graphs = make_graphs()
+    for (_, vertex_labels, _) in graphs:
+        vertex_labels.update({v: 'xyz'.index(label) for (v, label) in vertex_labels.items()})
+    K = NeighborhoodHash(bits=3, random_state=0).fit_transform(graphs)
+    npt.assert_allclose(K[-1], [1/6, 13/63, 13/56, 199/756, 13/108, 293/840, 59/216, 1])
+
+
+def test_neighborhood_hash_many_neighbors():
+    """A hash keeps its number of bits, also if a vertex has more equal neighbors than there are hashes."""
+    rs = np.random.RandomState(0)
+    for (A, vertex_labels, _) in make_graphs(vertices=(25, )*12):
+        # The same graph, but its vertices are numbered differently
+        p = rs.permutation(len(A))
+        graphs = [[A, vertex_labels], [A[np.ix_(p, p)], {i: vertex_labels[v] for (i, v) in enumerate(p)}]]
+        kernel = NeighborhoodHash(nh_type='count_sensitive', bits=2, random_state=0)
+        npt.assert_array_equal(kernel.fit_transform(graphs), np.ones(shape=(2, 2)))
 
 
 def test_neighborhood_hash_few_bits():

@@ -166,7 +166,7 @@ class GraphKernel(BaseEstimator, TransformerMixin):
                     + (**o**) "metric" : [function] (number, number) -> number
 
                 - "neighborhood_hash" or "NH"
-                    + (**o**) "nh_type" : [str] "simple" or "count-sensitive"
+                    + (**o**) "nh_type" : [str] "simple" or "count_sensitive"
 
                     + (**o**) "R" : [int] > 0
 
@@ -535,6 +535,7 @@ class GraphKernel(BaseEstimator, TransformerMixin):
                 kernel["random_state"] = get_random_state_(kernel)
                 return SvmTheta, kernel
             elif kernel_name in sbk[9]:
+                kernel["random_state"] = get_random_state_(kernel)
                 return NeighborhoodHash, kernel
             elif kernel_name in sbk[10]:
                 return NeighborhoodSubgraphPairwiseDistance, kernel
