@@ -103,7 +103,7 @@ They define the same kernel, and **GraKeL computes this kernel too**, with these
 * **The value of** :math:`\rho`. The paper allows all values from :math:`-\lambda_n` on. GraKeL takes the one of the program, :math:`-\lambda_n + 10^{-5}`.
 
 .. versionchanged:: 0.2.1
-   The kernel was corrected, so its values differ from those of earlier versions (see :doc:`What's New </index>`).
+   The kernel was corrected, so its values differ from those of earlier versions (see :ref:`upgrading`).
 
 Bibliography
 ------------

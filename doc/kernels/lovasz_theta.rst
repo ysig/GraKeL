@@ -88,7 +88,7 @@ The program also takes the set of all vertices. The paper uses all sizes, and fa
 The base kernel is linear by default in GraKeL, and gaussian in the program. The paper uses both.
 
 .. versionchanged:: 0.2.1
-   The kernel was corrected, so its values differ from those of earlier versions (see :doc:`What's New </index>`).
+   The kernel was corrected, so its values differ from those of earlier versions (see :ref:`upgrading`).
 
 Bibliography
 ------------

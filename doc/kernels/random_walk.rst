@@ -103,7 +103,7 @@ In all of them, walks of length 0 count for every pair of vertices, also if the 
 
 .. versionchanged:: 0.2.1
    The values of :code:`RandomWalkLabeled` were corrected for graphs with more than one label, and those of both kernels for directed graphs.
-   So were those of :code:`RandomWalk` with :code:`p` or :code:`kernel_type="exponential"`, and those with a :code:`lamda` very close to its limit (see :doc:`What's New </index>`).
+   So were those of :code:`RandomWalk` with :code:`p` or :code:`kernel_type="exponential"`, and those with a :code:`lamda` very close to its limit (see :ref:`upgrading`).
 
 Bibliography
 ------------

@@ -51,7 +51,7 @@ The implementation below can compute the feature vectors in three ways:
 
 .. versionchanged:: 0.1.12
    The counts were corrected, so kernel values differ from those of earlier versions (see
-   :doc:`What's New </index>`). The errors were spotted by `@Egbertjing <https://github.com/Egbertjing>`__.
+   :ref:`upgrading`). The errors were spotted by `@Egbertjing <https://github.com/Egbertjing>`__.
 
 .. currentmodule:: grakel
 

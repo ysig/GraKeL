@@ -161,7 +161,7 @@ GraKeL follows the program for two reasons:
 The choice hardly changes the accuracy: it is 85.2% on MUTAG and 51.8% on ENZYMES, and 85.4% and 50.0% with the paper's way of counting.
 
 .. versionchanged:: 0.2.1
-   The kernel was corrected, so its values differ from those of earlier versions (see :doc:`What's New </index>`).
+   The kernel was corrected, so its values differ from those of earlier versions (see :ref:`upgrading`).
 
 Bibliography
 ------------

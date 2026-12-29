@@ -72,7 +72,7 @@ Both compute the same kernel, and so does GraKeL. Two details are different:
   The program puts them into the lower one, unless a rounding error moves them. GraKeL always puts them into the upper one.
 
 .. versionchanged:: 0.2.1
-   The kernel was corrected, so its values differ from those of earlier versions (see :doc:`What's New </index>`).
+   The kernel was corrected, so its values differ from those of earlier versions (see :ref:`upgrading`).
 
 Bibliography
 ------------
