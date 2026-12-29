@@ -67,6 +67,20 @@
         "class": "NeighborhoodSubgraphPairwiseDistance",
         "params": {"r": 2, "d": 2}
       }
+    },
+    {
+      "id": "neighborhood_hash",
+      "kernel": {
+        "class": "NeighborhoodHash",
+        "params": {"R": 3, "nh_type": "simple"}
+      }
+    },
+    {
+      "id": "neighborhood_hash_count_sensitive",
+      "kernel": {
+        "class": "NeighborhoodHash",
+        "params": {"R": 3, "nh_type": "count_sensitive"}
+      }
     }
   ]
 }

@@ -6,7 +6,8 @@ import copy
 
 import numpy as np
 
-from scipy.sparse import isspmatrix
+from scipy.sparse import find
+from scipy.sparse import issparse
 from scipy.sparse.csgraph import laplacian
 
 from .tools import inv_dict
@@ -186,6 +187,10 @@ class Graph:
         """
         self.shortest_path_mat = None
         self.label_group = None
+        if hasattr(node_labels, '__missing__'):
+            # Looking up a default adds its vertex to a defaultdict. Other graphs
+            # may share these labels, and there it would be one vertex too many.
+            node_labels = copy.copy(node_labels)
         case = 0
         if g is not None:
             if is_adjacency(g):
@@ -390,9 +395,12 @@ class Graph:
                 if cond_labels_nodes or cond_labels_edges:
                     lov_sorted = sorted(list(self.vertices))
                     if cond_labels_nodes:
-                        self.index_node_labels = \
-                            {i: self.node_labels[k] for (i, k) in
-                             enumerate(lov_sorted)}
+                        try:
+                            self.index_node_labels = \
+                                {i: self.node_labels[k] for (i, k) in
+                                 enumerate(lov_sorted)}
+                        except KeyError as exc:
+                            raise ValueError("Provide a node label for every vertex.") from exc
                     if cond_labels_edges:
                         vi = {v: i for (i, v) in enumerate(lov_sorted)}
                         self.index_edge_labels = \
@@ -832,7 +840,7 @@ class Graph:
                 + with_weights=False: list of neighbor vertices
 
                 + with_weights=True: dictionary between neighbor vertices and
-                  edge labels
+                  edge weights
 
         """
         if purpose in ['adjacency', 'dictionary', "any"]:
@@ -867,8 +875,7 @@ class Graph:
                 if not with_weights:
                     return ns
                 else:
-                    return dict(zip(ns,
-                                    self.adjacency[idx, out_idx].tolist())[0])
+                    return dict(zip(ns, self.adjacency_matrix[idx, ns].tolist()))
             else:
                 raise ValueError("item with index "+str(idx)+" does not exist")
 
@@ -939,13 +946,15 @@ class Graph:
 
         """
         if adjacency_matrix is not None:
+            # a dictionary has no zeros, so a sparse matrix can stay as it is
+            if not (issparse(adjacency_matrix) and self._format == "dictionary"):
+                is_adj, adjacency_matrix = is_adjacency(adjacency_matrix, True)
+
+                if not is_adj:
+                    raise ValueError('unsupported format type '
+                                     'for adjacency matrix')
+
             # calculate graph size
-            is_adj, adjacency_matrix = is_adjacency(adjacency_matrix, True)
-
-            if not is_adj:
-                raise ValueError('unsupported format type '
-                                 'for adjacency matrix')
-
             n = adjacency_matrix.shape[0]
 
             if n != adjacency_matrix.shape[1]:
@@ -966,9 +975,14 @@ class Graph:
             self.vertices = vertices
             self.edge_dictionary = {i: dict() for i in range(n)}
 
-            idx_i, idx_j = np.where(adjacency_matrix > 0)
-            for (i, j) in zip(idx_i, idx_j):
-                self.edge_dictionary[i][j] = adjacency_matrix[i, j]
+            if issparse(adjacency_matrix):
+                for (i, j, weight) in zip(*find(adjacency_matrix)):
+                    if weight > 0:
+                        self.edge_dictionary[i][j] = weight
+            else:
+                idx_i, idx_j = np.where(adjacency_matrix > 0)
+                for (i, j) in zip(idx_i, idx_j):
+                    self.edge_dictionary[i][j] = adjacency_matrix[i, j]
 
             # Add labels
             self.convert_labels(target_format="dictionary",
@@ -1242,7 +1256,8 @@ class Graph:
             purpose="adjacency",
             with_distances=False,
             d=-1,
-            sort_neighbors=True):
+            sort_neighbors=True,
+            double=False):
         """Calculate neighborhoods for each node of a Graph, up to a depth.
 
         Parameters
@@ -1263,14 +1278,23 @@ class Graph:
             Maximum distance considered. If -1 is provided the distance is as
             max as the radius r.
 
+        sort_neighbors : bool, default=True
+            Defines if the vertices of each neighborhood are sorted.
+
+        double : bool, default=False
+            Defines if the radius doubles from each level to the next one, and
+            does not grow by one. The levels 1, 2, 3 then have the radius 1, 2, 4.
+            It cannot be used together with distances.
+
         Returns
         -------
         N : dict
             A level, vertex nested dictionary of lists, corresponding to the
-            neighbors of level :math:`l` for a certain vertex :math:`v`.
+            neighbors of level :math:`l` for a certain vertex :math:`v`: all
+            vertices at a distance of at most :math:`l`.
 
         D : dict
-            For each level, set of tuples of nodes connected in that level.
+            For each level, set of tuples of nodes that have this distance.
             Appears only if with_distances is *True*.
 
         Dist_pair : dict
@@ -1290,6 +1314,9 @@ class Graph:
 
         if r < 0:
             raise ValueError('r must be positive or equal to zero')
+
+        if with_distances and double:
+            raise ValueError('distances cannot be calculated if the radius doubles')
 
         if with_distances and d < 0:
             d = r
@@ -1313,7 +1340,7 @@ class Graph:
             D[0] = set(zip(vertices, vertices))
             Dist_pair = {(v, v): 0 for v in vertices}
 
-        if r > 0:
+        if max(r, d) > 0:
             N[1] = dict()
             if with_distances and d >= 1:
                 D[1] = set()
@@ -1326,15 +1353,17 @@ class Graph:
                     D[1] |= dset
 
             # calculate neighborhoods by a recursive formula
-            # for all levels from 1 to r
+            # for all levels from 1 to r: a neighborhood grows by the
+            # neighbors of its vertices, or by their neighborhoods to double
             for level in range(1, max(r, d)):
+                step = N[level if double else 1]
                 N[level+1] = dict()
                 if with_distances and level <= d-1:
                     D[level+1] = set()
                 for i in vertices:
                     neighbors = set()
                     for w in N[level][i]:
-                        neighbors |= set(N[level][w])
+                        neighbors |= set(step[w])
                     N[level+1][i] = chain(list(neighbors))
                     if with_distances and level <= d-1:
                         dset = {(i, j)
@@ -1342,7 +1371,7 @@ class Graph:
                         Dist_pair.update(zip(dset, len(dset)*[level+1]))
                         D[level+1] |= dset
             if with_distances:
-                for level in range(r+1, d):
+                for level in range(r+1, d+1):
                     N.pop(level, None)
 
         if with_distances:
@@ -1581,7 +1610,7 @@ def is_adjacency(g, transform=False):
             return True, g
         else:
             return True
-    elif isspmatrix(g):
+    elif issparse(g):
         if transform:
             return True, g.toarray()
         else:

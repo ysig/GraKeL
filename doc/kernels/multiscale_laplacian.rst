@@ -164,6 +164,23 @@ The resulting approximate generalized feature space Laplacian graph kernel is
 where :math:`\tilde{\mathbf{S}}_1 = \tilde{\mathbf{Q}}_1 \mathbf{L}_1^{-1} \tilde{\mathbf{Q}}_1^\top + \gamma \mathbf{I}`, :math:`\tilde{\mathbf{S}}_2 = \tilde{\mathbf{Q}}_2 \mathbf{L}_2^{-1} \tilde{\mathbf{Q}}_2^\top + \gamma \mathbf{I}` are the projections of :math:`\bar{\mathbf{S}}_1` and :math:`\bar{\mathbf{S}}_2` to :math:`\tilde{W}` and :math:`\mathbf{I}` is the :math:`\tilde{p} \times \tilde{p}` identity matrix. Finally, the kernel introduces a further layer of approximation by restricting :math:`\tilde{W}` to be the space spanned by the first :math:`\hat{p} < \tilde{p}` basis vectors (ordered by descending eigenvalue), effectively doing kernel PCA on :math:`\{ \phi(\tilde{v}) \}_{\tilde{v} \in \tilde{V}}`.
 The combination of these two factors makes computing the entire stack of kernels feasible, reducing the complexity of computing the kernel matrix for a dataset of :math:`N` graphs to :math:`\mathcal{O}(NL \tilde{c}^2 \hat{p}^3 + NL \tilde{c}^3 + N^2 \hat{p}^3)`.
 
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Kondor and Pan (NIPS 2016) <https://papers.nips.cc/paper/6135-the-multiscale-laplacian-graph-kernel>`__ (`free copy <https://arxiv.org/abs/1603.06186>`__).
+* The program: `MLGkernel <https://github.com/horacepan/MLGkernel>`__ in C++.
+
+**GraKeL does what the paper says.** These are the differences:
+
+* **The radius of the neighborhoods.** In the paper (section 3), it grows by a factor from level to level, and 2 is the factor that is easy to compute. The program adds the same number at every level, unless it is told to double the radius.
+  GraKeL doubles it: the levels 1, 2 and 3 have the radius 1, 2 and 4.
+* **Small eigenvalues.** All three use at most :code:`P` eigenvectors of :math:`\mathbf{K}`, those with the largest eigenvalues. The program also leaves out those with less than 1% of the largest eigenvalue. The paper does not say this, and GraKeL does not do it.
+
+Both only treat undirected graphs. For directed ones, GraKeL raises an error.
+
+.. versionchanged:: 0.2.1
+   All values change, because the two factors :math:`\frac{1}{2}` in :math:`k_{FLG}` were missing. Directed graphs raise an error (see :ref:`upgrading`).
+
 Bibliography
 ------------
 .. bibliography:: graph_kernels.bib

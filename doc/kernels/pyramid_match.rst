@@ -58,6 +58,22 @@ The above kernel is implemented below
 
    PyramidMatch
 
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Nikolentzos, Meladianos and Vazirgiannis (AAAI 2017) <https://ojs.aaai.org/index.php/AAAI/article/view/10839>`__, equations 5 to 7.
+* The program: :code:`pmkernel.m`, in the `MATLAB code of the authors <https://web.archive.org/web/20220223162659/http://www.db-net.aueb.gr/nikolentzos/code/matchingnodes.zip>`__ (archived copy).
+
+Both compute the same kernel, and so does GraKeL. Two details are different:
+
+* **Number of levels.** In the paper, the levels go from 0 to :math:`L`, so there are :math:`L+1`.
+  In the program, :code:`L` is the number of levels. **GraKeL does what the program does**: the default :code:`L=4` means four levels, which is :math:`L=3` in the formulas above.
+* **Points on the border of two cells.** The paper does not say to which cell they belong.
+  The program puts them into the lower one, unless a rounding error moves them. GraKeL always puts them into the upper one.
+
+.. versionchanged:: 0.2.1
+   The kernel was corrected, so its values differ from those of earlier versions (see :ref:`upgrading`).
+
 Bibliography
 ------------
 .. bibliography:: graph_kernels.bib

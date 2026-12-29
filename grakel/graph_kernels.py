@@ -32,6 +32,7 @@ from grakel.kernels import EdgeHistogram
 from grakel.kernels import GraphHopper
 from grakel.kernels import CoreFramework
 from grakel.kernels import WeisfeilerLehmanOptimalAssignment
+from grakel.kernels import WassersteinWeisfeilerLehman
 
 
 # Supported base kernels
@@ -51,7 +52,8 @@ sbk = [
     ["propagation", "PR"],
     ["pyramid_match", "PM"],
     ["graph_hopper", "GH"],
-    ["weisfeiler_lehman_optimal_assignment", "WL-OA"]
+    ["weisfeiler_lehman_optimal_assignment", "WL-OA"],
+    ["wasserstein_weisfeiler_lehman", "WWL"]
     ]
 
 sbks = set(e for ls in sbk for e in ls)
@@ -164,7 +166,7 @@ class GraphKernel(BaseEstimator, TransformerMixin):
                     + (**o**) "metric" : [function] (number, number) -> number
 
                 - "neighborhood_hash" or "NH"
-                    + (**o**) "nh_type" : [str] "simple" or "count-sensitive"
+                    + (**o**) "nh_type" : [str] "simple" or "count_sensitive"
 
                     + (**o**) "R" : [int] > 0
 
@@ -177,6 +179,8 @@ class GraphKernel(BaseEstimator, TransformerMixin):
 
                 - "odd_sth" or "ODD"
                     + (**o**) "h" : [int] > 0
+
+                    + (**o**) "lamda" : [float] > 0
 
                 - "propagation" or "PR"
                     + (**o**) t_max: [int] > 0
@@ -204,6 +208,13 @@ class GraphKernel(BaseEstimator, TransformerMixin):
 
                 - "weisfeiler_lehman_optimal_assignment" or "WL-OA"
                     + (**o**) "n_iter" : [int] >= 0
+
+                - "wasserstein_weisfeiler_lehman" or "WWL"
+                    + (**o**) "n_iter" : [int] >= 0
+
+                    + (**o**) "gamma" : [float] > 0
+
+                    + (**o**) "with_attributes" : [bool]
 
             2. frameworks (if a next kernel in the list it asssigned as a base-kernel, else see default)
                 - "weisfeiler_lehman" or "WL" / default="VH"
@@ -524,6 +535,7 @@ class GraphKernel(BaseEstimator, TransformerMixin):
                 kernel["random_state"] = get_random_state_(kernel)
                 return SvmTheta, kernel
             elif kernel_name in sbk[9]:
+                kernel["random_state"] = get_random_state_(kernel)
                 return NeighborhoodHash, kernel
             elif kernel_name in sbk[10]:
                 return NeighborhoodSubgraphPairwiseDistance, kernel
@@ -541,6 +553,8 @@ class GraphKernel(BaseEstimator, TransformerMixin):
                 return GraphHopper, kernel
             elif kernel_name in sbk[15]:
                 return WeisfeilerLehmanOptimalAssignment, kernel
+            elif kernel_name in sbk[16]:
+                return WassersteinWeisfeilerLehman, kernel
 
         elif kernel_name in sfs:
             if len(kernel_list):

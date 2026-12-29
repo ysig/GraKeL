@@ -1,7 +1,7 @@
 """The base file for loading default datasets."""
 
 import os
-import shutil
+import tempfile
 import zipfile
 import ssl
 
@@ -49,16 +49,16 @@ dataset_metadata = {
                 "link": "https://www.chrsmrrs.com/graphkerneldatasets/ENZYMES.zip"},
     "Cuneiform": {"nl": True, "el": True, "na": True, "ea": True,
                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/Cuneiform.zip"},
-    "FINGERPRINT": {"nl": False, "el": False, "na": True, "ea": True,
+    "Fingerprint": {"nl": False, "el": False, "na": True, "ea": True,
                     "link": "https://www.chrsmrrs.com/graphkerneldatasets/Fingerprint.zip"},
     "FIRSTMM_DB": {"nl": True, "el": False, "na": True, "ea": True,
-                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/graphkerneldatasets/FIRSTMM_DB.zip"},
+                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/FIRSTMM_DB.zip"},
     "FRANKENSTEIN": {"nl": False, "el": False, "na": True, "ea": False,
                      "link": "https://www.chrsmrrs.com/graphkerneldatasets/FRANKENSTEIN.zip"},
     "IMDB-BINARY": {"nl": False, "el": False, "na": False, "ea": False,
                     "link": "https://www.chrsmrrs.com/graphkerneldatasets/IMDB-BINARY.zip"},
     "IMDB-MULTI": {"nl": False, "el": False, "na": False, "ea": False,
-                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/graphkerneldatasets/IMDB-MULTI.zip"},
+                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/IMDB-MULTI.zip"},
     "Letter-high": {"nl": False, "el": False, "na": True, "ea": False,
                     "link": "https://www.chrsmrrs.com/graphkerneldatasets/Letter-high.zip"},
     "Letter-low": {"nl": False, "el": False, "na": True, "ea": False,
@@ -118,7 +118,7 @@ dataset_metadata = {
     "Tox21_ER": {"nl": True, "el": True, "na": False, "ea": False,
                  "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ER.zip"},
     "Tox21_ER_LBD": {"nl": True, "el": True, "na": False, "ea": False,
-                     "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ER_LBD.zipp"},
+                     "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_ER_LBD.zip"},
     "Tox21_HSE": {"nl": True, "el": True, "na": False, "ea": False,
                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_HSE.zip"},
     "Tox21_MMP": {"nl": True, "el": True, "na": False, "ea": False,
@@ -126,7 +126,7 @@ dataset_metadata = {
     "Tox21_p53": {"nl": True, "el": True, "na": False, "ea": False,
                   "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_p53.zip"},
     "Tox21_PPAR-gamma": {"nl": True, "el": True, "na": False, "ea": False,
-                         "link": "https://www.chrsmrrs.com/graphkerneldatasets/ox21_PPAR-gamma.zip"}
+                         "link": "https://www.chrsmrrs.com/graphkerneldatasets/Tox21_PPAR-gamma.zip"}
 }
 
 symmetric_dataset = False
@@ -139,7 +139,8 @@ def read_data(
         prefer_attr_edges=False,
         produce_labels_nodes=False,
         as_graphs=False,
-        is_symmetric=symmetric_dataset):
+        is_symmetric=symmetric_dataset,
+        folder="."):
     """Create a dataset iterable for GraphKernel.
 
     Parameters
@@ -169,6 +170,10 @@ def read_data(
     is_symmetric : bool, default=False
         Defines if the graph data describe a symmetric graph.
 
+    folder : str, default="."
+        Where to find the folder of the dataset, which has the same name as
+        the dataset. By default, this is the working directory.
+
     Returns
     -------
     Gs : iterable
@@ -176,26 +181,28 @@ def read_data(
         labels and edge labels for each graph. If a graph has nodes with
         neither edges nor a label, which a set of edges would not show, it
         is a dictionary from each node to the list of its neighbors instead.
+        If the nodes have several labels each, every combination of them gets
+        a number, in sorted order, which is the label of the node.
+        Graphs without nodes are left out, and so are their classes.
 
     classes : np.array, case_of_appearance=with_classes==True
         An one dimensional array of graph classes aligned with the lines
         of the `Gs` iterable. Useful for classification.
 
     """
-    indicator_path = "./"+str(name)+"/"+str(name)+"_graph_indicator.txt"
-    edges_path = "./" + str(name) + "/" + str(name) + "_A.txt"
-    node_labels_path = "./" + str(name) + "/" + str(name) + "_node_labels.txt"
-    node_attributes_path = "./"+str(name)+"/"+str(name)+"_node_attributes.txt"
-    edge_labels_path = "./" + str(name) + "/" + str(name) + "_edge_labels.txt"
-    edge_attributes_path = \
-        "./" + str(name) + "/" + str(name) + "_edge_attributes.txt"
-    graph_classes_path = \
-        "./" + str(name) + "/" + str(name) + "_graph_labels.txt"
+    path = os.path.join(folder, str(name), str(name))
+    indicator_path = path + "_graph_indicator.txt"
+    edges_path = path + "_A.txt"
+    node_labels_path = path + "_node_labels.txt"
+    node_attributes_path = path + "_node_attributes.txt"
+    edge_labels_path = path + "_edge_labels.txt"
+    edge_attributes_path = path + "_edge_attributes.txt"
+    graph_classes_path = path + "_graph_labels.txt"
 
     # node graph correspondence
     ngc = dict()
-    # edge line correspondence
-    elc = dict()
+    # edge line correspondence (there is no line 0)
+    elc = [None]
     # dictionary that keeps sets of edges
     Graphs = dict()
     # dictionary of labels for nodes
@@ -206,22 +213,20 @@ def read_data(
     # Associate graphs nodes with indexes
     with open(indicator_path, "r") as f:
         for (i, line) in enumerate(f, 1):
-            ngc[i] = int(line[:-1])
-            if int(line[:-1]) not in Graphs:
-                Graphs[int(line[:-1])] = set()
-            if int(line[:-1]) not in node_labels:
-                node_labels[int(line[:-1])] = dict()
-            if int(line[:-1]) not in edge_labels:
-                edge_labels[int(line[:-1])] = dict()
+            ngc[i] = int(line)
+            if ngc[i] not in Graphs:
+                Graphs[ngc[i]] = set()
+                node_labels[ngc[i]] = dict()
+                edge_labels[ngc[i]] = dict()
 
     # Extract graph edges
     with open(edges_path, "r") as f:
         for (i, line) in enumerate(f, 1):
-            edge = line[:-1].replace(' ', '').split(",")
-            elc[i] = (int(edge[0]), int(edge[1]))
-            Graphs[ngc[int(edge[0])]].add((int(edge[0]), int(edge[1])))
+            edge = line.split(",")
+            elc.append((int(edge[0]), int(edge[1])))
+            Graphs[ngc[elc[i][0]]].add(elc[i])
             if is_symmetric:
-                Graphs[ngc[int(edge[1])]].add((int(edge[1]), int(edge[0])))
+                Graphs[ngc[elc[i][1]]].add((elc[i][1], elc[i][0]))
 
     # Extract node attributes
     if (prefer_attr_nodes and
@@ -232,21 +237,24 @@ def read_data(
         with open(node_attributes_path, "r") as f:
             for (i, line) in enumerate(f, 1):
                 node_labels[ngc[i]][i] = \
-                    [float(num) for num in
-                     line[:-1].replace(' ', '').split(",")]
+                    [float(num) for num in line.split(",")]
     # Extract node labels
     elif dataset_metadata[name].get(
             "nl",
             os.path.exists(node_labels_path)
             ):
         with open(node_labels_path, "r") as f:
-            for (i, line) in enumerate(f, 1):
-                node_labels[ngc[i]][i] = int(line[:-1])
+            labels = [tuple(int(num) for num in line.split(",")) for line in f]
+        # Several labels of a node together count as one, so two nodes only
+        # match if all their labels do.
+        numbers = {label: n for (n, label) in enumerate(sorted(set(labels)))}
+        for (i, label) in enumerate(labels, 1):
+            node_labels[ngc[i]][i] = label[0] if len(label) == 1 else numbers[label]
     elif produce_labels_nodes:
         # a node without edges has degree 0
         for (i, g) in ngc.items():
             node_labels[g][i] = 0
-        for i in range(1, len(Graphs)+1):
+        for i in Graphs.keys():
             node_labels[i].update(Counter(s for (s, d) in Graphs[i] if s != d))
 
     # Extract edge attributes
@@ -257,8 +265,7 @@ def read_data(
             )):
         with open(edge_attributes_path, "r") as f:
             for (i, line) in enumerate(f, 1):
-                attrs = [float(num)
-                         for num in line[:-1].replace(' ', '').split(",")]
+                attrs = [float(num) for num in line.split(",")]
                 edge_labels[ngc[elc[i][0]]][elc[i]] = attrs
                 if is_symmetric:
                     edge_labels[ngc[elc[i][1]]][(elc[i][1], elc[i][0])] = attrs
@@ -270,10 +277,10 @@ def read_data(
             ):
         with open(edge_labels_path, "r") as f:
             for (i, line) in enumerate(f, 1):
-                edge_labels[ngc[elc[i][0]]][elc[i]] = int(line[:-1])
+                edge_labels[ngc[elc[i][0]]][elc[i]] = int(line)
                 if is_symmetric:
                     edge_labels[ngc[elc[i][1]]][(elc[i][1], elc[i][0])] = \
-                        int(line[:-1])
+                        int(line)
 
     # A node that has neither edges nor a label would be lost in a set of edges
     unlabeled = [i for (i, g) in ngc.items() if i not in node_labels[g]]
@@ -288,27 +295,27 @@ def read_data(
                 neighbors[g][s].append(d)
         Graphs.update(neighbors)
 
+    # Graphs without nodes have a class, but are in none of the other files
+    ids = sorted(Graphs.keys())
     Gs = list()
     if as_graphs:
-        for i in range(1, len(Graphs)+1):
+        for i in ids:
             Gs.append(Graph(Graphs[i], node_labels[i], edge_labels[i]))
     else:
-        for i in range(1, len(Graphs)+1):
+        for i in ids:
             Gs.append([Graphs[i], node_labels[i], edge_labels[i]])
 
     if with_classes:
-        classes = []
         with open(graph_classes_path, "r") as f:
-            for line in f:
-                classes.append(int(line[:-1]))
+            classes = {i: int(line) for (i, line) in enumerate(f, 1)}
 
-        classes = np.array(classes, dtype=int)
+        classes = np.array([classes[i] for i in ids], dtype=int)
         return Bunch(data=Gs, target=classes)
     else:
         return Bunch(data=Gs)
 
 
-def _download_zip(url, output_name):
+def _download_zip(url, output_name, folder):
     """Download a file from a requested url and store locally.
 
     Parameters
@@ -317,15 +324,19 @@ def _download_zip(url, output_name):
         The url from where the file will be downloaded.
 
     output_name : str
-        The name of the file in the local directory.
+        The name of the file in the local directory, without its extension.
+
+    folder : str
+        The local directory.
 
     Returns
     -------
-    None.
+    filename : str
+        The path of the file.
 
     """
     ctx = ssl.create_default_context(ssl.Purpose.SERVER_AUTH)
-    filename = output_name + ".zip"
+    filename = os.path.join(folder, output_name + ".zip")
     try:
         data_url = urlopen(url, context=ctx)
     except HTTPError as e:
@@ -334,13 +345,9 @@ def _download_zip(url, output_name):
         raise
 
     # Store Zip File
-    try:
-        with open(filename, 'w+b') as zip_file:
-            copyfileobj(data_url, zip_file)
-    except Exception:
-        os.remove(filename)
-        raise
-    data_url.close()
+    with data_url, open(filename, 'wb') as zip_file:
+        copyfileobj(data_url, zip_file)
+    return filename
 
 
 def fetch_dataset(
@@ -356,6 +363,9 @@ def fetch_dataset(
     """Access a large collection of benchmark datasets from TU Dortmund :cite:`KKMMN2016`.
 
     For more info visit: :xref:`gd`
+
+    Several processes can load the same dataset at the same time. If it is not
+    stored yet, each of them downloads it.
 
     Parameters
     ----------
@@ -396,7 +406,9 @@ def fetch_dataset(
     -------
     graphs : iterable
         Returns an iterable of the produced *valid-graph-format*
-        and labels for each node.
+        and labels for each node. The nodes of Cuneiform have two labels, a
+        vertex type and a glyph type. Together they count as one label:
+        ``3 * vertex type + glyph type``.
 
     classes : list
         Returns a list of all the classes corresponding to each graph by
@@ -408,52 +420,54 @@ def fetch_dataset(
         if data_home is None:
             data_home = os.path.join(os.path.expanduser("~"), 'grakel_data')
 
-        exists = os.path.isdir(data_home)
-        missing = not os.path.exists(os.path.join(data_home, name + ".zip"))
-        cwd = os.getcwd()
+        stored = os.path.join(data_home, name + ".zip")
+        missing = not os.path.exists(stored)
 
         if missing:
-            if download_if_missing:
-                if not exists:
-                    if verbose:
-                        print("Initializing folder at", str(data_home))
-                    os.makedirs(data_home)
-                os.chdir(data_home)
-                if verbose:
-                    print("Downloading dataset for", name + "..")
-                _download_zip(dataset_metadata[name]["link"], name)
-            else:
+            if not download_if_missing:
                 raise IOError('Dataset ' + name +
                               ' was not found on ' + str(data_home))
-        else:
-            # move to the general data directory
-            os.chdir(data_home)
+            if verbose and not os.path.isdir(data_home):
+                print("Initializing folder at", str(data_home))
+            os.makedirs(data_home, exist_ok=True)
 
-        with zipfile.ZipFile(str(name) + '.zip', "r") as zip_ref:
+        # Another process may load the same dataset at the same time, so this
+        # call downloads and extracts the files in a folder of its own.
+        with tempfile.TemporaryDirectory(prefix=name + "-", dir=data_home) as folder:
+            zip_path = stored
+            if missing:
+                if verbose:
+                    print("Downloading dataset for", name + "..")
+                zip_path = _download_zip(dataset_metadata[name]["link"], name, folder)
+
+            with zipfile.ZipFile(zip_path, "r") as zip_ref:
+                if verbose:
+                    print("Extracting dataset ", str(name) + "..")
+                zip_ref.extractall(folder)
+
+            if missing:
+                # The download is complete: from now on, others can use it.
+                try:
+                    os.rename(zip_path, stored)
+                except FileExistsError:
+                    # Only on Windows: another process was faster, and its
+                    # file is the same dataset.
+                    pass
+
             if verbose:
-                print("Extracting dataset ", str(name) + "..")
-            zip_ref.extractall()
+                print("Parsing dataset ", str(name) + "..")
 
-        if verbose:
-            print("Parsing dataset ", str(name) + "..")
-
-        data = read_data(name,
-                         with_classes=with_classes,
-                         prefer_attr_nodes=prefer_attr_nodes,
-                         prefer_attr_edges=prefer_attr_edges,
-                         produce_labels_nodes=produce_labels_nodes,
-                         is_symmetric=symmetric_dataset,
-                         as_graphs=as_graphs)
-        if verbose:
-            print("Parse was succesful..")
-
-        if verbose:
-            print("Deleting unzipped dataset files..")
-        shutil.rmtree(str(name))
-
-        if verbose:
-            print("Going back to the original directory..")
-        os.chdir(cwd)
+            data = read_data(name,
+                             with_classes=with_classes,
+                             prefer_attr_nodes=prefer_attr_nodes,
+                             prefer_attr_edges=prefer_attr_edges,
+                             produce_labels_nodes=produce_labels_nodes,
+                             is_symmetric=symmetric_dataset,
+                             as_graphs=as_graphs,
+                             folder=folder)
+            if verbose:
+                print("Parse was succesful..")
+                print("Deleting unzipped dataset files..")
 
         return data
     else:

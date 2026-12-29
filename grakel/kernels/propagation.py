@@ -15,6 +15,7 @@ from sklearn.preprocessing import normalize as normalizer
 
 from grakel.graph import Graph
 from grakel.kernels import Kernel
+from grakel.tools import sort_labels
 
 from itertools import filterfalse
 from collections.abc import Iterable
@@ -32,7 +33,8 @@ class Propagation(Kernel):
     Parameters
     ----------
     t_max : int, default=5
-        Maximum number of iterations.
+        Maximum number of iterations. The first one compares the given labels,
+        so they are propagated `t_max` - 1 times.
 
     w : int, default=0.01
         Bin width.
@@ -233,14 +235,14 @@ class Propagation(Kernel):
 
             # enumerate labels
             if self._method_calling == 1:
-                enum_labels = {l: i for (i, l) in enumerate(list(labels))}
+                enum_labels = {l: i for (i, l) in enumerate(sort_labels(labels))}
                 self._enum_labels = enum_labels
                 self._parent_labels = labels
             elif self._method_calling == 3:
                 new_elements = labels - self._parent_labels
                 if len(new_elements) > 0:
                     new_enum_labels = iter(
-                        (l, i) for (i, l) in enumerate(list(new_elements), len(self._enum_labels))
+                        (l, i) for (i, l) in enumerate(sort_labels(new_elements), len(self._enum_labels))
                     )
                     enum_labels = dict(chain(self._enum_labels.items(), new_enum_labels))
                 else:
@@ -256,7 +258,6 @@ class Propagation(Kernel):
             rows, cols = zip(*data)
             P = np.zeros(shape=(indexes[-1], len(enum_labels)))
             P[rows, cols] = 1
-            dim_orig = len(self._enum_labels)
 
             # feature vectors
             if self._method_calling == 1:
@@ -293,11 +294,20 @@ class Propagation(Kernel):
 
                 return [phi[k] for k in range(n)]
 
-            elif self._method_calling == 3 and dim_orig >= len(enum_labels):
+            elif self._method_calling == 3:
+                # the number of labels that do not appear in fit
+                nnl = len(enum_labels) - len(self._enum_labels)
                 phi = {k: dict() for k in range(n)}
                 for t in range(self.t_max):
+                    # extend the projection vector to the new labels
+                    u = self.random_state_.randn(nnl)
+                    if self.take_cauchy_:
+                        # cauchy
+                        u = np.divide(u, self.random_state_.randn(nnl))
+                    u = np.hstack((self._u[t], u))
+
                     # for hash all graphs inside P and produce the feature vectors
-                    hashes = self.calculate_LSH(P, self._u[t], self._b[t])
+                    hashes = self.calculate_LSH(P, u, self._b[t])
                     hd = dict(
                         chain(
                             self._hd[t].items(),
@@ -322,75 +332,6 @@ class Propagation(Kernel):
                         for k in range(n):
                             start, end = indexes[k : k + 2]
                             P[start:end, :] = np.dot(transition_matrix[k], P[start:end, :])
-
-                return [phi[k] for k in range(n)]
-
-            else:
-                cols = np.array(cols)
-                vertices = np.where(cols < dim_orig)[0]
-                vertices_p = np.where(cols >= dim_orig)[0]
-                nnv = len(enum_labels) - dim_orig
-                phi = {k: dict() for k in range(n)}
-                for t in range(self.t_max):
-                    # hash all graphs inside P and produce the feature vectors
-                    hashes = self.calculate_LSH(P[vertices, :dim_orig], self._u[t], self._b[t])
-
-                    hd = dict(
-                        chain(
-                            self._hd[t].items(),
-                            iter(
-                                (j, i)
-                                for i, j in enumerate(
-                                    filterfalse(lambda x: x in self._hd[t], np.unique(hashes)),
-                                    len(self._hd[t]),
-                                )
-                            ),
-                        )
-                    )
-
-                    features = np.vectorize(lambda i: hd[i], otypes=[int])(hashes)
-
-                    # for each the new labels graph hash P and produce the feature vectors
-                    u = self.random_state_.randn(nnv)
-                    if self.take_cauchy_:
-                        # cauchy
-                        u = np.divide(u, self.random_state_.randn(nnv))
-
-                    u = np.hstack((self._u[t], u))
-
-                    # calculate hashes for the remaining
-                    hashes = self.calculate_LSH(P[vertices_p, :], u, self._b[t])
-                    hd = dict(
-                        chain(hd.items(), iter((j, i) for i, j in enumerate(hashes, len(hd))))
-                    )
-
-                    features_p = np.vectorize(lambda i: hd[i], otypes=[int])(hashes)
-
-                    # Accumulate the results
-                    for k in range(n):
-                        A = Counter(
-                            features[
-                                np.logical_and(indexes[k] <= vertices, vertices <= indexes[k + 1])
-                            ]
-                        )
-                        B = Counter(
-                            features_p[
-                                np.logical_and(
-                                    indexes[k] <= vertices_p, vertices_p <= indexes[k + 1]
-                                )
-                            ]
-                        )
-                        phi[k][t] = A + B
-
-                    # calculate the Propagation matrix if needed
-                    if t < self.t_max - 1:
-                        for k in range(n):
-                            start, end = indexes[k : k + 2]
-                            P[start:end, :] = np.dot(transition_matrix[k], P[start:end, :])
-
-                        Q = np.all(P[:, dim_orig:] > 0, axis=1)
-                        vertices = np.where(~Q)[0]
-                        vertices_p = np.where(Q)[0]
 
                 return [phi[k] for k in range(n)]
 
@@ -431,7 +372,8 @@ class PropagationAttr(Propagation):
     Parameters
     ----------
     t_max : int, default=5
-        Maximum number of iterations.
+        Maximum number of iterations. The first one compares the given attributes,
+        so they are propagated `t_max` - 1 times.
 
     w : int, default=0.01
         Bin width.

@@ -75,7 +75,7 @@ class GraphHopper(Kernel):
                 self.metric_ = lambda x, y: gaussian_kernel(x, y, self.kernel_type[1])
                 self.calculate_norm_ = True
             elif callable(self.kernel_type):
-                self.metric_ = self._kernel_type
+                self.metric_ = self.kernel_type
                 self.calculate_norm_ = False
             else:
                 raise TypeError(
@@ -376,7 +376,8 @@ def kernelmatrix2distmatrix(K):
 
     """
     diag_K = K.diagonal().reshape(K.shape[0], 1)
-    return np.sqrt(diag_K + diag_K.T - 2 * K)
+    # Because of rounding, the squared distance of equal vectors can be below 0
+    return np.sqrt(np.maximum(diag_K + diag_K.T - 2 * K, 0))
 
 
 def od_vectors_dag(G, shortestpath_dists):

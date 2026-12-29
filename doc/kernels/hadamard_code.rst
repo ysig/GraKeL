@@ -48,7 +48,22 @@ The implementation of the hadamard code kernel framework can be found below. Not
 .. autosummary::
 
    HadamardCode
-   
+
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Kataoka and Inokuchi (ICPRAM 2016) <https://www.scitepress.org/Papers/2016/56347/56347.pdf>`__, section 3.
+* We did not find a program that its authors published.
+
+**GraKeL does what the paper says.** The paper gives a code to every label of a dataset. In GraKeL, :code:`transform` can bring labels that :code:`fit` has not seen, and then the codes may have to be longer.
+This does not change any value, because a longer code of a label from :code:`fit` is the shorter one, repeated (equation 2 of the paper).
+
+**The number of iterations** is counted differently. In the paper, :math:`h` is how often the vertices are relabeled, and the kernel also compares the labels from before. In GraKeL, this first comparison is one of the :code:`n_iter` iterations, as in earlier versions.
+So :code:`n_iter=5` is :math:`h=4` in the paper.
+
+.. versionchanged:: 0.2.1
+   Before, longer codes in :code:`transform` were never equal to those from :code:`fit` (see :ref:`upgrading`).
+
 Bibliography
 ------------
 .. bibliography:: graph_kernels.bib

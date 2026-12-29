@@ -278,14 +278,7 @@ class GraphletSampling(Kernel):
             Y = self.parse_input(X)
 
         # Transform - calculate kernel matrix
-        try:
-            check_is_fitted(self, ['_phi_X'])
-            phi_x = self._phi_X
-        except NotFittedError:
-            phi_x = np.zeros(shape=(self._nx, len(self._graph_bins)))
-            for ((i, j), v) in self.X.items():
-                phi_x[i, j] = v
-            self._phi_X = phi_x
+        phi_x = self._calculate_phi_x()
         phi_y = np.zeros(shape=(self._ny, len(self._graph_bins) +
                                 len(self._Y_graph_bins)))
         for ((i, j), v) in Y.items():
@@ -327,13 +320,8 @@ class GraphletSampling(Kernel):
         self._method_calling = 2
         self.fit(X)
 
-        # calculate feature matrices.
-        phi_x = np.zeros(shape=(self._nx, len(self._graph_bins)))
-        for ((i, j), v) in self.X.items():
-            phi_x[i, j] = v
-
         # Transform - calculate kernel matrix
-        self._phi_X = phi_x
+        phi_x = self._calculate_phi_x()
         km = phi_x.dot(phi_x.T)
 
         self._X_diag = np.diagonal(km)
@@ -364,12 +352,12 @@ class GraphletSampling(Kernel):
 
         """
         # Check is fit had been called
-        check_is_fitted(self, ['_phi_X'])
+        check_is_fitted(self, ['X'])
         try:
             check_is_fitted(self, ['_X_diag'])
         except NotFittedError:
             # Calculate diagonal of X
-            self._X_diag = np.sum(np.square(self._phi_X), axis=1)
+            self._X_diag = np.sum(np.square(self._calculate_phi_x()), axis=1)
 
         try:
             # If transform has happened return Y
@@ -379,6 +367,27 @@ class GraphletSampling(Kernel):
         except NotFittedError:
             # Calculate diagonal of X
             return self._X_diag
+
+    def _calculate_phi_x(self):
+        """Calculate the feature matrix of the fitted data, if not done before.
+
+        Parameters
+        ----------
+        None.
+
+        Returns
+        -------
+        phi_x : np.array
+            The number of times each graphlet appears in each fitted graph.
+
+        """
+        try:
+            check_is_fitted(self, ['_phi_X'])
+        except NotFittedError:
+            self._phi_X = np.zeros(shape=(self._nx, len(self._graph_bins)))
+            for ((i, j), v) in self.X.items():
+                self._phi_X[i, j] = v
+        return self._phi_X
 
     def parse_input(self, X):
         """Parse and create features for graphlet_sampling kernel.
@@ -554,8 +563,10 @@ def sample_graphlets_all_connected(A, k, *args):
 
     """
     G = {i: set(np.where(A[i, :] != 0)[0]) for i in range(A.shape[0])}
-    # The direction of edges matters for the graphlets, not for connectivity
-    N = {i: set(np.where(A[i, :] + A[:, i] != 0)[0]) for i in range(A.shape[0])}
+    N = G
+    if np.any(A != A.T):
+        # The direction of edges matters for the graphlets, not for connectivity
+        N = {i: set(np.where(A[i, :] + A[:, i] != 0)[0]) for i in range(A.shape[0])}
     for s in ConSubg(N, k, True):
         enum = {j: i for i, j in enumerate(s)}
         yield bGraph(len(s), iter((enum[i], enum[j]) for i in s for j in s & G[i])), 1

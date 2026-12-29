@@ -31,7 +31,7 @@ Then, the Lovász value of the set of vertices :math:`S` is defined as
 where :math:`\mathbf{c} \in \mathbb{R}^d` is a unit vector and :math:`\mathbf{u}_i` is the representation of vertex :math:`i` obtained by computing the Lovász number :math:`\vartheta(G)` of :math:`G`.
 The Lovász value of a set of vertices :math:`S` represents the angle of the smallest cone enclosing the set of orthonormal representations of these vertices (\ie subset of :math:`U_G` defined as :math:`\{ \mathbf{u}_i : \mathbf{u}_i \in U_G, i \in S \}`).
 
-The Lovász :math:`vartheta` kernel between two graphs :math:`G, G'` is then defined as follows:
+The Lovász :math:`\vartheta` kernel between two graphs :math:`G, G'` is then defined as follows:
 
 .. math::
 
@@ -43,12 +43,12 @@ The Lovász :math:`\vartheta` kernel consists of two main steps: (:math:`1`) com
 Exact computation of the Lovász :math:`\vartheta` kernel is in most real settings infeasible since it requires computing the minimum enclosing cones of :math:`2^n` sets of vertices.
 
 When dealing with large graphs, it is thus necessary to resort to sampling.
-Given a graph :math:`G`, instead of evaluating the Lovász value on all :math:`2^n` sets of vertices, the algorithm evaluates it in on a smaller number of subgraphs :math:`\mathfrak{S} \in 2^V`.
+Given a graph :math:`G`, instead of evaluating the Lovász value on all :math:`2^n` sets of vertices, the algorithm evaluates it on a smaller number of subgraphs :math:`\mathfrak{S} \subset 2^V`.
 Then, the Lovász :math:`\vartheta` kernel is defined as follows
 
 .. math::
 
-    \hat{k}_{Lo}(G, G') = \sum_{S \subseteq \mathfrak{S}} \sum_{S' \subseteq \mathfrak{S}'} \delta(|S|, |S'|) \frac{1}{\hat{Z}_{|S|}} k(\vartheta_S(G), \vartheta_{S'}(G'))
+    \hat{k}_{Lo}(G, G') = \sum_{S \in \mathfrak{S}} \sum_{S' \in \mathfrak{S}'} \delta(|S|, |S'|) \frac{1}{\hat{Z}_{|S|}} k(\vartheta_S(G), \vartheta_{S'}(G'))
 
 where :math:`\hat{Z}_{|S|} = |\mathfrak{S}_{|S|}| |\mathfrak{S}'_{|S|}|` and :math:`\mathfrak{S}_{|S|}` denotes the subset of :math:`\mathfrak{S}` consisting of all sets of cardinality :math:`|S|`, that is :math:`\mathfrak{S}_{|S|} = \{ B \in \mathfrak{S} : |B| = |S| \}`.
 
@@ -57,13 +57,38 @@ The first term represents the cost of solving the semi-definite program that com
 The second term corresponds to the worst-case complexity of computing the sum of the Lovász values.
 And finally, the third term is the cost of computing the Lovász values of the sampled subsets of vertices.
 
-The implementation of the Lovász :math:`\vartheta` kernel can be found below
+The implementation below computes :math:`\hat{k}_{Lo}` for the subsets whose size is in :code:`subsets_size_range`, by default from 2 to 8 vertices.
+Sizes that have more subsets get more of the :code:`n_samples` subsets of each graph, and a size without samples adds nothing to the kernel.
+The base kernel :math:`k` is linear, unless another function of two numbers is given as :code:`base_kernel`.
+The direction and the weights of edges are ignored.
 
 .. currentmodule:: grakel
 
 .. autosummary::
 
    LovaszTheta
+
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Johansson, Jethava, Dubhashi and Bhattacharyya (ICML 2014) <https://proceedings.mlr.press/v32/johansson14.html>`__, definitions 1 to 3 and section 3.2.
+* The program: `mec_kernel.m <https://github.com/oddrose/lovasz-theta-kernel/blob/master/kernels/general/mec_kernel.m>`__
+  in the `MATLAB code of the authors <https://github.com/oddrose/lovasz-theta-kernel>`__.
+
+They differ in two points. **GraKeL does what the program does** in both, as in earlier versions:
+
+* **The value of a subset.** The paper takes :math:`\vartheta_S(G) = 1/t^2`, where :math:`t` is the cosine of the angle of the smallest cone. The program takes :math:`t` itself.
+* **The samples.** The paper draws the same number of subsets of every size. The program draws more subsets of those sizes that have more of them.
+  With the default settings, a graph with 18 vertices gets 1, 1, 1, 4, 8, 14 and 20 subsets of the sizes 2 to 8.
+
+The program looks for the smallest cone with a tolerance of 0.1, so it sometimes finds a larger one, and not always the same. GraKeL uses the smallest one, as the paper defines it, so its values differ from those of the program.
+
+The default values of :code:`n_samples` and :code:`subsets_size_range` are close to those of the program: 50 samples for each graph, and subsets of 2 to 8 vertices.
+The program also takes the set of all vertices. The paper uses all sizes, and far more samples: about :math:`n \log n` for every size.
+The base kernel is linear by default in GraKeL, and gaussian in the program. The paper uses both.
+
+.. versionchanged:: 0.2.1
+   The kernel was corrected, so its values differ from those of earlier versions (see :ref:`upgrading`).
 
 Bibliography
 ------------

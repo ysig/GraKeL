@@ -26,6 +26,7 @@ from grakel.kernels.edge_histogram import EdgeHistogram
 from grakel.kernels.graph_hopper import GraphHopper
 from grakel.kernels.core_framework import CoreFramework
 from grakel.kernels.weisfeiler_lehman_optimal_assignment import WeisfeilerLehmanOptimalAssignment
+from grakel.kernels.wasserstein_weisfeiler_lehman import WassersteinWeisfeilerLehman
 
 __all__ = [
     "Kernel",
@@ -50,5 +51,6 @@ __all__ = [
     "EdgeHistogram",
     "GraphHopper",
     "CoreFramework",
-    "WeisfeilerLehmanOptimalAssignment"
+    "WeisfeilerLehmanOptimalAssignment",
+    "WassersteinWeisfeilerLehman"
 ]

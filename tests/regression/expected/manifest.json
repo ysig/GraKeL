@@ -27,8 +27,16 @@
       "atol": 1e-09
     },
     "nspd": {
-      "rtol": 0.05,
-      "atol": 0.0001
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "neighborhood_hash": {
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "neighborhood_hash_count_sensitive": {
+      "rtol": 1e-09,
+      "atol": 1e-09
     }
   }
 }

@@ -68,6 +68,17 @@ The implementation of the core framework can be found below
 
    CoreFramework
 
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Nikolentzos, Meladianos, Limnios and Vazirgiannis (IJCAI 2018) <https://www.ijcai.org/proceedings/2018/0360.pdf>`__.
+* The program: GraKeL itself. The `download of the authors <https://www.lix.polytechnique.fr/~nikolentzos/code/core_framework.zip>`__ only points to it.
+
+The paper only defines the framework for undirected graphs. For directed ones, GraKeL raises an error.
+
+.. versionchanged:: 0.2.1
+   Directed graphs raise an error, and the parameter :code:`min_core` has an effect. Before, all cores were used.
+
 Bibliography
 ------------
 .. bibliography:: graph_kernels.bib

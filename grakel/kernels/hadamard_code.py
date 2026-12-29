@@ -17,6 +17,7 @@ from sklearn.utils.validation import check_is_fitted
 from grakel.graph import Graph
 from grakel.kernels import Kernel
 from grakel.kernels.vertex_histogram import VertexHistogram
+from grakel.tools import sort_labels
 
 from collections.abc import Iterable
 
@@ -41,7 +42,8 @@ class HadamardCode(Kernel):
         The number of bytes to store the bitarray of each label.
 
     n_iter : int, default=5
-        The number of iterations.
+        The number of iterations. The first one compares the given labels, so
+        the vertices are relabeled `n_iter` - 1 times.
 
     Attributes
     ----------
@@ -176,7 +178,7 @@ class HadamardCode(Kernel):
                 neighbors.append({v: x.neighbors(v, purpose='any')
                                   for v in x.get_vertices(purpose='any')})
                 labels.append(label)
-                for v in set(label.values()):
+                for v in sort_labels(set(label.values())):
                     if v not in labels_enum:
                         labels_enum[v] = nl
                         nl += 1
@@ -186,6 +188,15 @@ class HadamardCode(Kernel):
 
         # Calculate the hadamard matrix
         H = hadamard(int(2**(ceil(log2(nl)))))
+        if self._method_calling in [1, 2]:
+            self._code_length = H.shape[0]
+
+        if H.shape[0] == self._code_length:
+            write_code = tuple
+        else:
+            # There are so many new labels that the codes are longer than in fit
+            def write_code(code):
+                return shorten(code, self._code_length)
 
         def generate_graphs(labels):
             # Intial labeling of vertices based on their corresponding Hadamard code (i-th row of the
@@ -195,7 +206,8 @@ class HadamardCode(Kernel):
                 new_label = dict()
                 for (k, v) in label.items():
                     new_label[k] = H[labels_enum[v], :]
-                new_graphs.append((obj, {i: tuple(j) for (i, j) in new_label.items()}) + extra)
+                new_graphs.append((obj, {i: write_code(j) for (i, j) in new_label.items()}) +
+                                  extra)
                 new_labels.append(new_label)
 
             yield new_graphs
@@ -211,7 +223,7 @@ class HadamardCode(Kernel):
                         for q in ns:
                             new_label[k] = np.add(new_label[k], old_label[q])
                     new_labels.append(new_label)
-                    new_graphs.append((obj, {i: tuple(j) for (i, j) in new_label.items()}) +
+                    new_graphs.append((obj, {i: write_code(j) for (i, j) in new_label.items()}) +
                                       extra)
                 yield new_graphs
 
@@ -390,6 +402,33 @@ class HadamardCode(Kernel):
             return self._X_diag, Y_diag
         else:
             return self._X_diag
+
+
+def shorten(code, length):
+    """Write a sum of codes in the length that codes have in fit.
+
+    If there are many new labels in transform, the Hadamard matrix is larger than
+    in fit. By its definition, :cite:`icpram16` eq. 2, each row from fit is then
+    repeated, and so is each sum of them. A sum with one of the rows that were
+    added is never repeated, so it cannot be equal to one from fit.
+
+    Parameters
+    ----------
+    code : np.array
+        A sum of rows of the Hadamard matrix.
+
+    length : int
+        The size of the Hadamard matrix in fit.
+
+    Returns
+    -------
+    code : tuple
+        The sum, that is only written once if it is repeated.
+
+    """
+    if len(code) > length and np.array_equal(code, np.tile(code[:length], len(code)//length)):
+        return tuple(code[:length])
+    return tuple(code)
 
 
 def efit(object, data):

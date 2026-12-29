@@ -11,6 +11,7 @@ from grakel.datasets import generate_dataset
 import grakel.kernels
 
 from grakel import GraphKernel
+from grakel.graph_kernels import sbk
 from grakel.kernels import GraphletSampling
 from grakel.kernels import RandomWalk
 from grakel.kernels import RandomWalkLabeled
@@ -1198,6 +1199,19 @@ def test_set_params_after_fit(kernel, params, new):
     assert fitted.set_params(**new) is fitted
     np.testing.assert_allclose(fitted.fit_transform(X),
                                kernel(**{**params, **new}).fit_transform(X))
+
+
+@pytest.mark.parametrize("name", [names[0] for names in sbk])
+def test_random_state_graph_kernel(name):
+    """Every kernel with a random_state gets the one of the GraphKernel."""
+    if name == "lovasz_theta" and not cvxopt:
+        pytest.skip("cvxopt is not installed")
+
+    gk = GraphKernel(kernel=name, random_state=42)
+    gk.initialize()
+    params = gk.kernel_.get_params()
+    assert params.get("random_state", gk.random_state_) is gk.random_state_
+
 
 if __name__ == "__main__":
     warnings.filterwarnings("once")

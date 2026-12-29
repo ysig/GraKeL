@@ -57,6 +57,25 @@ Both for attributed and for labeled graphs, implementations of the propagation c
    Propagation
    PropagationAttr
 
+The paper and the program of its authors
+----------------------------------------
+
+* The paper: `Neumann, Garnett, Bauckhage and Kersting (2016) <https://doi.org/10.1007/s10994-015-5517-9>`__ (`free copy <https://arxiv.org/abs/1410.3314>`__), algorithms 2 and 3 of the free copy.
+* The program: `propagation_kernel.m <https://github.com/marionmari/propagation_kernels/blob/master/propagation_kernel.m>`__ and
+  `calculate_hashes.m <https://github.com/marionmari/propagation_kernels/blob/master/calculate_hashes.m>`__.
+
+They define the same kernel, and **GraKeL computes this kernel too**: one random vector, with a number for every label, gives the bins of all vertices.
+If :code:`transform` brings labels that :code:`fit` has not seen, :code:`Propagation` draws a number for each of these too.
+
+**The number of iterations** is counted in two ways. In GraKeL, :code:`t_max` is the number of comparisons, as in equation 6 of the free copy, and the first one is that of the given labels.
+In the algorithms of the paper and in the program, this first one is iteration 0 and comes on top. So :code:`t_max=5` in GraKeL is :code:`num_iterations=4` in the program.
+
+**The bin width** :code:`w` decides how much the values depend on the :code:`random_state`, because the borders of the bins are random. This is part of the method. The paper recommends at most 0.001 and uses 0.00001 for labels, and the default of the program is 0.0001.
+In GraKeL, the default is 0.01, as in earlier versions. On MUTAG, a normalized value then typically changes by about 0.007 with another :code:`random_state`, and by up to 0.11. With :code:`w=1e-5`, more than 99% of the values stay the same.
+
+.. versionchanged:: 0.2.1
+   Before, the values of :code:`transform` were wrong for graphs with new labels. With text as labels, a fixed :code:`random_state` now gives the same values in every run (see :ref:`upgrading`).
+
 Bibliography
 ------------
 .. bibliography:: graph_kernels.bib

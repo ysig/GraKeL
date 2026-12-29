@@ -30,6 +30,7 @@ from grakel.kernels import EdgeHistogram
 from grakel.kernels import GraphHopper
 from grakel.kernels import CoreFramework
 from grakel.kernels import WeisfeilerLehmanOptimalAssignment
+from grakel.kernels import WassersteinWeisfeilerLehman
 
 from grakel.utils import KMTransformer
 from grakel.utils import cross_validate_Kfold_SVM
@@ -66,6 +67,7 @@ __all__ = [
     "GraphHopper",
     "CoreFramework",
     "WeisfeilerLehmanOptimalAssignment",
+    "WassersteinWeisfeilerLehman",
     "graph_from_networkx",
     "graph_from_pandas",
     "graph_from_csv",
@@ -88,4 +90,4 @@ __all__ = [
 # Dev branch marker is: 'X.Y.dev' or 'X.Y.devN' where N is an integer.
 # 'X.Y.dev0' is the canonical version of 'X.Y.dev'
 #
-__version__ = '0.1.12'
+__version__ = '0.2.1'

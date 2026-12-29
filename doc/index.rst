@@ -16,70 +16,129 @@ Overview
 What's New
 ==========
 
-- Version **0.1.13**
+- Version **0.2.1**
 
-  + :code:`GraphletSampling` now handles directed graphs correctly, so its
-    kernel values change for them. The same graphlet was often taken for a
-    different one, depending on how its vertices were numbered. With the
-    default settings, it was also skipped unless one of its vertices could
-    reach all the others. Results for undirected graphs do not change.
-  + :code:`set_params` now returns the kernel, as in scikit-learn, and changes
-    apply to a fitted kernel as they do to a new one. Before, a new :code:`M`
-    was ignored by :code:`Propagation`, and :code:`RandomWalk` and
-    :code:`SubgraphMatching` could fail after a change.
-  + :code:`CoreFramework` ignored the :code:`min_core` given to its
-    constructor and always used all the cores. It now has an effect.
-  + The kernel values of :code:`PyramidMatch` change:
+  .. important::
 
-    * The matches were added up once for every level of the pyramid, and not
-      once in total. Found and fixed by
-      `@Egbertjing <https://github.com/Egbertjing>`__
-      (`#149 <https://github.com/ysig/GraKeL/pull/149>`_).
-    * Graphs with one vertex more than the dimension :code:`d`, so 7 vertices
-      by default, were embedded with the wrong eigenvectors: the most negative
-      eigenvalue was dropped, and not the one that is smallest in magnitude.
-    * Some values were different in every run (about 8% of them on MUTAG),
-      because the eigenvectors depended on random numbers.
-    * Rounding errors decided the cell of a vertex on the boundary of two
-      cells. This is common in small graphs: for graphs with 5 or 6 vertices,
-      most of the values change.
-    * Graphs without edges, or without vertices, no longer fail.
+     **Many kernel values change in this version, because errors were
+     corrected.** Do not compare them with those of earlier versions. The
+     default parameters stay the same, except for :code:`bits` in
+     :code:`NeighborhoodHash`. :ref:`upgrading` explains every error, with links
+     to the papers and to the programs of their authors. We compared every
+     kernel with its definition in the literature.
 
-  + Vertices without edges now count in every kernel. If a graph is written as
-    a set of edges, only its labels show these vertices, and most kernels
-    ignored them. The kernel values of such graphs are now the same as for the
-    adjacency matrix. They change in most kernels, but not in
-    :code:`VertexHistogram`, :code:`EdgeHistogram`, :code:`ShortestPath`,
-    :code:`ShortestPathAttr`, :code:`GraphletSampling` with its default
-    settings, and :code:`WeisfeilerLehman` with one of these.
+  .. note::
 
-    * A label now always adds its vertex to the graph, so the labels of
-      vertices that do not belong to it have to be left out.
-    * In a dataset without node labels, :code:`fetch_dataset` returns these
-      graphs as dictionaries from each node to its neighbors, because a set of
-      edges would not show all the nodes.
+     **How GraKeL is developed from now on.** We expect more of the library to
+     be optimized and maintained with AI. We will try to keep its quality as
+     high as we can, measured by the papers and the existing literature. We
+     will give less priority to readability than before, although the code
+     should stay readable. Our aim is a library that is fast and close to the
+     existing implementations.
 
-  + The default method of :code:`RandomWalkLabeled` compared the two labels of
-    an edge in the wrong order, so the values were wrong for graphs with more
-    than one label (by up to 1.6% on MUTAG). For undirected graphs, they are
-    now the same as with :code:`method_type="baseline"`.
-  + A kernel no longer depends on the kernels that used the same :code:`Graph`
-    objects before. After :code:`ShortestPath`, for example,
-    :code:`WeisfeilerLehman` gave wrong values or failed, unless the vertices
-    were named 0, 1, 2 and so on: :code:`Graph.get_edge_dictionary` returned
-    positions instead of names if the graph also had an adjacency matrix.
-  + SciPy sparse matrices gave wrong values in :code:`GraphHopper`,
-    :code:`GraphletSampling`, :code:`MultiscaleLaplacian` and
-    :code:`RandomWalkLabeled`, and could fail in :code:`HadamardCode`,
-    :code:`Propagation`, :code:`RandomWalk` and :code:`SvmTheta`. They now give
-    the same values as arrays.
-  + :code:`WeisfeilerLehmanOptimalAssignment` with :code:`sparse=True` failed
-    when it transformed fewer graphs than it was fitted on, and gave wrong
-    values for as many or more.
-  + These no longer fail: vertices without edges in :code:`GraphHopper`, graphs
-    without edges in :code:`LovaszTheta` and in the kernels that need edge
-    labels, graphs with one vertex in :code:`SvmTheta`, :code:`Graph` objects
-    in :code:`HadamardCode`, and :code:`from grakel.kernels import *`.
+  **New kernel**
+
+  + :code:`WassersteinWeisfeilerLehman` (WWL) compares the vertices of two
+    graphs by optimal transport, for graphs with node labels or attributes: see
+    :ref:`its page <wasserstein_weisfeiler_lehman>`. Contributed by
+    `@SneachChea <https://github.com/SneachChea>`__
+    (`#151 <https://github.com/ysig/GraKeL/pull/151>`_).
+
+  **Kernels for which all or many values change**
+
+  + :code:`PyramidMatch` added up the matches several times, found and fixed by
+    `@Egbertjing <https://github.com/Egbertjing>`__
+    (`#149 <https://github.com/ysig/GraKeL/pull/149>`_). Some values were also
+    different in every run.
+  + :code:`OddSth` did not count many of the trees, and its values depended on
+    the order of the graphs. With the new parameter :code:`lamda`, large trees
+    can count less. It is 1 by default, so all trees count the same.
+  + :code:`LovaszTheta` used the complement of each graph, its cones were often
+    not the smallest ones, and it ignored its :code:`base_kernel`.
+  + :code:`SvmTheta` did not solve the optimization problem of its paper. By
+    default, all values were 0 for graphs with 12 or more vertices.
+  + :code:`NeighborhoodSubgraphPairwiseDistance` gave other values if the
+    vertices were numbered differently, and a radius or a distance of 3 or more
+    was too large.
+  + :code:`MultiscaleLaplacian` missed a factor of 1/2 in its formula, so its
+    normalized values were wrong too.
+  + :code:`NeighborhoodHash` had only 256 hashes for thousands of different
+    neighborhoods, so many values depended on chance. The default of
+    :code:`bits` is now 64 instead of 8, and every :code:`random_state` gives the
+    same values. With :code:`bits=8`, they are as before.
+
+  **Kernels whose values change in some cases**
+
+  + :code:`RandomWalkLabeled`: graphs with more than one label. The two labels
+    of an edge were compared in the wrong order.
+  + :code:`RandomWalk` and :code:`RandomWalkLabeled`: directed graphs, a
+    :code:`lamda` very close to its limit, and a second :code:`fit`.
+    :code:`RandomWalk` also with :code:`p` or
+    :code:`kernel_type="exponential"`.
+  + :code:`GraphletSampling`: directed graphs. The same graphlet was often taken
+    for a different one.
+  + :code:`HadamardCode`, :code:`NeighborhoodHash` and :code:`Propagation`:
+    :code:`transform`, for graphs with node labels that :code:`fit` has not
+    seen. :code:`HadamardCode` could return only zeros.
+  + :code:`NeighborhoodHash` and :code:`Propagation`: graphs with text as labels.
+    The values were different in every run, even with a fixed
+    :code:`random_state`.
+  + Most kernels: graphs that are given as a set of edges, and have vertices
+    without edges. These vertices were ignored, and now count.
+  + :code:`GraphHopper`, :code:`GraphletSampling` and
+    :code:`RandomWalkLabeled`: SciPy sparse matrices.
+  + :code:`WeisfeilerLehmanOptimalAssignment`: :code:`transform` with
+    :code:`sparse=True`.
+  + :code:`CoreFramework`: :code:`min_core`, which was ignored.
+  + :code:`GraphHopper`: some values were NaN with :code:`kernel_type="bridge"`.
+  + Kernels that get the same :code:`Graph` objects as another kernel before
+    them, for example :code:`WeisfeilerLehman` after :code:`ShortestPath`.
+
+  **Where a paper and the program of its authors differ**
+
+  + Like the program: :code:`PyramidMatch`, :code:`OddSth` and
+    :code:`LovaszTheta`.
+  + Like the paper: :code:`RandomWalk`, :code:`RandomWalkLabeled`,
+    :code:`NeighborhoodSubgraphPairwiseDistance`, :code:`MultiscaleLaplacian`
+    and :code:`WassersteinWeisfeilerLehman`.
+
+  :ref:`upgrading` shows every difference.
+
+  **Speed**
+
+  + On MUTAG, :code:`LovaszTheta` is more than 10 times as fast as before,
+    :code:`OddSth` and :code:`SvmTheta` are about 3 times as fast,
+    :code:`PyramidMatch` and :code:`MultiscaleLaplacian` almost twice as fast,
+    and :code:`NeighborhoodHash` 1.5 to 2 times as fast. The other kernels take
+    about the same time as before, or less.
+
+  **Datasets**
+
+  + :code:`fetch_dataset` can now load all of its datasets. Before,
+    :code:`IMDB-MULTI`, :code:`FIRSTMM_DB`, :code:`Cuneiform` and
+    :code:`FINGERPRINT` failed. The last one is now called :code:`Fingerprint`.
+  + Several processes can now load the same dataset at the same time.
+
+  **Other corrections**
+
+  + :code:`CoreFramework` and :code:`MultiscaleLaplacian` are only defined for
+    undirected graphs, and now raise an error for directed ones.
+  + :code:`set_params` returns the kernel, as in scikit-learn, and every change
+    takes effect.
+  + :code:`GraphKernel` passes its :code:`random_state` on to
+    :code:`NeighborhoodHash`, as it does for the other kernels.
+  + :code:`GraphHopper` can use your own function to compare vertices, for
+    example by labels and attributes together: see :ref:`the example
+    <graph_hopper>` (`#118 <https://github.com/ysig/GraKeL/issues/118>`_).
+    Before, this always failed.
+  + Several kernels no longer fail for graphs without edges, or with only one
+    vertex. :code:`from grakel.kernels import *` no longer fails either.
+  + All kernels accept the sparse arrays of SciPy, and not only its sparse
+    matrices.
+  + :code:`normalize=True` no longer fails in :code:`CoreFramework` with its
+    default base kernel, and in some other cases.
+  + Before :code:`fit`, all kernels raise the :code:`NotFittedError` of
+    scikit-learn.
 
 - Version **0.1.12**
 
